@@ -74,7 +74,7 @@ Example: "See the **mise** skill for version management setup."
 
 ### Creating a new plugin
 
-Plugin names follow `dm-\w{4}` pattern (e.g., dm-tool, dm-work, dm-arch).
+Plugin names follow `dm-\w{4}` pattern (e.g., dm-work, dm-lang, dm-game).
 
 1. **Create the plugin structure**:
    ```
