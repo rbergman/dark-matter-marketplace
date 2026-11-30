@@ -93,8 +93,7 @@ Example:
 Spawn a worktree-isolated subagent to implement the
 challenge in a scratch directory.
 
-Have the subagent follow python-pro strictly, applying
-solid-architecture patterns where appropriate.
+Have the subagent follow python-pro strictly.
 
 Record friction:
 - Places where guidance was unclear
@@ -172,6 +171,5 @@ Update the skill based on findings. Re-run the stress test.
 ## Related
 
 - **dm-lang:go-pro** — Reference template for language skills
-- **dm-arch:solid-architecture** — Architecture patterns to layer on top
 - For worktree isolation, use the Agent tool's native `isolation: "worktree"` option (or `bd worktree` for persistent feature branches)
 - For delegation, spawn a `Task()` subagent with a focused brief

@@ -112,10 +112,12 @@ all of the above:
 - [repo-init](../plugins/workflow/skills/repo-init/SKILL.md) — one pass to scaffold git, `.gitignore`, AGENTS.md, justfile, mise, beads, timbers
 - [mise](../plugins/workflow/skills/mise/SKILL.md) — reproducible tool/runtime pinning without the weight of Docker for local dev
 
-**Architecture** (`plugins/architecture/`) — what "extract by responsibility"
-should extract *toward*:
-
-- [solid-architecture](../plugins/architecture/skills/solid-architecture/SKILL.md) · [data-oriented-architecture](../plugins/architecture/skills/data-oriented-architecture/SKILL.md)
+**Architecture** — what "extract by responsibility" should extract *toward*.
+Two habits carry most of it: keep core logic free of I/O, with clock and
+randomness passed in; and when behavior varies by kind, declare it once per kind
+in a table the compiler checks for completeness (`Record<Kind, …>`, no default
+fallback), not as `kind === X` tests or "everything except" lists repeated across
+files. A new kind then fails to compile until every table answers for it.
 
 ## Is all of this necessary?
 

@@ -38,7 +38,6 @@ All components use the `dm-*` plugin prefix with semantic groupings:
 
 | Plugin | Prefix | Example |
 |--------|--------|---------|
-| dm-arch | Architecture patterns | `dm-arch:solid-architecture` |
 | dm-game | Game development | `dm-game:game-design` |
 | dm-pixi | PixiJS browser games | `dm-pixi:pixi-vector-arcade` |
 | dm-lang | Language expertise | `dm-lang:typescript-pro` |
@@ -51,7 +50,6 @@ All components use the `dm-*` plugin prefix with semantic groupings:
 ```
 dark-matter-marketplace/
 ├── plugins/           # Installable Claude Code plugins
-│   ├── architecture/  # dm-arch: SOLID, data-oriented patterns
 │   ├── game-dev/      # dm-game: design methodology, narrative craft, sim-first, perf
 │   ├── pixi-arcade/   # dm-pixi: PixiJS 8 browser-game bootstrapping
 │   ├── language-pro/  # dm-lang: Go, Rust, TypeScript, Python, just
@@ -62,20 +60,13 @@ dark-matter-marketplace/
 └── README.md
 ```
 
+> **Removed November 2026:** `dm-arch` plugin (skills `solid-architecture`, `data-oriented-architecture`) was deleted: neither skill was being invoked. Recover it from git history if needed.
+>
 > **Removed in May 2026 spring cleaning:** `dm-tool` plugin (single skill `agent-dx-cli`) was deleted. If the CLI-design-for-agents content is needed again, recover it from git history (last commit before deletion).
 
 ---
 
 ## Plugins
-
-### dm-arch (architecture/)
-
-SOLID principles and data-oriented design patterns.
-
-| Component | Type | Purpose |
-|-----------|------|---------|
-| `dm-arch:solid-architecture` | Skill | SOLID principles, composition patterns, module organization, side-effect boundaries |
-| `dm-arch:data-oriented-architecture` | Skill | Registry-based dispatch, capability composition, infrastructure-first development |
 
 ### dm-work (workflow/)
 
@@ -228,7 +219,6 @@ claude plugin marketplace add rbergman/dark-matter-marketplace
 claude plugin marketplace update dark-matter-marketplace
 
 # Install plugins
-claude plugin install dm-arch@dark-matter-marketplace
 claude plugin install dm-game@dark-matter-marketplace
 claude plugin install dm-lang@dark-matter-marketplace
 claude plugin install dm-work@dark-matter-marketplace
