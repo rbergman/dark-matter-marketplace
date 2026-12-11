@@ -95,7 +95,7 @@ review catch different classes of problem; a green build is not a reviewed one.
 It's the step that most reliably catches significant issues and forces Claude to
 converge on correctness before closing a line of work.
 
-- [repo-init AGENTS.md](../plugins/workflow/skills/repo-init/references/AGENTS.md) — the loop and the "independent review is non-negotiable" rule, as scaffolded into every repo
+- [repo-init AGENTS.md](../plugins/workflow/skills/repo-init/references/AGENTS.md) — the one-pass independent review rule, as scaffolded into every repo
 
 ## Where the real thing lives
 

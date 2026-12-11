@@ -2,7 +2,7 @@
 
 <!-- Keep this file to what is true of THIS repo: what it is, how to run it, what
      is decided, what is off-limits. General working practice belongs in the
-     operator's global steering, not here. Delete any section that stays empty. -->
+     global steering if you have one, not here. Delete any section that stays empty. -->
 
 ## What this is
 
@@ -16,7 +16,7 @@ a repeatable command becomes a recipe, not a shell snippet in a doc.
 - `just check` is the full gate. Run it on the final candidate before integration.
 - During iteration, run the focused tests and changed-scope lint that cover the change.
 
-<!-- List project-specific recipes and the pinned dev port here. -->
+<!-- List project-specific recipes and the dev port, if the project pins one. -->
 
 ## Build order
 
@@ -48,7 +48,7 @@ This repo tracks work with **beads** (`bd`) and commit reasoning with
 **timbers**. Each tool appends its own usage section to this file at init
 (`bd setup claude`, `timbers onboard`). Those sections are the source of truth
 for the tool. Repo rules that conflict with them go outside the generated
-blocks, where a regeneration cannot erase them.
+blocks, where a regeneration cannot erase them, and take precedence over them.
 
 - Work traces to a bead. For M+ or fuzzy work, the bead links a spec with
   acceptance criteria and a verification plan (see `dm-work:spec-shaping`).
@@ -57,6 +57,8 @@ blocks, where a regeneration cannot erase them.
 - If `git ls-files .beads/issues.jsonl` lists the file, the repo syncs beads
   through git (legacy mode). Never run `bd dolt push` there: a later
   `bd bootstrap` would overwrite the tracked JSONL with the pushed state.
+- Otherwise (canonical mode) `bd dolt push` is the sync, not a no-op: run it
+  after bead work, and `bd dolt pull` after `git pull`.
 - `bd remember` memories stay in the local clone, except that `bd dolt push`
   sends them with the rest of the database. On a public remote they are public.
 
