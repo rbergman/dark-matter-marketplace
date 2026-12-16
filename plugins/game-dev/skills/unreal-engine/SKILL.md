@@ -1,11 +1,13 @@
 ---
 name: unreal-engine
-description: "Plan and verify Unreal Engine game development, including editor MCP setup, engine feature selection, AI, replicated gameplay and packaged multiplayer testing."
+description: "Plan and verify Unreal Engine game development, including C++ compile and lint gates, crash and leak checks, editor MCP, engine features, AI, replication and packaged multiplayer tests."
 ---
 
 # Unreal Engine
 
 Read the project descriptor, engine association, enabled plugins, target rules and local build recipes. Check installed headers and matching version docs before generating code. Prove the smallest vertical slice in the intended target. An editor module dependency leaking into runtime can pass PIE and break cooking.
+
+For native code, use the [C++ quality gates](references/cpp.md) to check ownership, compiler diagnostics, analyzer coverage and teardown. Reuse existing project checks.
 
 ## Editor access
 

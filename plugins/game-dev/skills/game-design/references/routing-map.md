@@ -12,7 +12,7 @@ touches one file instead of twenty.
 |---|---|
 | What belongs in a new project? | **game-design** → **game-ui-patterns** [template](../../game-ui-patterns/references/new-project-template.md) |
 | How do NPCs decide, and which strategies survive MAP-Elites search? | **game-ai** |
-| Unreal Engine MCP, engine systems, replication and cooked tests | **unreal-engine** |
+| Unreal Engine C++ lint, compilation, ownership and leaks, MCP, replication and cooked tests | **unreal-engine** |
 | What game is this, and is it worth building? | **game-vision** |
 | Which systems does it need, and how do they interact? | **systems-design** |
 | Is this specific mechanic any good? | **game-design** (5-Component Filter) |

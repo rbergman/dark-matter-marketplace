@@ -104,7 +104,7 @@ Run `python3 -B tests/test_game_skills.py` to check discovery, local links and t
 |-----------|------|---------|
 | `dm-game:game-vision` | Skill | Define a game’s player promise, priorities and falsifiable prototype. Use for new concepts, pivots, scope drift or disagreement about what the game should be. |
 | `dm-game:game-ai` | Skill | Build and debug NPC decisions, bots and strategy search in a running game. Choose between rules, utility, planning and MAP-Elites, then test against unseen scenarios. |
-| `dm-game:unreal-engine` | Skill | Plan and verify Unreal Engine game development, including editor MCP setup, engine feature selection, AI, replicated gameplay and packaged multiplayer testing. |
+| `dm-game:unreal-engine` | Skill | Plan and verify Unreal Engine game development, including C++ compile and lint gates, crash and leak checks, editor MCP, engine features, AI, replication and packaged multiplayer tests. |
 | `dm-game:systems-design` | Skill | Trace interactions, feedback loops, emergence and conflicting promises. Use when many features produce little depth, coupling is brittle or combinations break intended choices. |
 | `dm-game:north-star-check` | Skill | Compare a build or tuning proposal to the written game brief. Check for drift or evidence that the brief needs revisiting. |
 
