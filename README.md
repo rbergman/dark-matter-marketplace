@@ -94,73 +94,71 @@ Workflow tools for spec refinement, context management, and subagent delegation.
 
 ### dm-game (game-dev/)
 
-Game development skills across 40 domains. Every skill names its sources — and
-says explicitly where it has none. All numeric values declare a posture under
-the plugin-wide **Numbers Policy** (`skills/game-design/references/numbers-policy.md`):
-source-backed, starting-value-with-test-plan, or measured-here-with-sample-and-date.
-
-Routing lives in one place: `skills/game-design/references/routing-map.md`. Each
-skill carries at most three tight links; everything else routes through the map.
+Start a project with **dm-game:game-design** and the [common game template](plugins/game-dev/skills/game-ui-patterns/references/new-project-template.md).
+The [routing map](plugins/game-dev/skills/game-design/references/routing-map.md) separates design, implementation and evidence.
+Run `python3 -B tests/test_game_skills.py` to check discovery, local links and the MAP-Elites archive.
 
 **Upstream (vision → structure):**
 
 | Component | Type | Purpose |
 |-----------|------|---------|
-| `dm-game:game-vision` | Skill | Vision Stack: core fantasy, experience pillars, core loop crystallization, MVG definition |
-| `dm-game:systems-design` | Skill | System interaction matrices, emergence analysis, coupling, possibility space, cursed problems (Jaffe, GDC 2019) |
-| `dm-game:north-star-check` | Skill | 60-second glance and full audit of the build against the written brief |
+| `dm-game:game-vision` | Skill | Define a game’s player promise, priorities and falsifiable prototype. Use for new concepts, pivots, scope drift or disagreement about what the game should be. |
+| `dm-game:game-ai` | Skill | Build and debug NPC decisions, bots and strategy search in a running game. Choose between rules, utility, planning and MAP-Elites, then test against unseen scenarios. |
+| `dm-game:unreal-engine` | Skill | Plan and verify Unreal Engine game development, including editor MCP setup, engine feature selection, AI, replicated gameplay and packaged multiplayer testing. |
+| `dm-game:systems-design` | Skill | Trace interactions, feedback loops, emergence and conflicting promises. Use when many features produce little depth, coupling is brittle or combinations break intended choices. |
+| `dm-game:north-star-check` | Skill | Compare a build or tuning proposal to the written game brief. Check for drift or evidence that the brief needs revisiting. |
 
 **Design systems (structural architecture):**
 
 | Component | Type | Purpose |
 |-----------|------|---------|
-| `dm-game:economy-design` | Skill | Resource flow graphs, currency architecture, sink quality, inflation/deflation |
-| `dm-game:incremental-design` | Skill | Idle/incremental math: cost curves, the wall, prestige layers, offline progress |
-| `dm-game:encounter-design` | Skill | Space/adversaries/resources, translated across genres; telegraph floors; Hayashida's four beats |
-| `dm-game:motivation-design` | Skill | SDT, reinforcement schedules, pity systems, loss aversion, ethical guardrails |
-| `dm-game:narrative-design` | Skill | Quest structure, branching architecture, narrative as system |
-| `dm-game:game-narrative-craft` | Skill | Passage-level prose: the compression rule, information-state ledger, word-count bands, AI tells |
-| `dm-game:cosmic-horror-register` | Skill | Tone and diction for cosmic horror, plus the six-slot template for any register |
-| `dm-game:deadpan-institutional-register` | Skill | Corporate/bureaucratic horror-comedy; worked second instance of the register template |
-| `dm-game:generated-content-quality` | Skill | Saturation ledgers, quotas, underused-cell seeding — stopping content corpora from converging |
-| `dm-game:simulation-first-design` | Skill | Self-playing and AI-vs-AI games: determinism, spectator readability, bot policy as instrument |
-| `dm-game:async-and-social` | Skill | Ghosts, leaderboards, offline vulnerability, anti-snowball — all at a population of one |
-| `dm-game:audio-design` | Skill | Audio as information system, adaptive music, spatial audio, the mute test |
-| `dm-game:accessibility-design` | Skill | Four pillars, two shippable tiers, colourblind and input accessibility |
-| `dm-game:data-driven-design` | Skill | Telemetry, funnels, cohorts, and the pitfalls (Goodhart, Simpson, survivorship) |
+| `dm-game:economy-design` | Skill | Design resource sources, sinks, pools, conversions and economic feedback. Use for currencies, hoarding, scarcity, trading and arbitrage; number tuning belongs to game-balance. |
+| `dm-game:incremental-design` | Skill | Design accumulation, automation, waiting, resets and offline progress as play. Use for idle games and incremental layers; general resource flows belong to economy-design. |
+| `dm-game:encounter-design` | Skill | Compose space, opposition, objectives and resources into readable decisions. Use for repetitive, tactically flat or unfair encounters, including noncombat obstacles. |
+| `dm-game:motivation-design` | Skill | Diagnose why players begin, continue, return or feel obliged to play. Use for reward design, autonomy, mastery, connection and compulsion; growth math belongs to progression-systems. |
+| `dm-game:narrative-design` | Skill | Design quests, narrative state, choices, branches, storylets and re-entry. Use when story consequences are weak, branching costs grow, or narrative contradicts gameplay. |
+| `dm-game:game-narrative-craft` | Skill | Write and revise game passages, choices and teaching copy. Covers concrete scene compression, player knowledge, agency, callbacks and voice; narrative architecture belongs to narrative-design. |
+| `dm-game:cosmic-horror-register` | Skill | Apply a restrained cosmic-horror house register: concrete representational failure, human-scale payoff and unexplained ontology. Includes a reusable six-slot register template. |
+| `dm-game:deadpan-institutional-register` | Skill | Write institutional comedy-horror through sincere procedure and administrative understatement. Use when the institution is the satirical target and the prose must avoid winking. |
+| `dm-game:generated-content-quality` | Skill | Audit variety across a generated or authored content set. Use saturation and referent ledgers to spot repetition or missing combinations. |
+| `dm-game:simulation-first-design` | Skill | Build a headless runner for real gameplay rules, replay seeded scenarios, explore emergence and evaluate bots or spectator simulations. |
+| `dm-game:async-and-social` | Skill | Design ghosts, leaderboards, asynchronous competition and anti-snowball mechanisms for games. |
+| `dm-game:audio-design` | Skill | Design audible priorities, repetitive sounds, spatial cues, adaptive music and runtime mix checks. Use when sounds mask information or audio fails to communicate events. |
+| `dm-game:accessibility-design` | Skill | Check game access barriers, alternative cues, remapping, motion, flash safety and assist options with affected players. |
+| `dm-game:data-driven-design` | Skill | Instrument game telemetry, diagnose funnels and cohort shifts, or evaluate an A/B test for balance, retention or UX. |
 
 **Evaluation & tuning (mechanics → feel):**
 
 | Component | Type | Purpose |
 |-----------|------|---------|
-| `dm-game:game-design` | Skill | The hub. 5-Component Filter, Numbers Policy, debugging protocol, routing map |
-| `dm-game:mechanic-ablation` | Skill | Four-stage proof that a mechanic affects outcomes at all |
-| `dm-game:game-balance` | Skill | Cost curves, transitive/intransitive systems, dominant strategy detection |
-| `dm-game:experience-design` | Skill | Engagement loops, the experience triangle, pacing, the dissonance test |
-| `dm-game:player-ux` | Skill | Perception/attention/memory (Hodent), Gestalt UI, onboarding, developer blindness |
-| `dm-game:progression-systems` | Skill | Power curves, flow channel, XP math, difficulty sandwich, unlock pacing |
-| `dm-game:game-feel` | Skill | Juice checklists, feedback layers, timing reference, feel diagnostics (Swink, Nijman) |
-| `dm-game:playtest-design` | Skill | Question generation, observation protocols, confirmation-bias avoidance |
-| `dm-game:moment-capture` | Skill | Capture felt reactions to play verbatim, at the time |
-| `dm-game:game-perf` | Skill | Zero-allocation hot paths, pooling, deferred destruction, viewport culling |
+| `dm-game:game-design` | Skill | Start a new game, choose a playable slice, critique a mechanic or diagnose why play feels wrong. Routes to the common game template, simulation, AI, Unreal and specialist skills. |
+| `dm-game:mechanic-ablation` | Skill | Test whether removing a mechanic, currency or readout changes play. Diagnose flat metrics and blind bots before recommending a cut. |
+| `dm-game:game-balance` | Skill | Tune costs and counters, investigate dominant strategies or power creep, and compare matchup evidence across skill levels. |
+| `dm-game:experience-design` | Skill | Diagnose session-level boredom, repetition, weak choices and pacing. Connect rules and player behavior to the intended experience; individual response belongs to game-feel. |
+| `dm-game:player-ux` | Skill | Diagnose missed cues, cognitive overload, onboarding and player misunderstanding of game UI or rules. |
+| `dm-game:progression-systems` | Skill | Design growth in power, skill, options and access. Use for XP curves, unlocks, grind and adaptive difficulty; motivation and readable presentation have separate skills. |
+| `dm-game:game-feel` | Skill | Tune immediate control, motion, contact and feedback. Use for sluggish, weak, noisy or misleading responses, shake and hit-stop; camera framing belongs to camera-control. |
+| `dm-game:playtest-design` | Skill | Plan a human playtest, observe comprehension, compare feel variants or interpret conflicting player reports. Includes solo checks and sampling limits. |
+| `dm-game:moment-capture` | Skill | Record an actual player’s felt reaction verbatim during play in the project moments log. |
+| `dm-game:game-perf` | Skill | Profile JS/TS frame hitches and GC pressure in browser games. Choose allocation, pooling, culling or spatial query changes from measurements. |
 
-**UI shell & HUD (browser games):**
+**UI shell & HUD (shared template and browser implementation):**
 
 | Component | Type | Purpose |
 |-----------|------|---------|
-| `dm-game:game-ui-patterns` | Skill | The guide: shell contract, three-tier decision table, which idiom to follow, build order |
-| `dm-game:game-shell` | Skill | Modal stack, the single Esc/Start/P owner, pause menu, auto-pause latch, fresh-press guards, run flow |
-| `dm-game:menu-navigation` | Skill | Keyboard/pad/mouse focus: restore to opener, wrap rules (XAG 112), one highlight, stick repeat |
-| `dm-game:input-bindings` | Skill | Action map on `code`, remap with swap+undo, merge-on-load, gamepad edges, generated prompts |
-| `dm-game:touch-controls` | Skill | Switch on first touch, per-pointer sticks released on cancel/hide, page-still CSS, touch fire schemes, rotate card, iPhone gaps |
-| `dm-game:settings-and-persistence` | Skill | Audio buses, motion/flash/shake gate reaching the canvas, versioned record with migration ladder |
-| `dm-game:pointer-lock` | Skill | Want from unlock reasons, activation-gated retries, Chrome's 1250 ms cooldown, lost lock → pause |
-| `dm-game:hud-readouts` | Skill | Layer choice, interpolated world markers, edge arrows, minimap, score readouts, tiered toast queue |
-| `dm-game:in-play-comms` | Skill | Lines read during action: situation keys withdrawn when false, lessons vs moments, engagement-bent reading clock, card stack |
-| `dm-game:camera-control` | Skill | Pure target vs mover, springs in halflife, aim lead on its own clock, zoom factors, combat framing, heading-follow, camera options |
-| `dm-game:progression-legibility` | Skill | Stacking rules per stat, effective-number cards, visible caps, threat curves from a felt target |
-| `dm-game:game-verification` | Skill | Instrument table with blind spots, determinism, mutation checks, perf percentiles, CDP UI walks |
-| `dm-game:situational-ui` | Skill | Radial menus, inventory grids, dialogue boxes, photo mode — and when not to build them |
+| `dm-game:game-ui-patterns` | Skill | Start from a reusable new-game template for menus, loading, credits, controls, graphics, audio and HUD. Route individual browser UI problems. |
+| `dm-game:game-shell` | Skill | Implement browser game screen transitions, pause and modal ownership, held input guards and safe restart. |
+| `dm-game:menu-navigation` | Skill | Debug menu focus, keyboard and controller navigation, repeat behavior and focus restoration. |
+| `dm-game:input-bindings` | Skill | Implement browser game action maps, rebinding, conflict recovery, gamepad edges and current-device prompts. |
+| `dm-game:touch-controls` | Skill | Implement phone and tablet game input, multi-touch sticks, cancellation, orientation and browser gesture handling. |
+| `dm-game:settings-and-persistence` | Skill | Implement game options, audio buses, motion controls, save migration and resilient settings storage. |
+| `dm-game:pointer-lock` | Skill | Debug browser mouse capture, unlock events, virtual cursors and safe recovery after Escape or focus loss. |
+| `dm-game:hud-readouts` | Skill | Build game HUD markers, edge arrows, compass, minimap, scores and notification queues aligned with rendered state. |
+| `dm-game:in-play-comms` | Skill | Design radio, hints and coaching during action. Manage interruptions, timing and messages that become stale. |
+| `dm-game:camera-control` | Skill | Design framing, follow motion, zoom, transforms and camera clocks. Use for poor visibility, disorienting motion, rotated aiming or inconsistent world/screen coordinates. |
+| `dm-game:progression-legibility` | Skill | Make stacking, upgrades, caps and changing challenge understandable. Use when players cannot predict a pick’s effect; curve design belongs to progression-systems. |
+| `dm-game:game-verification` | Skill | Choose evidence for game changes, from reproducible simulation to production frame timing and browser input walks. Diagnose false greens. |
+| `dm-game:situational-ui` | Skill | Decide when to use radial menus, inventory grids, dialogue, photo mode and other conditional game interfaces. |
 
 ### dm-pixi (pixi-arcade/)
 

@@ -1,6 +1,6 @@
 ---
 name: in-play-comms
-description: "A voice that talks to the player during action (crew radio, a co-pilot, a coach, an operator) and must be read while the game keeps running: lines keyed to a situation and withdrawn the moment it stops being true, lessons versus moments, a reading-time floor whose clock slows while the player is busy, entry gates by priority with caps so nothing starves, a short stack of cards, teaching on the event instead of the clock, teaching overlays drawn from the rules, and a line budget measured with a scripted pilot. Use when building or reviewing in-play tutorial lines, crew chatter, mission radio or contextual coaching, and when players say 'it told me to run after the enemy was dead', 'the tip vanished before I read it', 'I was busy and missed it', 'it talked over itself', 'the story never got told', or 'I couldn't dismiss it'. For fire-and-forget toasts see hud-readouts; for player-paced dialogue the game waits on, see situational-ui."
+description: "Design radio, hints and coaching during action. Manage interruptions, timing and messages that become stale."
 ---
 
 # In-Play Comms
@@ -57,15 +57,7 @@ with no DOM.
 
 ## The problem
 
-| Failure | Root cause | Rule |
-|---|---|---|
-| "We're taking water, get clear" stays up after the enemy is dead | The line didn't know what it was about | 1 |
-| The steering tip is withdrawn before anyone reads it | A lesson was keyed to its story beat, and a player who steers early ends the beat in 0 s | 2 |
-| A busy player misses a line | A fixed timer, read by nobody under fire | 3 |
-| Lines talk over each other, or story never arrives | No entry rule, or one with no cap | 4 |
-| A new line wipes the one being read | Replace instead of stack | 5 |
-| "See that glow?" with no glow on screen | Teaching on the clock instead of on the event | 6 |
-| The overlay contradicts the rule it teaches | The overlay is hand-drawn art | 7 |
+A line shown during action can become stale before it is read. Historical examples: [corpus failures](references/corpus-failures.md).
 
 ---
 
@@ -301,10 +293,8 @@ Each line names what the check cannot see.
 
 ## Cross-References
 
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
+Other topics: **game-design** `references/routing-map.md`.
 
 - **hud-readouts** — The toast queue this extends, and the live-region and edge-arrow rules it reuses
-- **encounter-design** — The four-beat teaching structure and the fair-fire rule the lines ride on
+- **encounter-design** — Which threats and learning opportunities deserve a cue
 - **player-ux** — Onboarding and contextual hints: what to teach, before this skill decides when to say it

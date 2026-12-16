@@ -1,37 +1,15 @@
 ---
 name: async-and-social
-description: "Social and competitive design that does not require players to be online together: ghost/replay data, leaderboards, asynchronous PvP, offline vulnerability, and anti-snowball mechanics. Use when adding leaderboards or high-score tables, designing ghost races or replay challenges, letting players attack or compete against absent opponents, deciding what social signal a single-player game should carry, or when matches and runs feel decided in the first minutes. Anti-snowball applies to single-player roguelikes and simulations too, not just PvP. For real-time multiplayer architecture, matchmaking, guilds, and moderation, this skill deliberately does not cover them — those are large specialities and belong in dedicated references."
+description: "Design ghosts, leaderboards, asynchronous competition and anti-snowball mechanisms for games."
 ---
 
 # Async and Social
 
-**Purpose:** Get the retention and meaning benefits of other players without the
-cost of real-time multiplayer — and stop early leads from deciding outcomes.
-
-**Scope note.** This skill was cut down from a broad multiplayer-design skill.
-Skill-based matchmaking, guild systems, voice/text moderation, anti-toxicity
-programmes and esports operations were removed rather than summarised: each is a
-speciality where a paragraph of advice is worse than none, and none of them is
-reachable without a live population. If you are building real-time multiplayer,
-this skill will not be enough and should not be treated as a starting point.
-
----
-
-**Sources:** Leaderboard layering, ghost data and offline-vulnerability
-guardrails are conventions of the practice with no single origin — treat every
-rule here as a heuristic with its test attached, and every number as posture B
-under the Numbers Policy. The anti-snowball framing generalises comeback-mechanic
-discussion from competitive design (David Sirlin and others); the 30% threshold
-is explicitly a working value, flagged as such where it appears.
-
----
+Use **unreal-engine** for real-time UE replication. These async patterns are design hypotheses. Test whether players choose to compete again and whether the losing side still has a decision.
 
 ## Asynchronous interaction
 
-Async multiplayer solves the scheduling problem — your players are never online
-at the same time — while keeping the social signal that drives retention. It is
-almost always the right first social feature for a small team, because it has no
-population floor: it works with one player and a database.
+Use a local personal best or self-ghost when the game must work with one player. Shared competition needs a real opponent, recorded run or clearly labeled benchmark. Version rules and content with replay data. Verify scores before publishing a competitive rank.
 
 | Form | What it is | Works when |
 |---|---|---|
@@ -51,10 +29,7 @@ signals and one without, and ask which they wanted to beat.
 
 ## Leaderboards
 
-The default global all-time leaderboard is the worst option and the one everyone
-ships first. It is aspirational for the top 0.1% and demoralising for everyone
-else, and it stagnates — the top entries stop changing and the board stops being
-a reason to return.
+Match the board to the comparison players want. A static record can motivate experts while hiding a newcomer’s progress.
 
 | Type | Strength | Failure mode |
 |---|---|---|
@@ -63,13 +38,7 @@ a reason to return.
 | Segmented (friends, region, skill band) | Achievable, relevant | Prestige fragments across boards |
 | Relative (top X%) | Every player can move their number | Less legible than a rank |
 
-**Rule: layer them, and put the most local one first.** Friends, then
-percentile, then global. Most players are motivated by beating someone they
-know, not by being first in the world.
-
-**Rule: a leaderboard needs a reset horizon.** If the board can never change at
-the top, it has stopped being a system and become a monument. Pick the window
-before you ship the board.
+Compare a personal best, a nearby rival and a global record. Watch which goal leads to another attempt.
 
 ### The seed-sharing shortcut
 
@@ -134,32 +103,9 @@ comeback path exists regardless of what the design document claims.
 
 ---
 
-## What a single-player game should take from this
 
-Most games in a small portfolio have no multiplayer and still want the social
-signal. In rough order of value per unit of work:
-
-1. **A daily seed and a score board.** Determinism plus a date. No accounts
-   required if scores are local.
-2. **Ghosts of the player's own past runs.** All the tension of competition,
-   zero population requirement, and it makes improvement legible — which is the
-   Competence need in **motivation-design**.
-3. **Shareable run summaries.** A seed, a score, and a one-line result the
-   player can paste. Distribution for free.
-4. **Passive presence.** Names, marks, traces. Cheapest illusion of company
-   in games, and durable.
-
-Everything above works at a population of one. Anything requiring simultaneous
-players does not, and a social feature that needs a crowd you do not have is a
-dead feature that still costs maintenance.
-
----
 
 ## Cross-References
-
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
 
 - **motivation-design** — Relatedness, and why social features retain
 - **simulation-first-design** — Determinism is what makes seeds and ghosts possible

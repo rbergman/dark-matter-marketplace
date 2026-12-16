@@ -1,6 +1,6 @@
 ---
 name: settings-and-persistence
-description: "The options screen and the save record behind it: audio buses with per-bus volume and mute, separate motion, flash and shake settings that reach every canvas effect (not just CSS), following prefers-reduced-motion without freezing it, text and HUD scale, one versioned settings record with a migration ladder, field-by-field sanitising, storage that can fail, and one source of truth. Use when building an Options screen, adding a setting, changing what a saved field means, renaming a storage key, or shipping an update that touches saved data; and when players say 'my settings reset after the update', 'reduced motion does nothing', 'the screen still shakes', 'music is too loud and there's only one slider', or 'muting lost my volume'. input-bindings owns the binding map stored here; accessibility-design owns which options must exist."
+description: "Implement game options, audio buses, motion controls, save migration and resilient settings storage."
 ---
 
 # Settings and Persistence
@@ -41,14 +41,7 @@ failing storage, the motion resolution and the bus gains.
 
 ## The problem
 
-| Failure | Seen in | Root cause |
-|---|---|---|
-| Reduced motion reaches CSS, not the canvas shake | timberwolf, gravelight; free-horses particles (read from code, not reproduced) | Setting read in one place; effects built once with the OS value |
-| Settings wiped by an update | Hard Deck, logarithmic, gravelight (save) | Version mismatch resets instead of migrating |
-| Many keys, versions only in key names | timberwolf (6 keys), abduction-run (4), volatile-state-redux | No single record; a "v1" in the key orphans data rather than migrating it |
-| Two sources of truth for volume | redshifted | Audio modules write their own keys beside the panel's |
-| OS reduced-motion preference frozen at first save | free-horses (read from code, not reproduced), logarithmic | OS default written into storage as if the player chose it |
-| Only master volume, or no mute | gravelight (3 sliders, no mute), free-horses (no mute) | Bus model not exposed |
+Options must reach the actual effects and survive updates or unavailable storage. Historical examples: [corpus failures](references/corpus-failures.md).
 
 ---
 
@@ -254,9 +247,7 @@ Each line names what the check cannot see.
 
 ## Cross-References
 
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
+Other topics: **game-design** `references/routing-map.md`.
 
 - **accessibility-design** — Which options must exist, and the tiers they ship in
 - **game-feel** — The shake and flash models this gate scales

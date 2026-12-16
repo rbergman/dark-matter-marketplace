@@ -10,6 +10,9 @@ touches one file instead of twenty.
 
 | You are asking | Skill |
 |---|---|
+| What belongs in a new project? | **game-design** → **game-ui-patterns** [template](../../game-ui-patterns/references/new-project-template.md) |
+| How do NPCs decide, and which strategies survive MAP-Elites search? | **game-ai** |
+| Unreal Engine MCP, engine systems, replication and cooked tests | **unreal-engine** |
 | What game is this, and is it worth building? | **game-vision** |
 | Which systems does it need, and how do they interact? | **systems-design** |
 | Is this specific mechanic any good? | **game-design** (5-Component Filter) |
@@ -56,7 +59,7 @@ touches one file instead of twenty.
 
 ## By stage
 
-**Before building** — game-vision → systems-design → game-design
+**Before building** — game-vision → game-design + game-ui-patterns. Check systems-design for interactions.
 
 **While building** — game-feel, encounter-design, narrative-design +
 game-narrative-craft, audio-design, player-ux, game-perf
@@ -101,14 +104,14 @@ deliberate. Going to the wrong one wastes a pass.
 | input-bindings | touch-controls | Actions, keys and pads vs. the third device and its glass-specific failures |
 | hud-readouts | in-play-comms | Fire-and-forget toasts vs. lines that must be read during action and stay true |
 | game-feel | camera-control | Punch, shake and the trauma budget vs. where the camera points and how it gets there |
-| encounter-design | camera-control | The fair-fire rule vs. the framing that makes it playable |
+| encounter-design | camera-control | Threat readability vs. the framing that makes it playable |
 
 ---
 
 ## Binding on every skill
 
-- **The Numbers Policy** (`references/numbers-policy.md`) — every numeric value
+- **The Numbers Policy** (`references/numbers-policy.md`) — each proposed tuning value
   declares a posture: source-backed, starting-value-with-test, or measured-here.
-- **Sources block** — every skill names its sources, and says explicitly where it
+- **Attribution** — every skill names its sources, and says explicitly where it
   has none. Several frameworks here are this plugin's own construction; those say
   so rather than borrowing authority.

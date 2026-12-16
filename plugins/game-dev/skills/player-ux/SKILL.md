@@ -1,6 +1,6 @@
 ---
 name: player-ux
-description: "Cognitive load for players: perception, attention and memory limits, Gestalt principles for HUD and UI, signal-noise discipline, onboarding ramps, tooltips and affordances, and developer blindness. Use when designing or reviewing a HUD or UI layout, writing a tutorial or first-time-user flow, or when players say 'I didn't see that', 'I didn't know I could do that', 'I missed that it happened', or blame themselves for what is actually a readability failure. Usability problems reliably masquerade as difficulty problems — test readability before tuning difficulty. For access needs specifically (colourblindness, motor, hearing, cognitive) use accessibility-design."
+description: "Diagnose missed cues, cognitive overload, onboarding and player misunderstanding of game UI or rules."
 ---
 
 # Player UX
@@ -43,11 +43,11 @@ The brain doesn't passively receive information — it actively constructs a mod
 - [ ] Is critical info visible in peripheral vision? (Health bars, ammo counts)
 - [ ] Does the design work at target viewing distance? (TV from couch vs. phone vs. monitor)
 
-**Control affordance: highlight on pointer-enter, act on press.** That is the two-stage commit act-on-release is usually defended as providing, without the release delay (see **game-feel**, Gate 3). Not available on touch, where the finger occludes the control; there, the drag-off cancel is the only two-stage option and act-on-release is the honest default for touch-only surfaces. **Scope:** this applies to game-world controls. DOM menu buttons keep the browser's native activation, and pad buttons act on their press edge; see the scope note under Act on press in **game-feel**.
+**Control affordance.** Highlight hover or focus where available. Keep native button activation in menus. For touch, show press feedback and allow drag-off cancellation. Reserve immediate pointer-down actions for gameplay that needs them and check the cancellation contract in **game-ui-patterns**.
 
 ### Pillar 2: Attention
 
-Attention is a finite resource. The brain consumes ~20% of body energy at ~2% of body weight. Every UI element, tutorial popup, and status indicator competes for this budget.
+Every UI element, tutorial popup and status indicator competes for attention.
 
 **The Core Pillars Method:**
 1. Define 3-5 **experience pillars** for your game (e.g., "exploration," "combat mastery," "base building")
@@ -193,15 +193,9 @@ You have played your game for hundreds of hours. Your players have played for ze
 
 ---
 
-## Accessibility Quick Reference
+## Accessibility
 
-| Category | Minimum Standard |
-|----------|-----------------|
-| **Vision** | No info conveyed by color alone; support colorblind modes (~10% of players) |
-| **Contrast** | Critical UI elements meet 4.5:1 contrast ratio against background |
-| **Motor** | Rebindable controls; no rapid-press requirements without alternatives |
-| **Cognitive** | Difficulty options; pausable gameplay; adjustable text speed |
-| **Redundancy** | Critical feedback uses 2+ channels (visual + audio minimum) |
+Use **accessibility-design** for contrast, redundant information channels, text scaling and input alternatives. Test readability before treating a failure as difficulty.
 
 ---
 
@@ -223,9 +217,7 @@ Total complexity budget
 
 ## Cross-References
 
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
+Other topics: **game-design** `references/routing-map.md`.
 
 - **accessibility-design** — Where cognitive load becomes an access question
 - **game-feel** — Feedback design that respects perception limits

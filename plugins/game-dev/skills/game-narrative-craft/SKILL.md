@@ -1,6 +1,6 @@
 ---
 name: game-narrative-craft
-description: "Sentence- and passage-level prose craft for short-form game narrative: choice text, interstitials, vignettes, event text, quest copy, epilogues, story bibles, and any in-game writing the player actually reads. Use when writing or reviewing narrative prose for a game, when AI-drafted game text reads flat or generic, when a passage told to be 'brief' came back as a summary instead of a scene, when narrative doesn't land because the player lacks context the writer had, or when branch content is doubling without the story feeling more responsive. Covers the compression rule, the information-state ledger, word-count bands per structural slot, choice-as-dialogue, branch-the-frame, failure-as-different-content, callback discipline, entropy seeding, perspective, and an AI-tell blacklist. Genre-neutral — pair with a register skill such as cosmic-horror-register for tone. Sits below narrative-design, which covers architecture and branch budget rather than prose."
+description: "Write and revise game passages, choices and teaching copy. Covers concrete scene compression, player knowledge, agency, callbacks and voice; narrative architecture belongs to narrative-design."
 ---
 
 # Game Narrative Craft
@@ -22,49 +22,15 @@ divergences.
 - *Fallen London* writer guidelines (Failbetter Games, published) — arch,
   comic, Victorian, web storylets read in 90-second sittings.
 
-A rule appearing in both is craft. A rule appearing in one is style, and is
-marked as such.
+Agreement across these two corpora suggests a useful technique, not a universal law. The sample cannot establish effects on players or all genres.
 
 ---
 
-## The compression rule
+## Compress a scene by narrowing it
 
-This is the spine. Most bad AI game prose fails here and nowhere else.
+A short scene still needs a concrete action, detail and consequence. Reduce its scope rather than replacing it with a summary. “You find disturbing sketches” supplies information without staging discovery; stay with one sketch, one physical detail, one response available to the player.
 
-**Told to be brief, a model compresses by abstraction.** It writes the summary
-of a scene instead of a short scene. The word count drops, the effect goes
-to zero, and the instruction that caused it was "keep it brief."
-
-Given a beat where the player finds a dead scholar's sketchbook, the published
-text (≈200 words) does this: a physical action, a fruitless search, a
-discovery, one image rendered in real detail, an emotional beat, a hook. The
-AI version does this:
-
-> You examine Dyer's sketches and find disturbing images of an archway and
-> something terrible beneath it.
-
-Same information. One sentence. Nothing happens to the reader.
-
-**Rule: compress by scope reduction, never by abstraction. One moment, one
-room, one exchange — rendered fully. Never summarize three moments.**
-
-**Test (falsifiable):** if the passage could be a bullet in a design document
-without losing anything, it is a summary, not a scene. Rewrite it by picking
-the single most concrete thing in it and staying there.
-
-Failbetter states the positive form: results should describe *one action or
-closely-related actions and their consequences*, not strings of sequential
-actions. Both corpora converge on the same move — narrow the aperture, keep
-the detail.
-
-### The rendered-detail floor
-
-A scene that survives compression contains at least one thing a camera could
-photograph. Not an atmosphere, not a realization — an object, a gesture, a
-sound, a specific line of dialogue. If you cut the passage down and no
-photographable thing survives, you cut the wrong things.
-
----
+If a passage could become a design-document bullet without loss, check whether you intended a scene or merely an informational notice. Notices do not need scenic detail.
 
 ## Word-count bands
 
@@ -79,8 +45,7 @@ craft. Pick the row matching your delivery, or measure your own corpus.
 | outcome / vignette | **150–350 words** (p25 165, median 203, p75 329) | ≤ 100 words |
 | closing beat | 180–280 words | — |
 
-**Working default when you have no corpus: 150–350 words for a vignette, and a
-hard ceiling you write down before drafting.** The ceiling is the instrument.
+**Choose a provisional ceiling for the actual delivery surface before drafting. Do not transfer the printed campaign’s 150–350-word range to every game vignette.** The ceiling is the instrument.
 Without one, "keep it tight" is a weak ask and will be complied with by
 abstraction — see the compression rule.
 
@@ -89,80 +54,13 @@ for two moments that should be one, not an automatic cut.
 
 ---
 
-## Teaching copy is a third slot with its own rules
+## Teaching copy
 
-A tip, a tutorial notice, a HUD hint — a line under about twenty words whose job
-is to make a mechanic usable **right now** — is neither a vignette nor a branch
-label, and most of this skill does not apply to it. The compression rule and the
-rendered-detail floor are about scenes. Teaching copy is not a scene. It is an
-instruction competing with a threat for the player's attention.
+Teaching is its own slot: one usable concept, canonical game nouns, an action possible with currently available controls and information. Avoid premature referents, metaphor requiring an untaught model, and corrections to misconceptions the player has not expressed.
 
-Six rules, all checkable.
+Build a ledger of each line's trigger, introduced concepts and required concepts. Read it in possible firing orders. A definite referent (“the court”) before its introduction (“a court”) can fail even when each line reads well alone.
 
-**1. One concept per line.** If the line teaches two things, the player retains
-the first and the second is spent. Split it or drop one.
-
-**2. No forward references.** A line that names something the player has not met
-is a riddle, and a riddle in the teaching channel is worse than silence — it
-consumes the slot and teaches nothing. Ominous forward references are excellent
-and belong in the flavour channel, where a high miss rate costs nothing.
-
-**3. Canonical referents only.** One word per game noun, every time. See the
-referent ledger in **generated-content-quality**; this is where its findings land.
-
-**4. No metaphor above the player's current model.** *"Light is ground you do not
-have to fight for"* requires the player to already hold *darkness is contested
-space*. If the game has not taught that, the sentence is decoration wearing an
-instruction's clothes.
-
-**5. Do not negate a misconception the player may not have.** *"Gear comes out of
-your allowance, not out of the load you logged"* is answering an unasked
-question, and it introduces the wrong answer in the same breath as the right one.
-
-**6. Actionable within ten seconds, using only what is on screen.** This is the
-test:
-
-> **Test:** could the player act on this line in the next ten seconds, with only
-> what is currently visible? If not, it is flavour. Move it to the flavour
-> channel and free the slot.
-
-### The dependency order check
-
-The failure this catches is mechanical, invisible to per-line review, and I have
-now found it in two separate games on the first pass.
-
-Build a two-column table: every teaching line, the concepts it **introduces**, and
-the concepts it **uses**. Sort by fire order. **Any line that uses a concept a
-later line introduces is a bug.**
-
-Worked example. A logging game fires `haul` first —
-
-> WOOD IN YOUR ARMS IS NOT WOOD ON THE TRUCK. ONLY THE TRUCK **COUNTS**.
-
-— and `quota` second, which is the line that introduces the idea of counting
-toward anything. For the length of one notice the player holds a scoring rule for
-a score that does not exist yet. Neither line is wrong; the order is.
-
-The same bug appears in prose. A dungeon crawler says *"**THE COURT** EXPECTED
-SOMEONE"* on floor three and *"THE PROCESSION ENDS AT **A COURT**"* on floor four
-— definite article before the referent exists. **Grep your corpus for `THE
-<NOUN>` and check each first occurrence against the fire order.**
-
-### Density and pressure
-
-Teaching lands or fails on when it arrives, not only on what it says.
-
-- **Under threat, teaching is not received.** A line that fires during combat is
-  competing with survival and will lose. Either fire it before the threat or
-  accept that it is flavour.
-- **Count the lines per location and per minute.** Three panels for one building,
-  seven seconds apart, is not three lessons — it is one lesson and two
-  interruptions.
-- **Measure hit rates, and read the zeroes both ways.** A line that never fires
-  may have a broken trigger *or* may be describing a state the game never
-  produces. Those need opposite fixes, and the counter cannot tell them apart.
-
----
+Check delivery pressure and repeated interruptions. A trigger counter establishes firing, not reading or comprehension. A zero can mean a broken trigger or a state the game never produces; investigate before adding more copy.
 
 ## The information-state ledger
 
@@ -294,7 +192,7 @@ explanation; return once more at the end. In the AHLCG corpus a student's
 half-remembered Poe recitation appears in the prologue, again in a mid-campaign
 interlude, and again in the epilogue. It is never glossed.
 
-**Rule: three appearances, hours apart, zero explanation.** Explaining the
+**Working pattern: recurring appearances separated by meaningful play, without automatic explanation.** Explaining the
 callback on its second appearance destroys it. If you are worried the player
 missed it, that worry is what the log line is for.
 
@@ -321,29 +219,9 @@ cut it before you write a word.**
 
 ---
 
-## Entropy
+## Draft variation
 
-Model output for creative content converges hard. Two seeding moves, both
-cheap:
-
-1. **Seed from real entropy, not imagined randomness.** "Pick something random"
-   has a basin of its own. Take entropy from the environment — a commit SHA,
-   `openssl rand -hex 6`, a die rolled in the analysis tool, the low bits of a
-   file hash — and spend it on a constraint: which of five registers, which
-   sense leads, which object is present, which branch gets drafted first.
-   Never ship the seed as output.
-2. **Roll the draft order.** Combined with the failure-first rule above: rolling
-   which branch you write first is the difference between designed branches and
-   degraded ones.
-
-For character, faction, and place names specifically, this is a deeper problem
-with its own procedure — models converge on the same names across unrelated
-projects. Name the two or three candidates you would have defaulted to and rule
-them out before generating, and apply the portability test: *if the name would
-work equally well for a different project in a different genre, it is a mood,
-not a name.*
-
----
+When drafts converge, use an external seed to vary a meaningful constraint: leading sense, object, viewpoint or branch order. Randomness is a prompt aid, not evidence of quality. Follow the project's naming rules for names.
 
 ## Perspective
 
@@ -362,40 +240,11 @@ a man muttering.
 
 ---
 
-## AI tells
+## Revision checks
 
-Fix these before anything else; they are what makes drafted prose read as
-drafted.
+Cut assertions of the desired reaction (“the weight of the moment”), recap, adjective stacks replacing images, uniformly portentous endings, automatic symmetry and explanations of the joke or mystery. These can signal formulaic writing; punctuation or sentence length alone does not establish AI authorship or poor craft.
 
-**Structural**
-
-- The summary-instead-of-scene (see the compression rule) — the big one.
-- Recap of what the player already did.
-- Every paragraph ending on a portentous short sentence. *And then it moved.*
-- Perfectly symmetrical branch outcomes.
-- Explaining the mystery, the callback, or the joke.
-- Every NPC speaking in the same register.
-
-**Sentence-level**
-
-- Asserting the effect instead of causing it: *the weight of the moment settled
-  over you*, *a chill ran down your spine*, *you can't shake the feeling that…*
-- Adjective stacks doing the work of an image: *strange, unsettling, eerie*.
-- Tricolon on every beat: *the cold, the dark, the silence*.
-- Passive voice as a retreat. Failbetter: passive "drains energy from prose"
-  and signals a writer who has got distant from the text. Treat it as a
-  reminder to get back down there.
-- Single-sentence paragraphs used only to control pace. Failbetter calls this
-  "precious," and it is.
-- Em-dashes at AI density. They are the clearest tell in published prose.
-
-**Dialogue**
-
-Failbetter's test, adopted verbatim because nothing else is as fast: dialogue
-must **pass the say-this-shit test**. Read the line aloud. If no human would
-say it in that situation, it is exposition wearing quotation marks.
-
----
+Read dialogue aloud in character and situation. Give each speaker a want, a speech habit and something they avoid saying. Passive voice can be exactly right for an institutional notice; do not turn style advice into a universal ban.
 
 ## Story bible vs. in-game text
 
@@ -458,12 +307,4 @@ Run against any drafted passage.
 
 ---
 
-## Cross-References
-
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
-
-- **narrative-design** — Architecture and branch budget: the layer above
-- **cosmic-horror-register** — Tone, and the template for other registers
-- **generated-content-quality** — When the writing happens at volume
+These are project-selectable craft constraints, not proven laws of genre or player response. Validate tone with Bob; structural checks cannot certify dread or comedy.

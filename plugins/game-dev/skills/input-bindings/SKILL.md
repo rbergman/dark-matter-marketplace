@@ -1,6 +1,6 @@
 ---
 name: input-bindings
-description: "The input layer of a browser game: an action map on KeyboardEvent.code, key remapping ('press a key…', Esc cancels, swap on conflict with a notice and undo, reset), reserved keys, merging newly added actions into an old save, gamepad polling with edge detection and deadzones, button prompts that follow remaps and the last-used device, and hold/toggle options. Use when adding controls, a remap screen or gamepad support; when on-screen key hints are hard-coded; when a new action ships and old saves must keep working; or when players say 'I can't rebind that', 'the hint says F but I changed it', 'WASD is wrong on my AZERTY keyboard', 'my controller doesn't work', 'two actions are on the same key', or 'the prompt shows keyboard keys while I'm on the pad'. Owns bindings and prompts; settings-and-persistence owns storing them."
+description: "Implement browser game action maps, rebinding, conflict recovery, gamepad edges and current-device prompts."
 ---
 
 # Input Bindings
@@ -42,15 +42,7 @@ Typed sketch: `references/bindings.ts`, with pure rebind, undo and merge functio
 
 ## The problem
 
-| Failure | Seen in | Root cause |
-|---|---|---|
-| Key hints wrong after a remap | logarithmic | `[F] BUY` hard-coded in HTML and HUD strings |
-| Old save plus new action leaves the new action unbound, or sharing a key | timberwolf (fixed by `mergeBindings`) | Save loaded over defaults without re-checking collisions |
-| Duplicate binding wipes every binding | logarithmic | Sanitiser resets the whole keymap on any duplicate |
-| Bindings follow the label, not the key position | timberwolf | Stored `e.key`, so AZERTY players get WASD in the wrong places |
-| No way back to defaults | timberwolf | No reset |
-| Pad only in help text | redshifted | Pad bindings rendered as a static guide |
-| Pad couldn't unpause | Hard Deck (fixed) | Polled inside the sim tick |
+Bindings, live prompts and saved controls must agree after remapping and updates. Historical examples: [corpus failures](references/corpus-failures.md).
 
 ---
 
@@ -332,9 +324,7 @@ Each line names what the check cannot see.
 
 ## Cross-References
 
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
+Other topics: **game-design** `references/routing-map.md`.
 
 - **settings-and-persistence** — Stores, versions and migrates the binding map
 - **game-shell** — Owns Esc, clears held input on every screen open, and handles pad disconnects

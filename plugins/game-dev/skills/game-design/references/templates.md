@@ -30,7 +30,7 @@ When told "it feels wrong/boring/clunky," diagnose in order:
 | "I didn't know that would happen" | Clarity | Add telegraph, audio cue, UI indicator |
 | "I don't care" | Motivation | Connect to progression, increase stakes |
 | "It feels laggy" | Response | Add buffering, allow cancels, reduce lockouts |
-| "It feels weak" | Satisfaction | Add feedback channels (minimum 2) |
+| "It feels weak" | Satisfaction | Compare consequence, contrast and cue timing |
 | "It doesn't fit" | Fit | Adjust timing, weight, audio texture |
 | "I can't see what's happening" | Camera | Adjust framing, reduce visual noise |
 | "I didn't know I could do that" | UI/UX | Add contextual prompts, improve tutorialization |

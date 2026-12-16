@@ -1,6 +1,6 @@
 ---
 name: situational-ui
-description: "UI patterns only some browser games need, each with when to build it and when not to: radial menus (stick angle to sector, select on release, centre cancels, toggle option), inventory grids (spatial navigation, pick-up/put-down as the keyboard alternative to drag, live side panel versus pausing screen), dialogue boxes (press to reveal then advance, player-paced, backlog, adjustable timing) and photo mode (frozen sim, free camera, hidden HUD, canvas capture). Use when a game needs one of these and it isn't yet built, when reviewing one, or when deciding whether it's worth building; and when players say 'I picked the wrong slice', 'I can't move items without a mouse', 'the text skipped before I read it', 'I pressed once and lost the whole line', or 'the screenshot is black'. For diegetic HUDs see hud-readouts; for tutorial hints see player-ux; for accessibility presets see accessibility-design."
+description: "Decide when to use radial menus, inventory grids, dialogue, photo mode and other conditional game interfaces."
 ---
 
 # Situational UI
@@ -210,9 +210,7 @@ redshifted's `?capture=`, serves the team without a player-facing UI.
 
 ## Cross-References
 
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
+Other topics: **game-design** `references/routing-map.md`.
 
 - **game-shell** — Pausing by shape, Esc order and the fresh-press guard every pattern here relies on
 - **menu-navigation** — Spatial grid navigation and the one-highlight rule

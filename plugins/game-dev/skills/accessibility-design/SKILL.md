@@ -1,36 +1,15 @@
 ---
 name: accessibility-design
-description: "Use when designing any player-facing feature, evaluating a game for accessibility, responding to accessibility feedback, designing difficulty or assist options, adding subtitle/caption systems, implementing input remapping, or when a player reports they can't play. Covers the four accessibility pillars (visual, auditory, motor, cognitive), implementation tiers, colorblind design, subtitle standards, input accessibility, and testing methodology. Accessibility is a design discipline, not a post-launch checklist."
+description: "Check game access barriers, alternative cues, remapping, motion, flash safety and assist options with affected players."
 ---
 
 # Accessibility Design
 
-**Purpose:** Make games playable by the widest possible audience through deliberate, integrated design. Accessibility isn't a feature you bolt on — it's a lens you design through. Games designed for the margins are better for everyone.
+**Purpose:** Identify barriers to seeing, hearing, understanding and controlling play; provide alternatives and test them with affected players.
 
-**Standards:** This skill draws on WCAG (Web Content Accessibility Guidelines), the Xbox Accessibility Guidelines (XAG), and the Game Accessibility Guidelines (gameaccessibilityguidelines.com). These represent industry consensus, not aspirational ideals — major platforms now require or incentivize compliance.
+**Standards:** This skill draws on WCAG (Web Content Accessibility Guidelines), the Xbox Accessibility Guidelines (XAG), and the Game Accessibility Guidelines (gameaccessibilityguidelines.com). Use the applicable guideline and platform requirements; this skill does not establish certification compliance.
 
 **Sources:** The Game Accessibility Guidelines (gameaccessibilityguidelines.com), a collaborative industry/academic/specialist resource, are the practical baseline and the origin of the basic/intermediate/advanced tiering this skill's tiers follow. Contrast ratios are WCAG 2.1 (W3C). Colourblindness prevalence (~8% of men, ~0.5% of women of northern-European descent, so ~4-5% of a general population) is standard clinical epidemiology — the frequently-quoted "10% of players" figure is too high and this skill does not use it. Input and hardware guidance follows the AbleGamers Foundation and Microsoft's Inclusive Design toolkit.
-
----
-
-## Core Principle: Accessibility Is Design
-
-**When a player says "I can't play this" — that's a design failure, not a player limitation.**
-
-Accessibility features aren't accommodations for edge cases. They're design improvements that happen to be essential for some players and beneficial for all.
-
-| "Accessibility" Feature | Who It Was "For" | Who Actually Uses It |
-|------------------------|-------------------|----------------------|
-| Subtitles | Deaf/hard-of-hearing players | Everyone on public transit, in noisy rooms, or with sleeping partners |
-| Remappable controls | Players with motor disabilities | Everyone with a preference or non-standard controller |
-| High contrast mode | Low-vision players | Everyone on a mobile screen in sunlight |
-| Adjustable text size | Vision-impaired players | Everyone sitting far from a TV |
-| Difficulty options | Cognitive accessibility | Everyone whose skill level doesn't match one preset |
-| Motion reduction | Vestibular disorders | Everyone who gets motion sick from excessive camera shake |
-
-This is the curb-cut effect: design for the margins and the center benefits automatically.
-
-**Design rule:** If a feature helps 5% of players and harms 0%, ship it.
 
 ---
 
@@ -49,7 +28,7 @@ Players who are blind, have low vision, are colorblind, or are photosensitive.
 | Low contrast | 4.5:1 for text, 3:1 for large text (WCAG 1.4.3); 3:1 for UI components (WCAG 1.4.11) | WCAG 1.4.3, 1.4.11 (AA) |
 | No screen reader support | Semantic UI structure, text alternatives for images | WCAG 1.1.1 |
 | Fixed UI scale | Independent UI scaling separate from resolution, up to 200% | XAG 101 |
-| Photosensitive content | No more than 3 flashes per second, option to disable screen effects | WCAG 2.3.1, XAG 118 |
+| Photosensitive content | Assess flash frequency, area and luminance/red thresholds; offer reduction | WCAG 2.3.1, XAG 118 |
 | Motion-intensive effects | Motion reduction toggle (camera shake, screen bob, parallax) | WCAG 2.3.3, XAG 117 |
 
 ### Pillar 2: Auditory
@@ -71,7 +50,7 @@ Players with limited mobility, dexterity, or stamina — including temporary con
 
 | Barrier | Solution | Standard |
 |---------|----------|----------|
-| Hardcoded controls | Full remapping for ALL inputs, no exceptions | XAG 107 |
+| Hardcoded controls | Remap gameplay inputs; preserve a documented recovery path in menus | XAG 107 |
 | Hold-to-activate only | Toggle/hold option for every sustained input (sprint, aim, crouch) | XAG 107 |
 | Rapid button mashing | Alternative input (hold, auto-complete, reduced threshold) | GAG intermediate |
 | Precision timing | Adjustable timing windows, generous input buffers | XAG 108 |
@@ -100,7 +79,7 @@ Cognitive accessibility has the broadest overlap with general UX quality — thi
 
 ## Implementation Tiers
 
-Prioritize by ratio of players impacted to implementation cost.
+Assess barriers against the actual game and supported players. These tiers organize work; they do not justify postponing an essential access path.
 
 ### Tier 1 — Must-Have (ship before launch)
 
@@ -116,16 +95,12 @@ Each line is checkable, and carries why it is Tier 1.
       *starting value*, to test at your actual viewing distance.
 - [ ] **Contrast meets WCAG AA** — 4.5:1 for text, 3:1 for UI components.
 - [ ] **Motion reduction option** for camera shake, screen effects, parallax.
-      Roughly 35% of US adults over 40 have experienced vestibular dysfunction
-      (NIDCD); this is not a niche setting.
-- [ ] **No flashing above 3Hz**, or a reliable reduce/skip option. Photosensitive
-      epilepsy — this one can cause physical harm.
-- [ ] **Every input remappable.** No hardcoded bindings. Also a platform
-      certification requirement on major consoles.
+      Verify the setting reaches every moving effect; do not infer comfort from its presence.
+- [ ] **Assess flashing against WCAG 2.3.1**, including red-flash and area/luminance thresholds. Frequency alone is insufficient; an optional toggle does not establish conformance.
+- [ ] **Gameplay inputs remappable.** Document reserved recovery controls and any access gap; do not claim blanket platform certification.
 - [ ] **Toggle/hold option for every sustained input.** Minimal cost, large RSI
       and mobility impact.
-- [ ] **Subtitles with speaker identification.** ~15% of adults have some hearing
-      loss.
+- [ ] **Subtitles with speaker identification** whenever important speech exists.
 - [ ] **Independent volume sliders** for music, SFX, and voice at minimum.
 - [ ] **Difficulty options** — three presets, or granular parameters. Benefits the
       widest range of players of anything on this list.
@@ -135,7 +110,7 @@ Each line is checkable, and carries why it is Tier 1.
       to navigate unaided.
 - [ ] **Tutorials are clear, and either dismissible or timed long enough** with the duration adjustable up to at least 10× (XAG 116 allows either).
 
-### Tier 2 — Should-Have (first major update)
+### Tier 2 — Assess before launch
 
 - [ ] Colourblind simulation tested for protanopia, deuteranopia, and tritanopia
 - [ ] Full screen-reader support for menus
@@ -186,16 +161,6 @@ accessibility announcement; Can I Play That coverage).
 
 Common, frequently implemented poorly, and fixable at the design level rather than through post-hoc filters.
 
-### Prevalence and Types
-
-| Type | Affects | Confusion Pairs | Prevalence (Males) |
-|------|---------|-----------------|-------------------|
-| Protanopia/protanomaly | Red perception | Red-green, red-brown, red-orange | ~6% |
-| Deuteranopia/deuteranomaly | Green perception | Green-red, green-brown, green-yellow | ~5% |
-| Tritanopia/tritanomaly | Blue perception | Blue-yellow, blue-green | ~0.01% |
-
-**Combined:** roughly 1 in 12 males and 1 in 200 females have some form of color vision deficiency.
-
 ### The Design Rule
 
 **Never use color as the sole channel for information.** Pair every color distinction with shape, pattern, text, position, size, or brightness. Examples: team indicators use circle vs. triangle (not just red vs. blue), rarity uses border patterns (not just color tints), status effects show names (not just colored icons).
@@ -220,7 +185,7 @@ Common, frequently implemented poorly, and fixable at the design level rather th
 
 ### Testing Colorblind Design
 
-Simulate all three types during development using OS-level filters (macOS: Accessibility > Display > Color Filters; Windows: Color Filters). Test every screen where color conveys meaning — minimaps, rarity indicators, health bars, team colors, status effects, quest markers. If you can't distinguish two elements in simulation, players can't either.
+Simulate all three types during development using OS-level filters (macOS: Accessibility > Display > Color Filters; Windows: Color Filters). Test every screen where color conveys meaning — minimaps, rarity indicators, health bars, team colors, status effects, quest markers. A failed simulation flags a likely barrier; a pass does not establish readability for people with colour-vision deficiencies.
 
 ---
 
@@ -251,25 +216,25 @@ Simple Easy/Medium/Hard presets are better than nothing, but granular options gi
 
 ### Adaptive Difficulty
 
-Invisible adjustment based on player performance — the most accessible approach because it requires zero configuration. Track death frequency, completion time, and resource usage; adjust subtly (fewer spawns, wider timing windows, better drop rates). Never reveal the adaptation and always provide opt-out. See **progression-systems** for flow channel targeting.
+If adaptive difficulty serves the intended experience, explain its behaviour and offer opt-out. It is not a substitute for explicit assists. Test whether changes help the barrier without frustrating mastery; see **progression-systems**.
 
 ---
 
 ## Subtitle and Caption Design
 
-Bad subtitles are worse than none — they create false confidence that deaf/HoH players are getting the full experience.
+Check that subtitles preserve essential information; do not use them as a reason to omit captions or visual threat cues.
 
 ### Subtitle Requirements
 
 | Element | Requirement | Rationale |
 |---------|-------------|-----------|
-| Speaker identification | Name label and/or consistent color per speaker | Players can't identify speakers by voice |
-| Font size | Adjustable, minimum 24px at 1080p, recommended default 28px | Readability at distance and on small screens |
+| Speaker identification | Name label; colour may supplement but never replace it | Players can't identify speakers by voice |
+| Font size | Scalable; follow the platform-specific XAG 101 minima above | Readability at distance and on small screens |
 | Background | Semi-transparent letterbox, adjustable opacity (0-100%) | Ensures readability over any scene |
 | Line count | Maximum 2 lines on screen simultaneously | More lines overwhelm reading speed |
-| Reading speed | Maximum 150-170 words per minute | Based on comfortable reading pace research |
+| Reading speed | Starting range: 150–170 words per minute; test and allow more reading time | Based on comfortable reading pace research |
 | Positioning | Bottom-center default, adjustable | Different games/screens need different placement |
-| Formatting | No ALL CAPS for full sentences (reduces readability by ~10%) | Mixed case is faster to read |
+| Formatting | Use mixed case for full sentences | Mixed case is faster to read |
 
 ### Caption Design (Beyond Subtitles)
 
@@ -285,7 +250,7 @@ Captions describe non-speech audio — essential for deaf/HoH ambient narrative 
 
 ### Scaling Reference
 
-Scale proportionally with resolution: 24px minimum at 1080p → 48px at 4K. Recommended defaults: 28px at 1080p, 56px at 4K. Always offer a generous maximum (2x the default).
+Scale for viewing distance and effective viewport, not render resolution alone. Verify adjustable text on target devices; use the XAG 101 figures above as the applicable baseline.
 
 ---
 
@@ -293,11 +258,11 @@ Scale proportionally with resolution: 24px minimum at 1080p → 48px at 4K. Reco
 
 ### Remapping Requirements
 
-- **Every** input must be remappable — no exceptions for "core" actions
+- Remap gameplay actions. **input-bindings** documents reserved menu recovery controls and the resulting XAG 107 gap.
 - Support per-context remapping (menu vs. gameplay can differ)
 - Allow multiple inputs bound to the same action
 - Show current bindings in tutorials (don't show "Press X" if rebound to B)
-- Detect and warn about conflicts, but allow them
+- Use **input-bindings**’ conflict policy: swap, name the displaced action, offer undo.
 - Persist bindings across sessions
 
 ### Toggle vs. Hold
@@ -351,7 +316,7 @@ Accessibility testing is not general playtesting — "any 5 players" won't surfa
 - [ ] Colorblind simulation (all three types) — can you distinguish all meaningful elements?
 - [ ] One hand only — is it physically possible?
 - [ ] Minimum text size at TV distance — can you read everything?
-- [ ] Photosensitive check — any flashing above 3Hz?
+- [ ] Assess flashing against WCAG 2.3.1 frequency and general/red-flash thresholds; a toggle alone is not a pass.
 - [ ] Keyboard-only (no mouse) — are any features inaccessible?
 - [ ] Easiest difficulty — can a player struggling with timing/precision finish the game?
 
@@ -387,10 +352,10 @@ The Tier 1 and Tier 2 lists above are the checklist. Run them directly.
 
 ## Cross-References
 
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
+Other topics: **game-design** `references/routing-map.md`.
 
 - **player-ux** — The cognitive-load layer this extends
 - **audio-design** — Audio as an accessibility channel, and its failure modes
 - **game-feel** — Redundant feedback channels are an access requirement
+
+Primary checks: [GAG Basic](https://gameaccessibilityguidelines.com/basic/), [WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html). These establish requirements and alternatives, not that a specific game passed.

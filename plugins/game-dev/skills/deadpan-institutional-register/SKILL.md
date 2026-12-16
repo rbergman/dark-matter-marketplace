@@ -1,6 +1,6 @@
 ---
 name: deadpan-institutional-register
-description: "Tone and diction for comedy-horror where an institution processes the impossible without noticing: corporate horror, bureaucratic dread, workplace supernatural, company-town folk horror, the memo that mentions the wolves. Use when writing in-game text, tips, item descriptions, or flavour for a game whose joke is the organisation rather than the monster; when horror-comedy copy is landing as jokey rather than deadpan; when the monsters are becoming the punchline; or when satire is drifting into winking at the player. Instance two of the six-slot register template — see cosmic-horror-register for the template itself and how to build a third."
+description: "Write institutional comedy-horror through sincere procedure and administrative understatement. Use when the institution is the satirical target and the prose must avoid winking."
 ---
 
 # Deadpan Institutional Register
@@ -200,10 +200,8 @@ Run after the **game-narrative-craft** checklist, not instead of it.
 
 ## Cross-References
 
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
-
 - **game-narrative-craft** — structure, teaching copy, the information-state ledger; read it first
 - **cosmic-horror-register** — the six-slot template this instantiates, and its build rules
 - **generated-content-quality** — the referent ledger, which this register makes harder and more necessary
+
+These are project-selectable craft constraints, not proven laws of genre or player response. Validate tone with Bob; structural checks cannot certify dread or comedy.

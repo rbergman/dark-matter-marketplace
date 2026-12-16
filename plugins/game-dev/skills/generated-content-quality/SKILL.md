@@ -1,6 +1,6 @@
 ---
 name: generated-content-quality
-description: "Keep large bodies of authored-at-volume content from converging: events, quests, items, barks, enemy variants, flavour text, procedural encounters, LLM-written narrative. Use when producing a content pack, when the tenth generated item feels like the third, when per-item review keeps passing everything but the corpus reads samey, when adding to an existing content set, or when deciding what the next batch should contain. Covers the saturation ledger, dimension selection, quota setting, underused-cell seeding, near-duplicate review, and why per-item quality review structurally cannot detect corpus convergence. Applies to human-authored content at volume as much as to generated content."
+description: "Audit variety across a generated or authored content set. Use saturation and referent ledgers to spot repetition or missing combinations."
 ---
 
 # Generated Content Quality
@@ -236,10 +236,6 @@ and nobody notices until the corpus ships.
 
 
 ## Cross-References
-
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
 
 - **game-narrative-craft** — Per-item craft for narrative content
 - **playtest-design** — Turning a "samey" report into a countable finding

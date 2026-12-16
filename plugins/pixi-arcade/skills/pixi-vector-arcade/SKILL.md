@@ -5,7 +5,9 @@ description: Bootstrap browser-based games with PixiJS 8 and a modern retro/vect
 
 # PixiJS Vector Arcade Game Bootstrapping
 
-**Purpose:** Scaffold browser-based games with PixiJS 8 and modern retro/vector aesthetics. Produces architecture that handles 500+ entities at 60fps with no memory growth over 30+ minute sessions.
+**Purpose:** Scaffold browser-based games with PixiJS 8 and modern retro/vector aesthetics. Choose target hardware, workload and frame budget with the project. Replay the same stress scene in a production build and record frame-time tails and retained memory after repeated restarts. Verify a budget breach fails the check.
+
+Keep the simulation step runnable without Pixi. Feed a recorded input stream to both runners and compare state at matching ticks. If dm-game is available, use **game-ui-patterns** for the shared shell template and **game-verification** for browser evidence.
 
 ---
 

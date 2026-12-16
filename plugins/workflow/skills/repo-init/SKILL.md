@@ -198,7 +198,7 @@ ln -s AGENTS.md CLAUDE.md
 
 AGENTS.md is the canonical file; CLAUDE.md is a symlink so Claude Code discovers it automatically. Verify after creation: `readlink CLAUDE.md` should print `AGENTS.md`, and `test -e CLAUDE.md` should succeed (catches dangling symlinks).
 
-Customize the template for the specific project (update project description, add project-specific conventions).
+Link existing checks from the template. Put enforceable conventions in the build or tests. Keep only project-specific judgment and entry points in agent instructions. For a game project with dm-game available, start from **dm-game:game-design** and the **game-ui-patterns** template for shell and HUD coverage.
 
 **Symlink fallback (Windows or FS without symlink support):** if `ln -s` fails or symlinks aren't usable, use the stub pattern instead — keep AGENTS.md canonical and make CLAUDE.md a one-line stub:
 

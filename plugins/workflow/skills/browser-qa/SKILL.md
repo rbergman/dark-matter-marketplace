@@ -14,7 +14,7 @@ This skill covers **standard web applications** testable via Chrome DevTools. It
 - **Native mobile apps** — use platform-specific QA tools (e.g., Maestro for iOS/Android).
 - **CLI tools** — use bash-based testing, not browser QA.
 
-For projects outside browser-qa's scope, leave runtime criteria unresolved and note the recommended verification method.
+For canvas games use the project’s state probes and **dm-game:game-verification** when available. For other unsupported targets run the appropriate project checks. Identify remaining unobserved criteria explicitly.
 
 ## When to Use
 

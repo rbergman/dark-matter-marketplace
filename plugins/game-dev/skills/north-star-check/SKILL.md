@@ -1,6 +1,6 @@
 ---
 name: north-star-check
-description: "Check the build against the project's written north star, pillars, or design brief. Two tiers: a 60-second GLANCE at the start of any session touching game systems, and a full AUDIT at milestone boundaries, before multi-session tuning or optimization passes, or on demand. Use when starting game-systems work, before a tuning pass, at a milestone, or when asked whether the game has drifted from its intent. Catches drift that agents reliably miss by not re-reading the document."
+description: "Compare a build or tuning proposal to the written game brief. Check for drift or evidence that the brief needs revisiting."
 ---
 
 # north-star-check
@@ -79,10 +79,6 @@ Drift is not the failure. **Unnoticed drift is the failure.** A deliberate pivot
 ---
 
 ## Cross-References
-
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
 
 - **game-vision** — The document being checked against
 - **moment-capture** — Felt evidence of drift, captured at the time

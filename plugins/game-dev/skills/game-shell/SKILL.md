@@ -1,6 +1,6 @@
 ---
 name: game-shell
-description: "The screen stack of a browser game and every seam in it: the pause menu (Resume, Options, Restart, Quit), Esc/Start/B semantics, which screen owns input, auto-pause on tab hide, window blur, clock overload, lost pointer lock or a lost controller, guards so a held key never acts on the screen that just opened, unlocking audio on the first gesture, and the title, game-over and high-score flow. Use when adding or reviewing a pause menu, a modal or overlay, an Escape handler, a title or death screen, or anything that opens over play; and when players report 'Esc closed two menus', 'the pause menu has no restart', 'it unpaused itself', 'I died and it instantly started a new run', 'the controller can't unpause', 'no sound until I clicked twice', or 'I alt-tabbed and came back dead'. Owns the Escape mechanism, the auto-pause latch and fresh-press guards; menu-navigation owns focus inside a screen."
+description: "Implement browser game screen transitions, pause and modal ownership, held input guards and safe restart."
 ---
 
 # Game Shell
@@ -47,16 +47,7 @@ The title-to-restart flow is in `references/run-flow.md`.
 
 ## The problem
 
-Every corpus game built a shell, and most broke it in one of the same places:
-
-| Failure | Seen in | Root cause |
-|---|---|---|
-| One Esc closes two screens, or closes the menu it just opened | gravelight (fixed), redshifted (masked by guards), abduction-run (read from code, not reproduced); Hard Deck safe only by listener order | More than one listener handles Esc: a global pause hotkey plus a per-screen close, or pointer lock's Esc plus the menu's |
-| Held key acts on the new screen (death screen skipped, draft card picked mid-fire) | timberwolf (3 fix commits), redshifted, Hard Deck | The screen trusts the first keydown it sees |
-| Pause with no Restart or Quit, or Restart with no confirm | timberwolf, abduction-run, volatile-state-redux (no menu); redshifted (no confirm) | Pause built as a toggle, not a screen |
-| Game unpauses itself, or never pauses on alt-tab | redshifted, gravelight | Pause triggers scattered, with no single latch |
-| Pad can't unpause | Hard Deck (fixed) | Pad polled inside the sim tick, which stops while paused |
-| No sound after a pad-only start | every game (platform rule, not a bug) | Gamepad input is not a user-activation event |
+Competing screen handlers cause double Escape, stale input and accidental resume. Historical examples: [corpus failures](references/corpus-failures.md).
 
 ---
 
@@ -346,9 +337,7 @@ See **game-verification** for scripting these walks, and why a synthetic
 
 ## Cross-References
 
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
+Other topics: **game-design** `references/routing-map.md`.
 
 - **menu-navigation** — Focus inside the top screen; this skill decides which screen is on top
 - **pointer-lock** — Reports lost lock to the latch, and requests lock on the first gesture

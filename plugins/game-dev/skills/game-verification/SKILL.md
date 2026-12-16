@@ -1,50 +1,13 @@
 ---
 name: game-verification
-description: "The verification kit for a browser game, and what each instrument cannot see: headless sim sweeps across seeds and scenarios with an autopilot, determinism tests that diff the event log, mutation-checking a regression test, real-Chrome production perf harnesses with frame-time percentiles, and scripted UI walks (keyboard-only, pad-only, pointer-lock lose and regain, pause from every screen) driven by real CDP input and read from the app's own state. Use when deciding how to prove a change works, writing or reviewing tests for a game, adding a perf budget, testing menus and input flows, or reporting a result; and when someone says 'tests pass but it's broken', 'it works on my machine', 'the bot clears it so it's balanced', 'I can't reproduce it', or 'the test passed but I don't think it tests anything'. Every number reported comes with the instrument's blind spot."
+description: "Choose evidence for game changes, from reproducible simulation to production frame timing and browser input walks. Diagnose false greens."
 ---
 
 # Game Verification
 
-**Purpose:** Prove a game change with the cheapest instrument that can actually see
-the failure, and say what that instrument cannot see in the same breath as its
-result.
+Start with a failure the player could encounter. Map the feature to its real entry point, scenario, observable outcome and rerun command. Reuse project runners. For recurring bugs turn the invariant into a property test and preserve the smallest failing trace. A successful command that found zero tests proves nothing.
 
-**Sources:**
-- **Determinism, seeding and bot policy as instruments:**
-  **simulation-first-design** (its own sources: lockstep RTS practice, self-play
-  leagues). The four-stage procedure for proving a mechanic matters is
-  **mechanic-ablation**'s.
-- **Platform:**
-  - Playwright's `page.keyboard` and `page.mouse` dispatch input through the Chrome
-    DevTools Protocol (CDP), so the browser treats it as trusted, default actions
-    included.
-  - `element.dispatchEvent(new KeyboardEvent(…))` runs listeners and produces no
-    default action: no focus move, no slider step, no button activation (DOM
-    spec; the operator's driving-a-browser notes).
-- **Corpus mechanisms** (survey of nine Gorewood games, 2026-10-11):
-  - real keys, the app's own state, key repeat, editable fixtures and six
-    viewports: free-horses `scripts/check-options-browser.cjs`
-  - `window.__DEV__` state plus pixel reads, and frame byte-compare
-    (`just determinism`): gravelight `tools/dev-smoke.mjs`
-  - production perf with p95/p99/max budgets: free-horses
-    `profile-production.cjs`
-  - stress mode and per-seed determinism tests: Hard Deck `just perf`
-  - staged-state geometry checks, with mutation checks recorded in `docs/ui.md`:
-    timberwolf `tools/ui-check.mjs`
-  - 1000-run bot comparisons against a baseline: royal-inbox `evaluate:loop`
-  - pacing envelopes and an audio-source leak guard: logarithmic
-  - state hashes in the HUD, and `?benchmark`/`?soak`: volatile-state-redux
-- **The tags** (verified, felt, assumed) follow the plugin's design-verification
-  practice.
-
-The sketch `references/ui-walk.mjs` is a Playwright walk of the game-shell flows.
-- **Run** 2026-10-12 against the game-shell reference sketch in headless Chromium:
-  seven steps green.
-- **Mutation-checked:** with the shell's repeat guard disabled, the walk fails at
-  the "repeated Esc" assertion. That also confirms that two `keyboard.down` calls
-  deliver a real key repeat.
-
----
+Use **simulation-first-design** for headless rules and **unreal-engine** for native editor and packaged checks. The browser recipes below draw on Gorewood project experience. Adapt walks to supported surfaces and devices.
 
 ## The instrument table
 
@@ -55,7 +18,7 @@ Pick by the failure you need to see. Report by the column on the right.
 | **Unit test of a pure function** (Esc decision, rebind, stacking, toast queue) | Logic branches, edge values | Event order, timing, the DOM, the browser |
 | **Mutation check** (break the code, and the test must fail at the expected line) | Whether a test tests what it claims | Whether the test covers the *right* behaviour |
 | **Determinism test** (same seed twice, diff the full event log) | Hidden nondeterminism: `Math.random`, wall clock, unordered iteration | Determinism across machines, unless run on them; float drift between engines |
-| **Headless sim sweep** (seeds × scenarios × autopilot) | Balance envelopes, clear rates, pacing curves at scale | Everything a bot can't feel: legibility, satisfaction, fatigue, learning (simulation-first-design's table) |
+| **Headless sim sweep** (seeds × scenarios × autopilot) | Balance envelopes, clear rates, pacing curves at scale | Everything a bot can't feel: legibility, satisfaction, fatigue, learning (see **simulation-first-design**) |
 | **Real-Chrome production perf harness** | Frame-time percentiles, GC spikes, stress at scale on *this* machine | Other GPUs, thermals, mobile, and the dev build's different code paths |
 | **Scripted UI walk, real CDP input** | Focus, default actions, Esc order, key repeat, persistence across reload | Pads (unless shimmed), pointer lock (often refused under automation), screen readers, feel |
 | **Synthetic `dispatchEvent`** | That a listener is wired | **Default actions.** A test that "presses" a key this way and asserts the slider moved proves nothing |
@@ -87,8 +50,7 @@ gravelight has a `dev-stripped` recipe that greps the bundle.
 ### 2. Real input, or say it isn't
 
 - **Keyboard and mouse:** Playwright `page.keyboard.press`, `down`/`up` (two
-  `down`s produce a key repeat), and `page.mouse`. All go through CDP and are
-  trusted.
+  `down`s produce a key repeat), and `page.mouse`. In Chromium these use browser input via CDP. Check default behavior in the target browser.
 - **Gamepad:** CDP has no pad input. Shim `navigator.getGamepads` behind the dev
   flag with scripted button states, and run the shell and nav code against it.
   - *Blind to:* real hardware mappings, deadzone drift, disconnects.
@@ -103,9 +65,9 @@ gravelight has a `dev-stripped` recipe that greps the bundle.
   here, because blur has no default action to miss. It proves the latch is wired,
   not that the browser fires the event; the manual alt-tab check covers that.
 
-### 3. The UI walks every game runs
+### 3. Browser walks
 
-Each one is a script, re-run before every release:
+Script the applicable flows and repeat on the release candidate:
 
 1. **Pause from every screen:** title, play, draft, death, Options-over-title,
    Options-over-pause. Esc, P and Start each do their single expected thing.
@@ -124,19 +86,14 @@ Each one is a script, re-run before every release:
    landscape phone. No overflow, and focus is visible at each.
 8. **Pointer lock:** the manual pass from rule 2.
 
-### 4. Determinism before any sweep
+### 4. Replay
 
-A sweep over a nondeterministic sim measures noise. Before the first sweep:
-- same seed, two runs, diff the **event log**, not the outcome
-- then same seed on a second machine, if results will be compared across machines
-
-Gravelight extends this to rendered frames: capture frames are byte-stable because
-shake is driven by the tick, not by `Math.random`.
+Compare recorded inputs and events with the headless run. Use the first divergent tick to isolate clock, RNG or ordering differences.
 
 ### 5. Every regression test is mutation-checked once
 
 When a test is written after the fix, confirm it would have caught the bug.
-1. Revert the fix, or break the line.
+1. Use a failing pre-fix case or introduce a targeted fault in an isolated copy.
 2. Watch the test fail *at the expected assertion*.
 3. Restore.
 
@@ -188,26 +145,12 @@ tests and *assumed* about everything else.
 
 ---
 
-## Verification checklist
 
-- [ ] Every pure decision function the game's skills name has a unit test, and one
-      mutation check on record.
-- [ ] Determinism: two runs, same seed, same event log.
-- [ ] The UI walks in rule 3 exist as scripts and pass, with each run's blind spots
-      listed in its output.
-- [ ] Perf: production build, real Chrome, percentiles against a budget, machine
-      named.
-- [ ] One manual pass on real pads and real pointer lock, recorded.
-- [ ] Every reported number has its instrument's blind spot attached.
-
----
 
 ## Cross-References
-
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
 
 - **simulation-first-design** — Determinism and bot policy as the sim-side instrument
 - **mechanic-ablation** — The procedure for proving a mechanic affects outcomes
 - **playtest-design** — The instrument for everything above that only a person can see
+
+Adapt the [browser walk](references/ui-walk.mjs) to the actual screen identifiers and state probes.

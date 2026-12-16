@@ -23,20 +23,11 @@ overhead exceeding return on small features. Scale the spec to the work.
 
 ## Protocol
 
-### 1. Interview to the goal (3–6 questions, not a ceremony)
+### 1. Ground the outcome
 
-The operator states a task; the spec needs the goal — the decision or outcome
-the work drives. Ask narrow questions that discriminate between implementations:
+Read the actual entry point, callers, tests and failure evidence. Verify paths and assumptions against the current revision. Translate vague wishes into a decision, an observable example and a counterexample. Ask only where the answer changes scope, authority or acceptance. Leave subjective acceptance to the intended person.
 
-- What decision/outcome does this serve? What does done *enable*?
-- What must NOT change (invariants, non-goals, scope boundary)?
-- What's the felt acceptance criterion? (Feel belongs to the operator — an
-  unspecified feel target gets silently filled by a proxy metric. Ask; don't
-  substitute.)
-- Which known decision would you most regret being assumed?
-
-Skip questions the request or the repo already answers. If the operator has
-answered everything up front, say so and go straight to the draft.
+For an ambitious target, test what would have to disappear or change structurally to achieve it. Measure the baseline and protect behavior before optimizing. A deletion quota or speedup wish is a hypothesis unless explicitly required.
 
 ### 1b. Study the best existing solutions (when they exist)
 
@@ -114,7 +105,9 @@ ambiguity to the lead instead of silently changing the contract.
 
 ## After the spec
 
-- Implementation proceeds per the Disciplined Development Loop.
+- Make one slice reproducible before multiplying implementation work. Use the existing feature map or record a short row linking user action → real entry point → check command → expected evidence. Add a thin CLI only where repeat interactions justify it. Demonstrate a failure and a pass.
+- Review the outcome alongside the diff. Choose the cheapest discriminating artifact, such as a property counterexample, state transition trace, or runtime capture. Reserve formal methods for invariants whose risk warrants them.
+- For recurring errors prefer types, structure, tests or a lint over another instruction. To retire uncertain advice compare matched tasks with and without it, hide the variant from the judge and keep the rule only if it changes an important outcome. Preserve required safety and authority constraints.
 - **Judging slices.** An independent judge checks each criterion against exact
   evidence: the reviewed commit or build, and what was observed. Never rewrite a
   criterion to make a failed implementation pass. A criterion that cannot be

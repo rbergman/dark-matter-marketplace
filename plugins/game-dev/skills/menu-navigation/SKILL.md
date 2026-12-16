@@ -1,6 +1,6 @@
 ---
 name: menu-navigation
-description: "Focus and navigation inside game menus for keyboard, mouse and gamepad: which item is focused when a screen opens, arrow/D-pad/stick movement with wrap rules, grid spatial navigation, one shared highlight across mouse and keys, a visible focus ring for pad users, focus trapped in the top screen and restored to the opener, and hotkeys that keep working beside focused buttons. Use when building or reviewing any menu, options screen, shop, card grid or dialog; when adding gamepad support to menus; when choosing DOM or canvas-drawn menus; or when players say 'I can't get back to the button with the keyboard', 'the controller does nothing in the menu', 'focus vanished', 'there are two highlights', 'the hotkeys stopped working after I clicked', or 'the shop loses my place'. game-shell decides which screen is on top; this skill moves focus inside it."
+description: "Debug menu focus, keyboard and controller navigation, repeat behavior and focus restoration."
 ---
 
 # Menu Navigation
@@ -39,14 +39,7 @@ Typed sketch: `references/nav.ts`.
 
 ## The problem
 
-| Failure | Seen in | Root cause |
-|---|---|---|
-| Settings screen unreachable by keyboard or pad | redshifted | Canvas-drawn panel with no focusables; a navigation helper existed and was never wired |
-| Every hotkey dead after one click on a HUD button | volatile-state-redux (read from code, not reproduced) | "Block hotkeys while a button has focus", applied to all keys |
-| Shop loses keyboard focus every second | logarithmic (read from code, not reproduced) | `innerHTML` re-render at 1 Hz while open |
-| Focus lands on the first item, not where the player came from | Hard Deck | Pop focuses "first item of the new top" |
-| Gameplay Tab fights menu Tab | free-horses (inference) | Default binding on Tab, with HUD buttons in the tab order |
-| A highlight outlives the cursor | gravelight (fixed) | Hover and keyboard tracked as two highlights |
+Focus must remain reachable, visible and stable across devices and screen changes. Historical examples: [corpus failures](references/corpus-failures.md).
 
 ---
 
@@ -243,9 +236,7 @@ else on this list matters yet.
 
 ## Cross-References
 
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
+Other topics: **game-design** `references/routing-map.md`.
 
 - **game-shell** — Which screen is on top, Esc and B, and the fresh-press guard
 - **input-bindings** — Pad polling, glyphs, and the remap capture state

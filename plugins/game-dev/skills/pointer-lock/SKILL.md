@@ -1,6 +1,6 @@
 ---
 name: pointer-lock
-description: "Pointer lock in a browser game: deriving whether the mouse should be captured every frame from named unlock reasons (a menu, a map, a debug pane, a player preference), requesting it from a user gesture or right after the game's own release, Chrome's 1250 ms refusal after the player escapes a lock, retrying while the click's activation is still live, reporting a lost lock to the pause latch, giving back a lock granted too late, falling back when raw input is unsupported, locking before fullscreen, virtual cursors, a fallback look mode when lock is denied, and where the reticle should read from. Use when adding mouse-look or mouse aiming, when menus open over a locked pointer, or when players report 'the mouse won't recapture after the menu', 'clicking does nothing for a second', 'I pressed Esc and the game kept running', 'the cursor is stuck in the window', or 'the reticle jitters'. game-shell owns pausing; this skill owns the lock."
+description: "Debug browser mouse capture, unlock events, virtual cursors and safe recovery after Escape or focus loss."
 ---
 
 # Pointer Lock
@@ -51,13 +51,7 @@ The tests were mutation-checked on the in-flight guard.
 
 ## The problem
 
-| Failure | Seen in | Root cause |
-|---|---|---|
-| Lock never comes back after a modal | the reason this skill exists (operator brief) | A single request after closing a menu falls inside the cooldown, or has no activation, and is never retried |
-| Our own release reported as a loss, so pause opens behind a closing menu | redshifted (fixed `0db70d39`) | `want` cleared *after* `exitPointerLock()` |
-| Lock granted after the player opened a menu | redshifted (no give-back) | A late-resolving request is kept |
-| Retry comment claims a timer that doesn't exist | abduction-run (read from code) | Lock returns only on a canvas click or a state change |
-| Esc unlocks, and the sim keeps running | redshifted (no blur pause; lock loss was the only trigger) | Lock loss not wired to one pause latch |
+Asynchronous lock grants, browser escape and activation rules can disagree with play state. Historical examples: [corpus failures](references/corpus-failures.md).
 
 ---
 
@@ -279,9 +273,7 @@ Each line names what the check cannot see.
 
 ## Cross-References
 
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
+Other topics: **game-design** `references/routing-map.md`.
 
 - **game-shell** — The auto-pause latch a lost lock reports to, and `onStackChange` for the `'screen'` reason
 - **hud-readouts** — Interpolated render state for world-anchored aim markers

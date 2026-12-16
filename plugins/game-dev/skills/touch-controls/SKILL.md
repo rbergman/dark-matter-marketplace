@@ -1,6 +1,6 @@
 ---
 name: touch-controls
-description: "Touch controls for browser action games on phones and tablets: switching to touch on the first touch rather than by sniffing the device; pointer events with one pointerId per control, released on every way a touch can end; the CSS that stops scroll, zoom, callouts and pull-to-refresh; floating versus fixed virtual sticks, dead zones without a jump; the 'third input' problem of firing on a phone (stick threshold, hold button, auto-fire, tap-on-target) and what each costs; button size, spacing and thumb reach; rotate cards, missing fullscreen and missing vibration on iPhone; and what emulated touch can and cannot verify. Use when adding touch play to a game, reviewing a mobile build, or when players say 'it scrolls instead of moving', 'my thumb slid off the stick', 'the stick stays stuck after a call', 'I can't aim and shoot at once', 'the buttons are too small', 'it zoomed in when I tapped twice' or 'it doesn't fill the screen on my iPhone'. Keyboard and pad input are input-bindings'."
+description: "Implement phone and tablet game input, multi-touch sticks, cancellation, orientation and browser gesture handling."
 ---
 
 # Touch Controls
@@ -46,17 +46,7 @@ twin stick with per-pointer ownership, and release on cancel, blur and hide.
 
 ## The problem
 
-| Failure | Root cause | Rule |
-|---|---|---|
-| Swiping the stick scrolls or zooms the page | No `touch-action: none` on the play surface | 3 |
-| A tap also fires the mouse cannon or requests pointer lock | Compatibility mouse events after the touch | 2 |
-| A stick stays held after a call or a notification | `pointercancel` and page-hide not handled | 2 |
-| A touch laptop shows sticks over mouse play | Detecting the device instead of the input | 1 |
-| The thumb slides off a fixed stick | Fixed base, no follow | 4 |
-| The ship creeps with a resting thumb, or jumps out of the dead zone | No dead zone, or one that clips instead of rescaling | 4 |
-| "I can't aim and shoot at once" | A separate fire button takes the aiming thumb | 5 |
-| Buttons mis-hit | Too small, too close, or out of thumb reach | 6 |
-| A portrait phone shows a letterboxed sliver | No rotate card; the manifest's orientation is ignored on iOS | 7 |
+Touch needs simultaneous actions and reliable release without fighting browser gestures. Historical examples: [corpus failures](references/corpus-failures.md).
 
 ---
 
@@ -276,9 +266,7 @@ Each line names what the check cannot see.
 
 ## Cross-References
 
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
+Other topics: **game-design** `references/routing-map.md`.
 
 - **input-bindings** — The actions touch feeds, the last-device rule, and the gamepad stick maths
 - **game-shell** — On-screen pause, auto-pause from the rotate card and page hide, and the audio unlock

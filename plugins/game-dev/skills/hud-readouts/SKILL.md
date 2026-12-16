@@ -1,6 +1,6 @@
 ---
 name: hud-readouts
-description: "Building HUD elements for a browser game that read correctly and move smoothly: choosing DOM overlay, canvas or diegetic for each element, reading interpolated render state for anything anchored to the world, writing the DOM only on change, time-based (not per-frame) HUD timers that freeze under pause, objective compasses and off-screen edge arrows, minimap and radar, score and combo readouts, and a toast and notification queue with tiers, caps, dedupe and adjustable duration. Use when adding or reviewing a HUD element, a waypoint or objective marker, a damage-direction indicator, a minimap, a score counter or an achievement popup; and when players say 'the marker jitters', 'the arrow points the wrong way', 'I missed the message', 'notifications pile up', 'the HUD shakes with the camera', or 'it's smooth at 60 Hz but stutters on my 144 Hz screen'. player-ux owns what the HUD should show; this skill owns how a readout is fed and drawn."
+description: "Build game HUD markers, edge arrows, compass, minimap, scores and notification queues aligned with rendered state."
 ---
 
 # HUD Readouts
@@ -40,14 +40,7 @@ toast queue.
 
 ## The problem
 
-| Failure | Seen in | Root cause |
-|---|---|---|
-| Markers judder on 120/144 Hz displays | timberwolf, gravelight, free-horses (read from code, not reproduced) | HUD and world read raw 60 Hz sim state; no interpolation |
-| Hit flash lasts half as long at 120 Hz | Hard Deck (`flashT -= 1/60` per frame) | Timer counted in frames, not seconds |
-| HUD labels shake with the camera | free-horses' ui-plan warns against it | Screen-space HUD drawn inside the shaken camera container |
-| Arrow shown for a target hidden behind the HUD dock | timberwolf (fixed, `hudInset`) | On-screen test used the full viewport |
-| Toasts pile up and cover play | Hard Deck (uncapped timeouts), logarithmic (unbounded queue, no dedupe) | No queue, cap or tier |
-| About 20 fix commits in one compass (survey count) | redshifted | Arrow kinds added one at a time, with no shared placement rule |
+A readout can be numerically correct but stale, jittering, obscured or mistimed. Historical examples: [corpus failures](references/corpus-failures.md).
 
 ---
 
@@ -248,9 +241,7 @@ Each line names what the check cannot see.
 
 ## Cross-References
 
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
+Other topics: **game-design** `references/routing-map.md`.
 
 - **player-ux** — What belongs on the HUD at all, and the attention budget
 - **game-feel** — Hit flash, vignette and shake budgets; this skill draws the HUD around them

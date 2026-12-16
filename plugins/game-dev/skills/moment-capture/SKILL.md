@@ -1,6 +1,6 @@
 ---
 name: moment-capture
-description: "Capture the player's felt reactions to play verbatim into an append-only docs/moments.md, at the time they happen. Use whenever someone reports an aesthetic, emotional, or semantic reaction to playing — 'feels chunky', 'that's satisfying', 'this doesn't read right', 'I stopped watching', 'attack timing is unclear'. Positive reactions matter as much as negative ones. Felt reactions decay fast and get rationalised on recall, so the verbatim record beats a reconstruction. Not for bug reports, feature requests, or performance complaints — those belong in the tracker. For designing a structured session around these reactions use playtest-design."
+description: "Record an actual player’s felt reaction verbatim during play in the project moments log."
 ---
 
 # moment-capture
@@ -56,10 +56,6 @@ Leave `Generalizable` empty at capture. It gets filled during a postmortem pass,
 ---
 
 ## Cross-References
-
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
 
 - **playtest-design** — Structured observation around the captured moment
 - **north-star-check** — Reactions are the earliest drift signal

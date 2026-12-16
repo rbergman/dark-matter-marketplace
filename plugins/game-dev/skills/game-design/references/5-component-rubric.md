@@ -9,7 +9,7 @@ For significant features, evaluate each component across four dimensions.
 | **Signals** | Visual tells, audio cues, UI states, animation windups, camera behavior |
 | **Rules** | When telegraph triggers, what overrides it, minimum duration before resolution |
 | **Knobs** | Indicator duration, readability distance, contrast, cue timing |
-| **Acceptance Test** | Can a new player predict outcomes 8/10 times within 2 minutes of encountering the mechanic? |
+| **Acceptance Test** | Can a new player predict outcomes before resolution on first encounter? |
 
 ## Motivation (Stakes)
 
@@ -49,14 +49,6 @@ For significant features, evaluate each component across four dimensions.
 
 ---
 
-## Priority Resolution
+## Tradeoffs
 
-When components conflict, resolve in this order:
-
-1. **Response** - Player must feel in control
-2. **Clarity** - Player must understand what happened
-3. **Satisfaction** - Player must feel the impact
-4. **Fit** - Experience must match fantasy
-5. **Motivation** - Stakes can be adjusted last
-
-Example: If making an attack feel "weighty" (Fit) would make it feel "laggy" (Response), prioritize Response. Find weight through feedback channels instead.
+Try acknowledging the input immediately while delaying resolution to convey weight. Compare control and fit in play before deciding which matters more.

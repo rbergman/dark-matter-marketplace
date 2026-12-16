@@ -1,6 +1,6 @@
 ---
 name: cosmic-horror-register
-description: "Tone, diction, and sensory palette for cosmic-horror game narrative — Lovecraftian, weird-fiction, eldritch, Arkham-adjacent, deep-time or deep-space dread. Use when writing or reviewing in-game text, story bibles, item descriptions, or interstitials for a cosmic-horror game; when horror prose reads as generic spooky rather than cosmic; when the mystery is being over-explained; or when a draft is leaning on words like eldritch, unspeakable, or indescribable to do the work. Also the worked example of the six-slot register template — read the Register template section to build folk-horror, noir, comic, or any other tonal register the same way. Layers on top of game-narrative-craft, which supplies the structural rules; this skill supplies only tone."
+description: "Apply a restrained cosmic-horror house register: concrete representational failure, human-scale payoff and unexplained ontology. Includes a reusable six-slot register template."
 ---
 
 # Cosmic Horror Register
@@ -87,9 +87,7 @@ a feeling the prose was supposed to produce.
 > the void · ancient evil · primordial darkness
 
 They are not banned — Lovecraft used them and the tradition carries them. But
-each costs one, and the budget is roughly **one per thousand words**. If two
-appear in a 200-word vignette, the vignette is describing its genre rather than
-its events.
+check each in context rather than enforcing an arbitrary word quota. Repeated labels may be replacing events.
 
 The test: delete the word. If the sentence loses nothing, it was doing nothing.
 If the sentence collapses, the sentence was resting on it, which is worse.
@@ -98,8 +96,7 @@ If the sentence collapses, the sentence was resting on it, which is worse.
 
 ## Slot 3 — Sensory palette
 
-What this register notices, and in what proportion. Cosmic horror is
-**cold, quiet, and wrong in the details** — not loud, not gory, not fast.
+What this register notices, and in what proportion. This register chooses **cold, quiet, and wrong in the details**. Cosmic horror more broadly can be loud, bodily, contemporary, or fast.
 
 **Leads with:** temperature, silence and its interruptions, texture, geometry
 that doesn't resolve, smell (badly underused and highly effective), duration
@@ -129,8 +126,7 @@ attenuation, telemetry, remains, interval, the wrong number of.
 
 ## Slot 4 — What is never explained
 
-Cosmic horror is the genre most damaged by resolution, and AI drafts resolve
-compulsively — the model has the design document and wants to be helpful.
+For this register, reserve some uncertainty. A draft written from the full design document can disclose more than the intended player experience permits.
 
 **Never explain:**
 
@@ -232,7 +228,6 @@ Run *after* the **game-narrative-craft** checklist, not instead of it.
 
 - [ ] Is the payoff human-scaled while the threat is cosmic?
 - [ ] Is any ineffability asserted rather than dramatized as a specific failure?
-- [ ] Vocabulary-trap words: more than one per thousand words?
 - [ ] Does each trap word survive the deletion test?
 - [ ] Is the wrong detail specifiable in one clause, and left unremarked?
 - [ ] Can the reader follow the physical sequence of events exactly?
@@ -248,8 +243,7 @@ Run *after* the **game-narrative-craft** checklist, not instead of it.
 To build another register — folk horror, noir, comic fantasy, hopepunk,
 techno-thriller — fill the same six slots. **deadpan-institutional-register** is
 the worked second instance: it shares nothing with this one but structure, which
-is the evidence that the slots are the reusable part. The slots are the reusable part;
-everything above is one filling of them.
+is the evidence that the slots are the reusable part. The slots are reusable; the choices above are one filling.
 
 | slot | question it answers | what a filled slot looks like |
 |---|---|---|
@@ -268,7 +262,7 @@ everything above is one filling of them.
    back"; slot 2 has the deletion test. If you cannot write the test, you have
    not understood the slot yet.
 2. **The vocabulary trap list is mandatory and specific.** Every register has
-   words that announce the genre and do no work. Name them and set a budget.
+   words that announce the genre and do no work. Name them and test whether each occurrence earns its place.
    For noir: *rain-slicked*, *dame*, *the city never sleeps*. For folk horror:
    *the old ways*, *wicker*, *the harvest*. This list is the single
    highest-yield part of a register skill, because it is the part that
@@ -291,11 +285,4 @@ source produces a house style and mislabels it as a genre.
 
 ---
 
-## Cross-References
-
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
-
-- **game-narrative-craft** — Structure; read it first, this assumes it
-- **narrative-design** — Quest architecture and branch budget
+These are project-selectable craft constraints, not proven laws of genre or player response. Validate tone with Bob; structural checks cannot certify dread or comedy.

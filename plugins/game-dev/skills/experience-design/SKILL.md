@@ -1,205 +1,30 @@
 ---
 name: experience-design
-description: "Session-level engagement: core loop health, the experience triangle (mechanics, fiction, feedback), emotion layering, tension curves, pacing, and whether choices are meaningful. Use when designing or diagnosing the engagement loop, planning the emotional arc of a session or campaign, deciding what to cut, or when a feature is mechanically complete and still not fun. Reach for this on 'it works but it's boring', 'it's samey', 'sessions feel forgettable', or 'the choices don't matter'. This is the session altitude: for a single mechanic's quality use game-design, for moment-to-moment impact use game-feel, for system-of-systems depth use systems-design."
+description: "Diagnose session-level boredom, repetition, weak choices and pacing. Connect rules and player behavior to the intended experience; individual response belongs to game-feel."
 ---
 
 # Experience Design
 
-**Purpose:** Tools for designing, diagnosing, and improving the player *experience* — not the feature set. Games are systems that generate experiences; this skill helps you build better generators.
+Owns the emotional and decision arc of a session. **game-vision** sets the promise; **game-feel** owns individual responses; **systems-design** owns interactions.
 
-**Sources:** The Experience Triangle restates the MDA framework (Hunicke, LeBlanc & Zubek, "MDA: A Formal Approach to Game Design and Game Research," AAAI 2004) with Feedback substituted for MDA's Aesthetics. Meaningful-choice criteria follow Sid Meier's "a series of interesting decisions." The dissonance test is the ludonarrative-dissonance argument (Clint Hocking, 2007). Pacing and cognitive-load claims draw on Celia Hodent, *The Gamer's Brain* (2017).
+## Diagnose a specific moment
 
----
+Locate where the reported experience changes. Write what the player knows, wants, can do, risks, and perceives there. “Boring” can mean repetition, confusion, low stakes, exhaustion, or a missing reason to care; these demand different interventions.
 
-## Core Framework: The Experience Triangle
+Trace rules → behavior → experience. Fiction and audiovisual feedback help explain the result, but they are not substitutes for MDA's dynamics and aesthetics.
 
-Every moment of gameplay is the product of three forces:
+## Change the choice or its context
 
-```
-        Mechanics
-       (what players do)
-          /    \
-         /      \
-        /        \
-   Fiction ——— Feedback
- (what it means)  (what players perceive)
-```
+- A meaningful choice changes an outcome the player values and gives enough information to form an intention. Not every action needs a strategic trade-off; expression, execution, discovery, and comfortable routine can be the point.
+- Compare viable alternatives in the actual context. An obvious answer can teach a rule; repeating it indefinitely may make a choice ceremonial.
+- Vary pressure and available attention. Recovery can support reflection, exploration, or preparation. Constant escalation and a mandatory climax every session are not universal requirements.
+- After introducing a rule, offer a chance to use it before combining it with another demand.
+- Check whether mechanics reward behavior that contradicts the intended fiction. Decide whether that friction is deliberate before repairing it.
 
-- **Mechanics** — The systems and rules. What inputs are available? What outcomes are possible?
-- **Fiction** — The narrative and thematic wrapper. What does this action *mean* in the game world?
-- **Feedback** — What the player sees, hears, and feels in response. How does the system communicate?
+## Test
 
-**Diagnostic:** When something feels wrong, identify which vertex is weak:
+Predict the changed behavior before modifying the session. Observe the relevant segment and ask the player to explain a choice afterward. Logs reveal actions and timing, not boredom or emotional meaning; player reports reveal a reaction, not its cause. Leave both and the remaining uncertainty.
 
-| Symptom | Weak Vertex | Fix Direction |
-|---------|-------------|---------------|
-| "I don't know what to do" | Mechanics (unclear rules) | Simplify options, add tutorials |
-| "I don't care" | Fiction (no meaning) | Connect to stakes, add narrative weight |
-| "Did that work?" | Feedback (no response) | Add visual/audio/haptic confirmation |
-| "It's boring" | Mechanics + Fiction gap | Close the gap — make actions feel consequential |
-| "It's confusing" | All three misaligned | Strip back and realign around one clear experience |
+## Sources
 
----
-
-## The Engagement Loop
-
-Every game runs on loops. The tightest one is the core engagement loop:
-
-```
-Action → Feedback → Evaluation → Decision → Action ...
-```
-
-1. **Action** — Player does something (the mechanic)
-2. **Feedback** — System responds (perceivable, timely, proportional)
-3. **Evaluation** — Player assesses the outcome (cognitive processing)
-4. **Decision** — Player chooses what to do next (meaningful choice)
-
-### Loop Health Check
-
-- [ ] Can a player complete the loop in < 10 seconds? (Core loop should be fast)
-- [ ] Is the feedback immediate and perceivable?
-- [ ] Does evaluation involve genuine uncertainty? (If outcome is always obvious, the loop is dead)
-- [ ] Does the decision feel like a real choice? (Not "one right answer")
-- [ ] Does the loop build toward a larger loop? (Session loop, progression loop)
-
-### Nested Loop Structure
-
-```
-Core loop:     move → shoot → evaluate → reposition     (seconds)
-Session loop:  mission → rewards → loadout → next mission  (minutes)
-Meta loop:     campaign → unlock → new content → campaign   (hours/days)
-```
-
-Each loop should be satisfying on its own while feeding into the next.
-
----
-
-## Emotion Layering
-
-The best moments layer multiple emotions simultaneously. Design for this:
-
-1. **Name the primary emotion** — not "fun" (too vague), but *mastery satisfaction*, *discovery delight*, *social triumph*, *creative pride*
-2. **Add a contrasting undercurrent** — tension + anticipation, relief + pride, curiosity + apprehension
-3. **Use fiction to bridge them** — narrative context turns mechanical outcomes into emotional ones
-4. **Leave room for emergence** — don't over-specify; let the system surprise
-
-**Anti-pattern:** Designing for "fun." Fun is an umbrella over dozens of specific emotions that require different design approaches.
-
----
-
-## The Elegance Test
-
-For any mechanic or feature, evaluate:
-
-```
-Elegance = Emotional Payoff / (Player Attention Cost + Upkeep Cost)
-```
-
-| Factor | Question |
-|--------|----------|
-| **Emotional payoff** | What does the player feel? How intensely? How often? |
-| **Attention cost** | How much must the player learn, remember, and track? |
-| **Upkeep cost** | How much must be tuned and kept working as the game grows? |
-
-- **High elegance:** Simple to learn, stable to tune, produces rich emotional variety
-- **Low elegance:** Complex to understand, fragile to tune, produces tepid engagement
-
-**Decision rule:** If a feature scores low on elegance, either simplify it or cut it. Complexity is a budget — spend it on what matters.
-
----
-
-## Meaningful Choice Evaluation
-
-A choice is meaningful when:
-
-1. **The player understands the options** (clarity)
-2. **The options have different consequences** (differentiation)
-3. **The consequences matter** (stakes)
-4. **No option is obviously best** (tension)
-5. **The player has enough information to reason but not to solve** (uncertainty)
-
-### Choice Diagnostic
-
-| Question | If "No" |
-|----------|---------|
-| Can the player understand what each option does? | Clarity problem — simplify or explain |
-| Do the options lead to genuinely different outcomes? | False choice — collapse or differentiate |
-| Does the outcome affect something the player cares about? | Stakes problem — raise consequences |
-| Is there a dominant option? | Balance problem — see **game-balance** |
-| Is the outcome fully predictable? | Determinism problem — add uncertainty or hidden information |
-
----
-
-## Pacing
-
-Pacing is cognitive load management across time.
-
-### The Tension Curve
-
-```
-Intensity
-    |     /\        /\  /\
-    |    /  \  /\  /  \/  \
-    |   /    \/  \/        \___
-    |  /
-    | /
-    +---------------------------→ Time
-     Intro  Rising  Climax  Rest
-```
-
-**Principles:**
-- **Peaks need valleys.** High-intensity moments are meaningless without contrast
-- **Valleys are active.** Rest periods aren't empty — they're exploration, narrative, planning, customization
-- **Escalate across sessions.** Each session's peak should be slightly higher than the last
-- **Respect encoding time.** After introducing a new mechanic or concept, give the player space to practice before adding more
-
-### Pacing Checklist
-
-- [ ] Does the first 5 minutes teach through *doing*, not *reading*?
-- [ ] Is there a clear rhythm of tension and release?
-- [ ] After each new concept, is there practice time before the next one?
-- [ ] Do difficulty spikes coincide with new tools/abilities (not just harder enemies)?
-- [ ] Is there a moment of "earned rest" after each major challenge?
-
----
-
-## "Why Isn't This Fun?" Diagnostic
-
-When a mechanic works correctly but doesn't engage, run through in order:
-
-1. **Is the core loop running?** (Action → Feedback → Evaluation → Decision)
-   - If any step is broken, fix that first
-2. **Is there a meaningful choice?** Run the Choice Diagnostic above
-3. **Check the Experience Triangle** — which vertex is weak?
-4. **Check pacing** — is this moment in a valley that's gone on too long? Or a peak with no buildup?
-5. **Check elegance** — is the attention cost too high for the payoff?
-6. **Check emotion targets** — what *specific* emotion should this produce? Is the mechanic actually capable of producing it?
-7. **Check context** — is the fiction supporting or undermining the mechanic?
-
-**If all seven check out and it still isn't fun:** The mechanic may simply not be interesting. Consider cutting it and redirecting the complexity budget elsewhere.
-
----
-
-## Narrative Integration
-
-Three approaches to narrative, each with different design implications:
-
-| Mode | Control | Replayability | Design Challenge |
-|------|---------|---------------|------------------|
-| **Scripted** | High (author-controlled) | Low | Don't let narrative contradict mechanics |
-| **Environmental** | Medium (player-discovered) | Medium | Reward exploration without requiring it |
-| **Emergent** | Low (system-generated) | High | Build systems that produce story-worthy events |
-
-**The dissonance test:** If the story says one thing and the mechanics reward another, players will follow the mechanics and resent the story. Align them or cut the conflict.
-
----
-
-## Cross-References
-
-Three tight links. Everything else routes through the map, so adding a skill
-touches one file rather than twenty: `references/routing-map.md` (in
-**game-design**).
-
-- **game-vision** — Pillars and target experience upstream of any loop
-- **game-feel** — The Feedback vertex of the triangle, in detail
-- **player-ux** — Cognitive load, which is what pacing manages
+[Hunicke, LeBlanc and Zubek, MDA](https://www.cs.northwestern.edu/~hunicke/pubs/MDA.pdf) distinguishes mechanics, dynamics, and aesthetics. [Mike Booth, The AI Systems of Left 4 Dead](https://cdn.cloudflare.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf) demonstrates tension and recovery in one particular cooperative horror game; its pacing is an example, not a universal curve.
