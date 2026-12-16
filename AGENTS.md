@@ -1,5 +1,21 @@
 # Agent Instructions
 
+## Dark Matter releases (Codex and Claude)
+
+When landing a change, capture the previous remote main SHA before the push or GitHub merge. After it lands, fetch origin and compare that SHA with the actual new remote main, including fast-forwards and squashes. Use the full range, even when the final commit only updates Beads.
+
+```sh
+git fetch origin main
+SHA=$(git rev-parse FETCH_HEAD)
+git diff --name-only "$BEFORE" "$SHA" -- plugins/ .claude-plugin/
+```
+
+A successful empty diff needs no rollout. Feature branch pushes alone never trigger installation. If the baseline is missing, recover it from the merge event or last verified release. A failed comparison is unresolved.
+
+For any plugin or catalog change, the merge owner automatically runs **dm-work:plugin-propagation** for Codex and Claude on both the laptop and Grizz. Bob has authorized routine updates and coordination with the Grizz session. Do not wait for a separate request. Follow the [landed skill](plugins/workflow/skills/plugin-propagation/SKILL.md) even when updating the skill itself.
+
+Keep the release bead open until both hosts verify the same SHA and matching plugin receipts. Record blockers and retry the missing checks if a host is offline. Report the merge and rollout separately. Tracker-only follow-ups do not restart the rollout.
+
 This project uses **bd** (beads) for issue tracking.
 
 ## Quick Reference

@@ -1,6 +1,6 @@
 # Dark Matter Marketplace
 
-A personal Claude Code plugin marketplace for workflows, skills, and agents that I use daily.
+A personal Codex and Claude Code plugin marketplace for workflows, skills, and agents that I use daily.
 
 ## Disclaimer
 
@@ -15,6 +15,10 @@ If something here is useful to you, great. If not, no worries.
 
 ---
 
+## Releasing changes
+
+The [merge workflow](AGENTS.md#dark-matter-releases-codex-and-claude) includes **dm-work:plugin-propagation**. The agent landing plugin updates on main refreshes both Macs and verifies Codex and Claude against the same commit. For a merge made outside an agent session, use the [rollout procedure](plugins/workflow/skills/plugin-propagation/SKILL.md) with the merged SHA.
+
 ## Quick Start
 
 ```bash
@@ -25,9 +29,6 @@ claude plugin marketplace add rbergman/dark-matter-marketplace
 claude plugin install dm-work@dark-matter-marketplace
 claude plugin install dm-lang@dark-matter-marketplace
 # ... or any other dm-* plugin
-
-# Update after changes
-claude plugin marketplace update dark-matter-marketplace
 ```
 
 ---
@@ -182,8 +183,7 @@ Non-installable materials for reference and sharing.
 
 ## Installation
 
-Codex also reads this marketplace's Claude-format plugins. After publishing a
-plugin version, install or refresh it with the host's plugin manager:
+For individual setup outside the two-Mac release workflow, use the host’s plugin manager:
 
 ```bash
 codex plugin marketplace add git@github.com:rbergman/dark-matter-marketplace.git

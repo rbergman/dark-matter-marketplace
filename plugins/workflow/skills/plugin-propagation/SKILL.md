@@ -1,11 +1,13 @@
 ---
 name: plugin-propagation
-description: "Roll out a merged Dark Matter plugin revision to Codex and Claude on the laptop and Grizz, or audit cross-host version and file drift."
+description: "Use automatically after landing Dark Matter plugin or marketplace changes on main. Update Codex and Claude on the laptop and Grizz, or audit cross-host drift."
 ---
 
 # Propagate Dark Matter plugins
 
 Use the approved full commit on private `rbergman/dark-matter-marketplace` main. Check that it is still the remote tip. Read the host’s shared steering and verify the host role. Use one writer per host. Never transfer credentials, plugin caches or client settings between machines.
+
+For a standard release, coordinate both Macs and run with `--apply` on each. Repeat without flags and compare all eight client/plugin rows across hosts. Preserve disabled plugins and report missing installs. If main advances during rollout, inspect the intervening changes and verify both hosts against one approved tip before closing. Skip branch pushes and changes confined to non-shipping files.
 
 ## On each authorized Mac
 
