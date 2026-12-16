@@ -53,7 +53,7 @@ dark-matter-marketplace/
 ├── plugins/           # Installable Claude Code plugins
 │   ├── game-dev/      # dm-game: design methodology, narrative craft, sim-first, perf
 │   ├── pixi-arcade/   # dm-pixi: PixiJS 8 browser-game bootstrapping
-│   ├── language-pro/  # dm-lang: Go, Rust, TypeScript, Python, just
+│   ├── language-pro/  # dm-lang: C++, Go, Rust, TypeScript, Python, just
 │   └── workflow/      # dm-work: spec shaping, repo init, browser QA, ELI5 output style
 ├── references/        # Non-installable reference materials
 │   ├── official-plugins.md  # Official Anthropic plugins guide
@@ -68,6 +68,10 @@ dark-matter-marketplace/
 ---
 
 ## Plugins
+
+### dm-lang (language-pro/)
+
+Use `dm-lang:cpp-pro` for portable C++ lifetimes, strict builds, analysis and sanitizers. Use `dm-lang:typescript-pro` for TypeScript and ESLint. The language skills also cover Go, Python, Rust and just.
 
 ### dm-work (workflow/)
 
@@ -106,6 +110,7 @@ Run `python3 -B tests/test_game_skills.py` to check discovery, local links and t
 |-----------|------|---------|
 | `dm-game:game-vision` | Skill | Define a game’s player promise, priorities and falsifiable prototype. Use for new concepts, pivots, scope drift or disagreement about what the game should be. |
 | `dm-game:game-ai` | Skill | Build and debug NPC decisions, bots and strategy search in a running game. Choose between rules, utility, planning and MAP-Elites, then test against unseen scenarios. |
+| `dm-game:pixi-engine` | Skill | Integrate PixiJS 8 scenes, assets, clocks, input, GPU checks and optional vector rendering. |
 | `dm-game:unreal-engine` | Skill | Plan and verify Unreal Engine game development, including C++ compile and lint gates, crash and leak checks, editor MCP, engine features, AI, replication and packaged multiplayer tests. |
 | `dm-game:systems-design` | Skill | Trace interactions, feedback loops, emergence and conflicting promises. Use when many features produce little depth, coupling is brittle or combinations break intended choices. |
 | `dm-game:north-star-check` | Skill | Compare a build or tuning proposal to the written game brief. Check for drift or evidence that the brief needs revisiting. |

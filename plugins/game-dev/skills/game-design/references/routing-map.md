@@ -53,7 +53,7 @@ touches one file instead of twenty.
 | Radial menu, inventory grid, dialogue box, photo mode | **situational-ui** |
 | Crew radio or coaching that must be read during action | **in-play-comms** |
 | Follow camera, zoom, combat framing, rotate-with-ship, camera options | **camera-control** |
-| Setting up a new PixiJS browser game | **dm-pixi:pixi-vector-arcade** |
+| PixiJS startup, scene lifetime, input transforms and GPU checks | **pixi-engine** |
 
 ---
 

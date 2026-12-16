@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "dm-lang",
-      "description": "Expert language skills: Go, Rust, TypeScript, Python, Just - idiomatic patterns, type systems, and build tools",
+      "description": "Expert language skills: C++, Go, Rust, TypeScript, Python, Just - idiomatic patterns, type systems, and build tools",
       "author": {
         "name": "Dark Matter",
         "email": "dark-matter@example.com"
@@ -29,7 +29,7 @@
     },
     {
       "name": "dm-game",
-      "description": "Game design, art direction, shared shell and HUD template, narrative, accessibility, balance, simulation, NPC strategy search with MAP-Elites, Unreal Engine MCP and multiplayer verification",
+      "description": "Game design, art direction, shared shell and HUD template, narrative, accessibility, balance, simulation, NPC strategy search with MAP-Elites, PixiJS, Unreal Engine MCP and multiplayer verification",
       "author": {
         "name": "Dark Matter",
         "email": "dark-matter@example.com"

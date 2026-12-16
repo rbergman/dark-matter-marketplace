@@ -18,6 +18,6 @@ Plugin-shipped reference material. If a skill or command needs to *load* a refer
 plugins/<plugin>/skills/<skill>/references/<file>.md
 ```
 
-These ship with the plugin and are accessible to the skill via the relative path `references/<file>.md` or via `${CLAUDE_PLUGIN_ROOT}/skills/<skill>/references/<file>.md`. Examples: `plugins/game-dev/skills/pixi-vector-arcade/references/`, `plugins/language-pro/skills/typescript-pro/references/`.
+These ship with the plugin and are accessible to the skill via the relative path `references/<file>.md` or via `${CLAUDE_PLUGIN_ROOT}/skills/<skill>/references/<file>.md`. Examples: `plugins/game-dev/skills/pixi-engine/references/`, `plugins/language-pro/skills/typescript-pro/references/`.
 
 If you find yourself wanting to link from a SKILL.md or command.md into this top-level directory, stop — the content needs to live inside the plugin instead.

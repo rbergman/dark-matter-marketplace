@@ -7,7 +7,7 @@ description: "Plan and verify Unreal Engine game development, including C++ comp
 
 Read the project descriptor, engine association, enabled plugins, target rules and local build recipes. Check installed headers and matching version docs before generating code. Prove the smallest vertical slice in the intended target. An editor module dependency leaking into runtime can pass PIE and break cooking.
 
-For native code, use the [C++ quality gates](references/cpp.md) to check ownership, compiler diagnostics, analyzer coverage and teardown. Reuse existing project checks.
+For native code, use the [Unreal C++ quality gates](references/cpp.md) for UObject ownership, UBT, analyzer coverage and teardown. With dm-lang installed, **cpp-pro** covers portable ownership, strict builds, lint and sanitizer practice. This skill remains usable on its own; reuse existing project checks and the engine guidance below.
 
 ## Editor access
 
