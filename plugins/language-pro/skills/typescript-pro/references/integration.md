@@ -2,21 +2,12 @@
 
 ## Build Configuration
 
-### tsconfig.json Optimization
-```json
-{
-  "compilerOptions": {
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    "forceConsistentCasingInFileNames": true,
-    "incremental": true,
-    "skipLibCheck": true
-  }
-}
-```
+### Strict compiler configuration
+
+Copy `tsconfig.strict.json` to the project root as `tsconfig.json` and
+`tsconfig.build.json` alongside it. The first includes tests for typed linting;
+the second excludes them from production emission. Keep this canonical pair
+rather than duplicating a weaker compiler setup here.
 
 ### Project References (Monorepo)
 ```json
@@ -33,10 +24,9 @@
 ```json
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"],
-      "@shared/*": ["packages/shared/src/*"]
+      "@/*": ["./src/*"],
+      "@shared/*": ["./packages/shared/src/*"]
     }
   }
 }
@@ -198,10 +188,10 @@ export {};
 ### Type Coverage Tracking
 ```bash
 # Install type-coverage
-npm install -g type-coverage
+npm install -D type-coverage
 
 # Check coverage
-type-coverage --detail --strict
+npx type-coverage --detail --strict
 ```
 
 ## Monorepo Patterns

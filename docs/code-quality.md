@@ -49,10 +49,7 @@ real bug-signal it carries:
 | Complexity / size (below) | functions and files that have outgrown a single responsibility | Architectural |
 | Boundary types (`explicit-module-boundary-types`) | unstated public contracts | Policy call |
 
-Type and lint aren't the whole gate. Every language template wires a **coverage
-floor** (70%) straight into the `check` recipe alongside the test run — so
-"done" means typed, linted, tested, *and* covered. Bump the threshold per
-project; 70% is the floor, not the ceiling.
+The Go, Rust, Python and TypeScript starter recipes enforce a 70% coverage floor. Go counts statements, Rust measures lines, Python includes branches, and Vitest checks lines, functions, branches and statements separately. A passing percentage leaves behavior and unreachable paths to review. The C++ profile plugs into the project's build and coverage system.
 
 The complexity family is the part most enterprise setups don't push as hard on:
 
@@ -102,6 +99,7 @@ converge on correctness before closing a line of work.
 **Language standards** (`plugins/language-pro/`) — the per-language version of
 all of the above:
 
+- [cpp-pro](../plugins/language-pro/skills/cpp-pro/SKILL.md) — portable C++ ownership, clang-tidy, static analysis and sanitizer probes
 - [typescript-pro](../plugins/language-pro/skills/typescript-pro/SKILL.md) — strict TS, zero-`any`, the lint families and limits in this doc. The canonical config it copies: [`eslint.config.js`](../plugins/language-pro/skills/typescript-pro/references/eslint.config.js), [`tsconfig.strict.json`](../plugins/language-pro/skills/typescript-pro/references/tsconfig.strict.json)
 - [python-pro](../plugins/language-pro/skills/python-pro/SKILL.md) — uv, ruff, pyright, strict typing
 - [go-pro](../plugins/language-pro/skills/go-pro/SKILL.md) · [rust-pro](../plugins/language-pro/skills/rust-pro/SKILL.md)

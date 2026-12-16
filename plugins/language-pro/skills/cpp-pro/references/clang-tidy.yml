@@ -1,0 +1,15 @@
+# Portable owned code. Run the project compiler's own warnings separately.
+Checks: >
+  -*,
+  clang-analyzer-core.*,
+  clang-analyzer-cplusplus.*,
+  clang-analyzer-unix.Malloc,
+  bugprone-dangling-handle,
+  bugprone-use-after-move,
+  bugprone-unchecked-optional-access,
+  bugprone-sizeof-expression,
+  cppcoreguidelines-slicing,
+  cppcoreguidelines-pro-type-member-init,
+  performance-move-const-arg,
+  modernize-use-override
+WarningsAsErrors: '*'

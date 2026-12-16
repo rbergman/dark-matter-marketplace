@@ -1,10 +1,4 @@
-# golangci-lint v2 Configuration Template
-# Copy to project root as .golangci.yml
-# Requires: golangci-lint v2+ (go get -tool github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest)
-#
-# Usage: go tool golangci-lint run
-# Auto-fix: go tool golangci-lint run --fix
-
+# Copy to .golangci.yml. Validate with golangci-lint config verify (tested with 2.16.0).
 version: "2"
 
 run:
@@ -19,14 +13,18 @@ linters:
     # Do NOT compress code, remove comments, combine statements, or shorten names.
     - funlen         # Limits function length
     - gocognit       # Cognitive complexity
-    - gocyclo        # Cyclomatic complexity
-    - cyclop         # Stricter cyclomatic
+    - cyclop         # Cyclomatic complexity
     - lll            # Line length
     - revive         # Style & convention
     - interfacebloat # Large interfaces
     - nestif         # Deep nesting
 
     # --- Safety & Error Handling ---
+    - nilnesserr     # Returning a different, nil error
+    - contextcheck   # Lost parent cancellation
+    - nolintlint     # Require named, explained exceptions
+    - usetesting     # Test-scoped resources and cleanup
+    - gocheckcompilerdirectives
     - errcheck       # Unchecked errors
     - errorlint      # Go 1.13+ error wrapping
     - gosec          # Security
@@ -75,6 +73,9 @@ linters:
     - mirror         # bytes/strings patterns
 
   settings:
+    nolintlint:
+      require-specific: true
+      require-explanation: true
     funlen:
       lines: 60
       statements: 40
@@ -111,8 +112,6 @@ linters:
         - name: indent-error-flow
         - name: cognitive-complexity
           arguments: [15]
-    gosec:
-      excludes: [G304, G301]  # File paths, dir perms (for CLI tools)
     exhaustive:
       default-signifies-exhaustive: false
     govet:
@@ -123,7 +122,7 @@ linters:
         - require-error  # Style preference
 
   exclusions:
-    generated: lax
+    generated: strict
     rules:
       - path: _test\.go
         linters: [revive]
@@ -132,7 +131,7 @@ linters:
         linters: [revive]
         text: cognitive-complexity
       - path: _test\.go
-        linters: [gocognit, gocyclo, cyclop, funlen, nestif]
+        linters: [gocognit, cyclop, funlen, nestif]
 
 issues:
   max-issues-per-linter: 0

@@ -13,7 +13,7 @@
 # (it errors when the lint no longer fires) and the reason is mandatory
 # (allow_attributes_without_reason below).
 #
-# Every lint name here is validated against stable clippy. CI gate runs with
+# Validated with Clippy 1.100.1. CI gate runs with
 # `-D warnings`, so "warn" tiers still block merges; the warn/deny split only
 # changes local iteration feedback.
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -24,6 +24,7 @@
 # ─────────────────────────────────────────────────────────────────────────────────
 # unsafe: deny (not forbid) so a dedicated, human-approved module can re-allow
 # locally with #![allow(unsafe_code, reason = "...")]. See SKILL.md.
+unfulfilled_lint_expectations = "deny"
 unsafe_code = "deny"
 unsafe_op_in_unsafe_fn = "deny"
 unused_must_use = "deny"
@@ -134,7 +135,10 @@ mixed_read_write_in_expression = "deny"
 # --- Banned Patterns (lists in clippy.toml) ---
 disallowed_types = "deny"    # RefCell, Cell
 disallowed_macros = "deny"   # select!
-disallowed_methods = "deny"
+non_send_fields_in_send_ty = "deny"
+unchecked_time_subtraction = "deny"
+large_stack_frames = "warn"
+large_stack_arrays = "warn"
 impl_trait_in_params = "deny"
 wildcard_imports = "deny"
 same_name_method = "deny"

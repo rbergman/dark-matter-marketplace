@@ -16,10 +16,10 @@ Senior-level TypeScript expertise for production projects. Focuses on strict typ
 ## Core Standards
 
 **Required:**
-- Strict mode enabled with all compiler flags
+- Use the strict profile in references/tsconfig.strict.json
 - **NO explicit or implicit `any`** - use `unknown` and narrow
 - **NO type assertions to circumvent the type system** (`as any`, `as unknown as T`)
-- **NO dangling promises** - await, return, or void explicitly
+- **NO dangling promises** - await or return. For intentional background work, handle rejection before discarding the result
 - All exported functions have explicit return types
 - ESLint strict-type-checked passes with project configuration
 - Table-driven tests for multiple cases
@@ -37,26 +37,27 @@ Senior-level TypeScript expertise for production projects. Focuses on strict typ
 
 ### Version Management
 
-Pin Node version with [mise](https://mise.jdx.dev): `mise use node@26` (creates `.mise.toml` — commit it). Team members run `mise install`. See **mise** skill for setup.
+Use Node 26 LTS for a new package. Pin the resolved patch with the repository tool manager.
 
 ### New Project Quick Start
 
 ```bash
 # Initialize
 npm init -y
-npm install -D eslint typescript@~6.0 typescript-eslint @eslint-community/eslint-plugin-eslint-comments eslint-plugin-sonarjs prettier lint-staged vitest @vitest/coverage-v8
+npm pkg set type=module
+npm install -D eslint@^10 @eslint/js@^10 typescript@~6.0 typescript-eslint@^8 @eslint-community/eslint-plugin-eslint-comments eslint-plugin-sonarjs@^4 prettier lint-staged vitest@5.1.2 @vitest/coverage-v8@5.1.2
 
 # Add scripts to package.json:
 npm pkg set scripts.typecheck="tsc --noEmit"
-npm pkg set scripts.lint="eslint src/"
+npm pkg set scripts.lint="eslint . --max-warnings=0"
 npm pkg set scripts.test="vitest run"
-npm pkg set scripts.coverage="vitest run --coverage --coverage.thresholds.lines=70 --coverage.thresholds.functions=70 --coverage.thresholds.branches=70 --coverage.thresholds.statements=70"
-npm pkg set scripts.check="npm run typecheck && npm run lint && npm run coverage"
+npm pkg set scripts.coverage="vitest run --coverage"
+npm pkg set scripts.check="npm run typecheck && npm run lint && npm run coverage && npm audit --omit=dev --audit-level=high"
 
 # typescript@~6.0 is deliberate: see "TypeScript 7" below.
 
 # Configure lint-staged (formats only staged files on commit)
-npm pkg set lint-staged --json '{"*.{ts,tsx}": ["prettier --write"], "*.{json,yml,yaml}": ["prettier --write"]}'
+npm pkg set --json lint-staged='{"*.{ts,tsx}": ["prettier --write"], "*.{json,yml,yaml}": ["prettier --write"]}'
 
 # Create .prettierignore (prevent formatting machine-generated and non-TS files)
 cat > .prettierignore << 'EOF'
@@ -79,181 +80,28 @@ node_modules/
 .beads/
 EOF
 
-# Verify
+# Before checking: copy references/tsconfig.strict.json to tsconfig.json,
+# references/eslint.config.js to eslint.config.js, and
+# references/vitest.config.js to vitest.config.js. Add source and behavior tests
+# under src/ (an empty project intentionally fails the test gate).
+# Copy references/tsconfig.build.json to tsconfig.build.json for emission.
+# Include tests in tsconfig for projectService; the build config excludes tests. Root TS configs need their own tsconfig
+# or a JS equivalent; do not enable a broad allowDefaultProject escape hatch.
+# Verify and commit package-lock.json; subsequent installs use npm ci.
 npm run check
 ```
 
-### Pre-commit Hook
+### Check the starter
 
-Follow explicit repository hook policy. The staged-only example below keeps commits cheap; run broader quality gates at the repository’s integration checkpoints. Small repositories may explicitly choose a full pre-commit gate. With beads 1.0+, hooks live in **`.beads/hooks/`** (committed to git, managed by `bd hooks install --beads`). Beads, timbers, and your quality gates all coexist in the same hook file via section markers — content outside markers is preserved across reinstalls.
+Merge [ignore patterns](references/gitignore) and copy [Prettier settings](references/prettierrc.json) to .prettierrc. Use package-ts.just from **just-pro** as justfile. Review the repo’s tool pins before activation. On a clone, `just setup` runs npm ci. Run `just check` and `just build`. Check dist contains the intended entry point and excludes tests. For a browser game use the bundler’s module resolution and build recipe. The supplied compiler profile targets Node ESM.
 
-**Setup:**
-1. `bd init` (creates `.beads/hooks/` and sets `core.hooksPath = .beads/hooks`)
-2. `timbers hooks install` (detects `core.hooksPath`, appends into existing files alongside beads)
-3. Add quality gates between the BEADS and TIMBERS marker sections — they're preserved across `bd hooks install --force` and `timbers hooks install` reruns
+Preserve repository hook policy. Scope staged formatting to the package and exclude generated records. Inspect the resolved ESLint config for one production file and one test after a workspace change. Keep application JS in its own lint profile if present. The starter ignores JS files.
 
-**Pre-commit hook structure** (`.beads/hooks/pre-commit`):
-```bash
-#!/usr/bin/env sh
-# --- BEGIN BEADS INTEGRATION v1.0.x ---  (managed — do not edit)
-# ... bd hooks run pre-commit shim ...
-# --- END BEADS INTEGRATION v1.0.x ---
+## TypeScript 7
 
-# Quality gates (preserved across reinstalls — outside markers)
-if [ -f .git/MERGE_HEAD ]; then
-  echo "Merge commit — skipping lint-staged"
-else
-  npx lint-staged
-fi
+The [tested combination](references/validation.md) uses TS 6.0.3. The [typescript-eslint peer range](https://typescript-eslint.io/users/dependency-versions/) excludes TS 7. Recheck compiler API support before moving the pin. Verify install without peer overrides, build output, typed lint, intentional failures, tests and coverage before changing compilers or linters.
 
-# --- timbers section (managed by timbers hooks install)
-# ... timbers hook run pre-commit shim ...
-# --- end timbers section ---
-```
-
-**Why this order:** Beads runs first (fast: bd's internal hook handles auto-export+stage of `.beads/issues.jsonl`). Staged checks run next (may fail — but beads state is already captured if the commit aborts). Timbers runs last (post-gate, post-export).
-
-**Auto-export defaults (beads 1.0+):**
-- `export.auto = true` — every `bd` mutation writes `.beads/issues.jsonl` (60s throttled)
-- `export.git-add = true` — auto-stages it
-- The pre-commit hook forces a flush, so commits always carry current state
-
-**Justfile recipe:**
-```just
-hooks:
-    @bd hooks install --force --beads >/dev/null && echo "  ✅ beads hooks installed"
-    @if command -v timbers >/dev/null 2>&1; then \
-        timbers hooks install >/dev/null && echo "  ✅ timbers hooks installed"; \
-    fi
-    @current=$(git config --get core.hooksPath 2>/dev/null || true); \
-    if [ "$current" != ".beads/hooks" ]; then \
-        git config core.hooksPath .beads/hooks; \
-        echo "  ✅ core.hooksPath fixed to .beads/hooks (was $current)"; \
-    fi
-```
-
-**Note on `core.hooksPath`:** `bd hooks install --force` may set this to an absolute path. Force it relative — worktrees share repo config, and an absolute path won't resolve from a worktree's working dir.
-
-**New dev/agent onboarding:** `git clone <repo> && just setup` (which includes `just hooks`).
-
-If a project currently uses husky, migrate:
-```bash
-npm uninstall husky && rm -rf .husky && npm pkg delete scripts.prepare
-bd hooks install --force --beads
-git config core.hooksPath .beads/hooks
-# Move any custom hook content into .beads/hooks/<hook> outside the BEADS markers
-```
-
-### Monorepo Variant
-
-In monorepos (multiple packages, possibly mixed languages), adjust the setup:
-
-**lint-staged: scoped to TS packages only.** Don't format Go/Rust code with Prettier — they have their own formatters (goimports, rustfmt).
-
-```bash
-# Root package.json (npm workspaces / turborepo):
-npm pkg set lint-staged --json '{"packages/web/**/*.{ts,tsx}": ["prettier --write"], "*.{json,yml,yaml}": ["prettier --write"]}'
-
-# Or independent packages (no workspaces): install lint-staged per TS package
-```
-
-**Pre-commit default: lint-staged only.** Preserve explicit repository policy. Run affected package and downstream checks during development and full integration gates at the required batch/CI checkpoint, rather than adding every package’s full checks to each commit.
-
-```bash
-# .beads/hooks/pre-commit (between BEADS markers and timbers section):
-npx lint-staged
-```
-
-(beads 1.0+ auto-exports + auto-stages `.beads/issues.jsonl` on every mutation; the manual export+stage lines older docs showed are no longer needed.)
-
-For mixed-language monorepos without workspaces, detect which packages have staged files:
-
-```bash
-if git diff --cached --name-only | grep -q '^packages/web/'; then
-  (cd packages/web && npx lint-staged)
-fi
-```
-
-**ESLint config lookup: per file.** ESLint 10 finds `eslint.config.js` by walking up from each linted file, not from the cwd, so a package's own config applies to its files even when ESLint runs from the root.
-
-**`.prettierrc`: root-level.** Prettier walks up the directory tree, so a single root config covers all TS packages. Use per-package configs only if packages need different formatting.
-
-**Required Config Files:** Copy `references/gitignore` → `.gitignore`, `references/prettierrc.json` → `.prettierrc`, then create `tsconfig.json` and `eslint.config.js` per the templates below.
-
-### Developer Onboarding
-
-```bash
-git clone <repo> && cd <repo>
-just setup               # Runs mise trust/install + npm ci
-just check               # Verify everything works
-```
-
-Or manually:
-```bash
-mise trust && mise install  # Get pinned Node version
-npm ci                      # Get dependencies
-```
-
-**Why strict configs?** Type errors caught at compile time are 10x cheaper than runtime bugs. Strict linting prevents `any` from leaking through the codebase.
-
----
-
-## Build System
-
-**Invoke the `just-pro` skill** for build system setup. It covers:
-- Simple repos vs monorepos
-- Hierarchical justfile modules
-- TypeScript-specific templates (`references/package-ts.just`)
-
-**Alternative**: Use npm scripts directly if just is unavailable.
-
----
-
-## Quality Assurance
-
-**Auto-Fix First** - Always try auto-fix before manual fixes:
-
-```bash
-npx prettier --write src/    # Format changed files
-npx eslint src/ --fix        # Fixes style, imports, etc.
-npx tsc --noEmit             # Type check without emit
-```
-
-**Verification:**
-```bash
-npm run check                # typecheck + lint + test
-npm audit --omit=dev --audit-level=high   # vulnerability check (production deps only)
-```
-
-Or via just (which combines both):
-```bash
-just check
-```
-
-**Pre-commit Hook** (git hook with lint-staged):
-- lint-staged formats only staged files via Prettier (no whole-repo formatting)
-- Blocks commits when the configured staged checks fail; broader typecheck, lint and test gates run at repository-defined checkpoints
-- Lives in `.beads/hooks/pre-commit` alongside beads/timbers hooks (not husky, not `.git/hooks/`)
-- `.prettierignore` must exclude `.timbers/` and `.beads/` — without this, lint-staged reformats timbers JSON during commit, but its stash/restore cycle puts the original format back in the working tree, creating perpetual `MM` diffs with no semantic content
-
----
-
-## Linting Configuration
-
-### TypeScript 7
-
-`typescript@latest` is 7.x, the native Go compiler. It ships no JavaScript API, and typescript-eslint's type-aware rules need one, so typescript-eslint supports TypeScript `<6.1` ([dependency versions](https://typescript-eslint.io/users/dependency-versions)). Keep `typescript` on `~6.0`. To type-check with 7 while linting on 6, alias them as Microsoft's TS 7.0 release notes describe:
-
-```json
-"devDependencies": {
-  "@typescript/native": "npm:typescript@^7.0.2",
-  "typescript": "npm:@typescript/typescript6@~6.0.2"
-}
-```
-
-`npx tsc` then runs 7, and typescript-eslint imports 6. Drop the pin when typescript-eslint supports TS 7.1+ (typescript-eslint#10940).
-
-### eslint.config.js Template
+### ESLint template
 
 When creating a new project, copy `references/eslint.config.js` from this skill — it's the canonical template. Omitting rules allows `any` to leak through the codebase.
 

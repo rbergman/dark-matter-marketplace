@@ -16,8 +16,6 @@ default:
 
 # Install Node.js dependencies (run once after clone)
 setup:
-    -mise trust 2>/dev/null  # Allow .mise.toml config (ignore if mise absent)
-    -mise install 2>/dev/null
     npm ci
     @echo "Node.js dependencies installed"
 
@@ -36,11 +34,11 @@ check-fast: typecheck
 
 # Lint code
 lint:
-    eslint .
+    eslint . --max-warnings=0
 
 # Auto-fix lint issues
 lint-fix:
-    eslint . --fix
+    eslint . --fix --max-warnings=0
 
 # Type check
 typecheck:
@@ -52,7 +50,9 @@ typecheck:
 test:
     vitest run
 
-# Run tests with a coverage report (requires @vitest/coverage-v8)
+# Copy typescript-pro references/vitest.config.js: includes unimported source.
+# Keep vitest and @vitest/coverage-v8 at matching exact versions.
+# Run tests with a coverage report
 coverage:
     vitest run --coverage
 
@@ -68,7 +68,7 @@ test-watch:
 
 # Build for production
 build:
-    tsc
+    tsc -p tsconfig.build.json
 
 # === Run ===
 

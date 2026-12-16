@@ -99,9 +99,4 @@ pass-by-value-size-limit = 256
 future-size-threshold = 16384
 
 # ─────────────────────────────────────────────────────────────────────────────────
-# MSRV (Minimum Supported Rust Version)
-# ─────────────────────────────────────────────────────────────────────────────────
-
-# Floor for suggested idioms. 1.85 = edition 2024 baseline; raise to match
-# your project's actual MSRV.
-msrv = "1.85"
+# Clippy reads the compatibility floor from package.rust-version in Cargo.toml.

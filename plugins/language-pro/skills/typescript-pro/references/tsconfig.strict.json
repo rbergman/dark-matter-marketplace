@@ -25,6 +25,7 @@
     "declarationMap": true,
     "sourceMap": true,
     "outDir": "./dist",
+    "rootDir": "./src",
 
     // --- Performance ---
     "incremental": true,
@@ -35,5 +36,5 @@
     "verbatimModuleSyntax": true              // Enforce type-only imports/exports
   },
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist", "coverage", "**/*.test.ts", "**/*.spec.ts"]
+  "exclude": ["node_modules", "dist", "coverage"]
 }

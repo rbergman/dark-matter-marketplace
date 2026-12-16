@@ -30,383 +30,75 @@ Senior-level Python expertise for production projects. Focuses on modern tooling
 
 ---
 
-## Project Setup (Python 3.12+)
+## Project Setup
 
-### Version Management
+For new projects, use current stable Python (3.15.3 as checked 2026-12-16).
+Respect an existing project's supported floor; align `requires-python`, Ruff's
+`target-version`, Pyright's `pythonVersion`, and the interpreter pin. Do not
+raise a library's minimum version merely to match a developer's interpreter.
+Pin an exact patch with **mise**, and commit `uv.lock` and `.python-version`.
 
-Pin Python version with [mise](https://mise.jdx.dev): `mise use python@3.12` (creates `.mise.toml` — commit it). Team members run `mise install`. See **mise** skill for setup.
-
-### New Project Quick Start with uv
-
-[uv](https://docs.astral.sh/uv/) is the modern Python package manager (10-100x faster than pip).
+### New package starter
 
 ```bash
-# Initialize project
-uv init project-name
-cd project-name
-
-# Or in existing directory
-uv init
-
-# Add dependencies
-uv add httpx pydantic
-
-# Add dev dependencies
+uv init --package --build-backend hatch --python 3.15 projectname
+cd projectname
 uv add --dev pytest pytest-cov pytest-asyncio ruff pyright
-
-# Set up src layout (required for imports to work)
-mkdir -p src/projectname tests
-mv *.py src/projectname/ 2>/dev/null || true
-touch src/projectname/__init__.py tests/__init__.py tests/conftest.py
-
-# Copy configs from this skill's references/ directory:
-#   references/gitignore               -> .gitignore
-#   references/pyproject-template.toml -> use as pyproject.toml base
-#   references/pyrightconfig.json      -> pyrightconfig.json
-# For build system, invoke just-pro skill
-
-# Verify
-just check   # Or: uv run ruff check . && uv run pyright
+mkdir -p tests
 ```
 
-### pyproject.toml Requirements
+Use `references/pyproject-template.toml` as the configuration base, replacing
+`projectname` consistently with the import package and distribution name.
+Copy `references/pyrightconfig.json` and `references/gitignore`, then copy the
+**just-pro** Python package template to `justfile`. Add `src/projectname/__main__.py`
+if the application uses `just run`; library-only projects can remove that recipe.
+Add a meaningful test before checking: pytest correctly fails an empty suite.
+Run `uv lock` after config changes, then `uv sync --locked` and `just check`.
+The Hatch build configuration installs the src package; src layout itself is
+an organization choice, not a prerequisite for every Python import.
 
-**Note:** uv init creates a minimal pyproject.toml. For src layout to work, add these sections:
+### Verification
 
-```toml
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+On a clone use `just setup` (uv sync --locked), `just doctor` and `just check`. The gate checks formatting, Ruff, Pyright and pytest coverage. Keep formatting and fixes explicit with `just fix`. When using the tools directly run each command from package-python.just with the same lock and coverage settings.
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/projectname"]
-
-[tool.pytest.ini_options]
-asyncio_mode = "auto"
-testpaths = ["tests"]
-```
-
-Without `[build-system]` and `[tool.hatch.build.targets.wheel]`, tests cannot import your package.
-
-### Developer Onboarding
-
-```bash
-git clone <repo> && cd <repo>
-just setup         # Runs mise trust/install + uv sync
-just check         # Verify everything works
-```
-
-Or manually:
-```bash
-mise trust && mise install  # Get pinned Python version
-uv sync                     # Install dependencies from lockfile
-```
-
-**Why uv?** Lockfile-based reproducibility, automatic venv management, 10-100x faster than pip.
-
----
-
-## Build System
-
-**Invoke the `just-pro` skill** for build system setup. It covers:
-- Simple repos vs monorepos
-- Hierarchical justfile modules
-- Python-specific templates
-
-**Why just?** Consistent toolchain frontend between agents and humans. Instead of remembering `uv run ruff check --fix .`, use `just fix`.
-
----
-
-## Quality Assurance
-
-**Auto-Fix First** - Always try auto-fix before manual fixes:
-
-```bash
-just fix             # Or: uv run ruff check --fix . && uv run ruff format .
-```
-
-**Verification:**
-```bash
-just check           # Or: uv run ruff check . && uv run pyright && uv run pytest
-```
-
----
+Keep strict Pyright as the default. In a matched probe, Pyright 1.1.414 and ty 1.4.0 both rejected a string returned as int. Only the shipped Pyright profile reported an untyped parameter and unknown member access in an unannotated function. Ruff also checks missing annotations. Reassess checker changes against the full gate and representative typed dependencies.
 
 ## Handling Strict Pyright
 
 ### Untyped Libraries
 
-Some libraries lack type stubs. In pyright strict mode, use `Any`:
+Prefer maintained stubs or a small typed adapter/Protocol at the boundary.
+Do not recommend `Any` as a general strict-mode workaround. If unavoidable,
+review and document a narrowly scoped exception; validate untrusted data at runtime.
+`reportUnusedCoroutine` catches discarded coroutine objects, but does not prove
+all scheduled tasks are owned or cancelled; review task lifetimes separately.
+Ruff's ASYNC and S families catch selected async/security mistakes, not all
+blocking calls or vulnerabilities. Complexity gates enforce 10 paths, 4 arguments,
+10 branches and 60 statements; statements are not physical function lines.
+Module size, function length and nesting remain review checks (400/60/4 targets).
+Extract responsibilities rather than compressing code to satisfy limits.
 
-```python
-from typing import Any
+### Imports and runtime validation
 
-import structlog  # No complete type stubs
+Python 3.14+ uses [deferred annotation evaluation](https://docs.python.org/3.15/library/annotationlib.html) by default. A forward reference alone no longer requires a future import. Preserve older supported runtimes. Move type-only imports under TYPE_CHECKING only when runtime consumers can resolve the annotations they inspect. Exercise schema generation or dependency injection when changing those imports.
 
-# Annotate as Any to silence pyright
-logger: Any = structlog.get_logger()
-```
+Prefer a Protocol for a small behavioral interface and a dataclass for internal records. Validate decoded data at the boundary before treating it as a domain object. Keep optional values narrowed in a local variable. Use the project’s supported generic syntax, such as `def first[T](items: Sequence[T]) -> T | None` on Python 3.12+.
 
-**When to use `Any`:**
-- Library has no stubs and you can't create them
-- Return types are dynamic/unpredictable
-- Interfacing with weakly-typed external systems
+### Resource lifetime and async work
 
-**Avoid `# type: ignore`** - it silences all errors. Explicit `Any` is clearer.
+Use context managers for files, transactions and clients. Preserve exception causes at boundaries. Check rollback on cancellation as well as ordinary exceptions. An `except Exception` handler alone misses asyncio cancellation. Prefer the driver’s transaction context when it supports that contract.
 
-### TYPE_CHECKING Imports
-
-Ruff's TC (flake8-type-checking) rules flag imports used only for type hints. Move them to a `TYPE_CHECKING` block:
-
-```python
-from __future__ import annotations  # Required for forward refs
-
-from typing import TYPE_CHECKING
-
-from mypackage.service import run_service  # Runtime import
-
-if TYPE_CHECKING:
-    from mypackage.models import User  # Type-only import
-
-def process(user: User) -> None:  # Works due to __future__ annotations
-    run_service(user)
-```
-
-**Rules:**
-- Imports used at runtime stay at top level
-- Imports used only in type hints go in `TYPE_CHECKING`
-- `from __future__ import annotations` enables string-based forward refs
-- This also reduces import cycles
-
-### Optional Field Access
-
-When a field might be `None`, assert before accessing:
-
-```python
-# BAD - pyright error: "x" could be None
-result.error_message.lower()
-
-# GOOD - narrow the type first
-assert result.error_message is not None
-result.error_message.lower()
-
-# OR use conditional
-if result.error_message:
-    result.error_message.lower()
-```
-
----
-
-## Quick Reference
-
-### Type Annotations
-
-```python
-from typing import TypeVar, Protocol
-from collections.abc import Callable, Iterator, Sequence
-
-# Basic annotations
-def process(items: list[str], timeout: float = 30.0) -> dict[str, int]:
-    ...
-
-# Generic functions
-T = TypeVar("T")
-
-def first(items: Sequence[T]) -> T | None:
-    return items[0] if items else None
-
-# Protocols for structural typing (duck typing with types)
-class Readable(Protocol):
-    def read(self, n: int = -1) -> bytes: ...
-
-def load_data(source: Readable) -> bytes:
-    return source.read()
-```
-
-### Error Handling
-
-```python
-# Custom exceptions with context
-class ValidationError(Exception):
-    def __init__(self, field: str, message: str) -> None:
-        self.field = field
-        self.message = message
-        super().__init__(f"{field}: {message}")
-
-# Explicit error handling
-def parse_config(path: str) -> Config:
-    try:
-        with open(path) as f:
-            data = json.load(f)
-    except FileNotFoundError:
-        raise ConfigError(f"Config file not found: {path}") from None
-    except json.JSONDecodeError as e:
-        raise ConfigError(f"Invalid JSON in {path}: {e}") from e
-    return Config.from_dict(data)
-
-# Use Result pattern for expected failures (optional)
-from dataclasses import dataclass
-
-@dataclass
-class Ok[T]:
-    value: T
-
-@dataclass
-class Err[E]:
-    error: E
-
-type Result[T, E] = Ok[T] | Err[E]
-```
-
-### Data Classes and Pydantic
-
-```python
-from dataclasses import dataclass, field
-from pydantic import BaseModel, Field
-
-# Simple data containers
-@dataclass(frozen=True, slots=True)
-class Point:
-    x: float
-    y: float
-
-# Pydantic for validation and serialization
-class UserCreate(BaseModel):
-    name: str = Field(min_length=1, max_length=100)
-    email: str
-    age: int = Field(ge=0, le=150)
-
-    model_config = {"strict": True}
-```
-
-### Async Patterns
-
-```python
-import asyncio
-from collections.abc import AsyncIterator
-
-# Async context managers
-async def fetch_with_timeout(url: str, timeout: float = 10.0) -> bytes:
-    async with asyncio.timeout(timeout):
-        async with httpx.AsyncClient() as client:
-            response = await client.get(url)
-            response.raise_for_status()
-            return response.content
-
-# Async generators
-async def paginate(client: Client, url: str) -> AsyncIterator[Item]:
-    while url:
-        response = await client.get(url)
-        for item in response.items:
-            yield item
-        url = response.next_url
-
-# Gather with error handling
-async def fetch_all(urls: list[str]) -> list[bytes | Exception]:
-    tasks = [fetch_with_timeout(url) for url in urls]
-    return await asyncio.gather(*tasks, return_exceptions=True)
-```
-
-### Context Managers
-
-```python
-from contextlib import contextmanager, asynccontextmanager
-from collections.abc import Generator, AsyncGenerator
-
-@contextmanager
-def temporary_config(overrides: dict[str, str]) -> Generator[None, None, None]:
-    original = config.copy()
-    config.update(overrides)
-    try:
-        yield
-    finally:
-        config.clear()
-        config.update(original)
-
-@asynccontextmanager
-async def database_transaction(db: Database) -> AsyncGenerator[Transaction, None]:
-    tx = await db.begin()
-    try:
-        yield tx
-        await tx.commit()
-    except Exception:
-        await tx.rollback()
-        raise
-```
+Use a task group when one failure should cancel related work. Bound concurrency, set timeouts at the appropriate boundary, and reuse clients with a defined owner. For partial success explicitly process every failure. Avoid blocking I/O on the event loop.
 
 ### Testing with pytest
 
-```python
-import pytest
-from unittest.mock import Mock, patch
-
-# Parametrized tests
-@pytest.mark.parametrize(
-    "input_val,expected",
-    [
-        ("hello", "HELLO"),
-        ("", ""),
-        ("123", "123"),
-    ],
-    ids=["normal", "empty", "digits"],
-)
-def test_uppercase(input_val: str, expected: str) -> None:
-    assert uppercase(input_val) == expected
-
-# Fixtures
-@pytest.fixture
-def sample_user() -> User:
-    return User(name="Test", email="test@example.com")
-
-@pytest.fixture
-def mock_client() -> Mock:
-    client = Mock(spec=APIClient)
-    client.get.return_value = {"status": "ok"}
-    return client
-
-# Async tests
-@pytest.mark.asyncio
-async def test_fetch_data(mock_client: Mock) -> None:
-    result = await fetch_data(mock_client, "test-id")
-    assert result.status == "ok"
-
-# Exception testing
-def test_invalid_input_raises() -> None:
-    with pytest.raises(ValueError, match="must be positive"):
-        process_value(-1)
-```
+Parameterize meaningful boundaries, isolate external dependencies and test invalid inputs, cleanup and cancellation. Use an async-aware fake for awaited calls. Verify state after a failure as well as the exception. Keep branch coverage enabled and test that untouched modules count.
 
 ### Structured Logging
 
-```python
-import logging
-from typing import Any
-
-import structlog
-
-# Note: structlog lacks complete type stubs. Use Any for logger type.
-logger: Any = structlog.get_logger()
-
-# Configure structlog for console output
-structlog.configure(
-    processors=[
-        structlog.stdlib.add_log_level,
-        structlog.processors.TimeStamper(fmt="iso"),
-        structlog.dev.ConsoleRenderer(),  # Or JSONRenderer() for prod
-    ],
-    wrapper_class=structlog.make_filtering_bound_logger(logging.INFO),
-    context_class=dict,
-    logger_factory=structlog.PrintLoggerFactory(),
-)
-
-# Structured logging with context
-logger.info("request_processed", method="GET", path="/api/users", duration_ms=42)
-logger.error("operation_failed", error=str(e), user_id=user_id)
-
-# Bind context for a scope
-bound_logger: Any = logger.bind(request_id=request_id, user_id=user_id)
-bound_logger.info("starting_operation")
-```
+Use standard `logging` or a typed structured logger. With structlog, prefer its
+public typed logger interfaces; do not annotate every logger as `Any` to hide
+errors. Keep credentials and sensitive payloads out of events.
 
 ### Package Organization
 
@@ -432,54 +124,21 @@ project/
 
 ---
 
-## DX Patterns
+## Toolchain and verification
 
-### Doctor Recipe with Version Validation
+Use the **just-pro** package template's idempotent `setup` and project-aware
+`doctor`. Setup must propagate toolchain/sync failures; never cache a success
+marker that hides a changed lockfile. `check` verifies formatting, lint, strict
+types and tests with at least 70% coverage. Commit the lockfile and use `--locked`
+for repeatable checks. Keep dependency auditing as a separate required gate where
+the repository requires it; Ruff security rules do not audit installed packages.
 
-```just
-# Validate toolchain versions meet requirements
-doctor:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    echo "Checking toolchain..."
-
-    # Validate Python version (requires 3.12+)
-    PY_VERSION=$(python --version | grep -oE '[0-9]+\.[0-9]+')
-    if [[ "$(printf '%s\n' "3.12" "$PY_VERSION" | sort -V | head -1)" != "3.12" ]]; then
-        echo "FAIL: Python $PY_VERSION < 3.12 required"
-        exit 1
-    fi
-    echo "OK: Python $PY_VERSION"
-
-    # Check uv is available
-    if ! command -v uv &> /dev/null; then
-        echo "FAIL: uv not found. Install: curl -LsSf https://astral.sh/uv/install.sh | sh"
-        exit 1
-    fi
-    echo "OK: uv $(uv --version | head -1)"
-
-    echo "All checks passed"
-```
-
-### First-Run Detection
-
-```just
-# Setup with first-run detection
-setup:
-    #!/usr/bin/env bash
-    if [[ -f .setup-complete ]]; then
-        echo "Already set up. Run 'just setup-force' to reinstall."
-        exit 0
-    fi
-    mise trust && mise install
-    uv sync
-    touch .setup-complete
-    echo "Setup complete"
-
-setup-force:
-    rm -f .setup-complete
-    @just setup
-```
+Sources checked 2026-12-16: [Python release](https://www.python.org/downloads/release/python-3153/),
+[uv projects](https://docs.astral.sh/uv/concepts/projects/init/),
+[Ruff settings](https://docs.astral.sh/ruff/settings/),
+[Pyright configuration](https://github.com/microsoft/pyright/blob/main/docs/configuration.md).
+Retain Pyright for established strict diagnostics; evaluate alternative checkers
+against clean and intentional-failure fixtures before replacing it.
 
 ---
 
@@ -514,4 +173,4 @@ setup-force:
 **Verification cadence:**
 1. Follow explicit repository gates. During iteration, run the checks for what you changed; use `just check-fast` when provided.
 2. At a coherent checkpoint, run affected and downstream checks. Run `just check` (or the repository's full integration recipe) at its required checkpoint, without assuming it runs per commit. Preserve vulnerability audits and release requirements.
-3. Without project recipes: `uv run ruff check --fix . && uv run ruff format .`, then `uv run pyright && uv run pytest`.
+3. Keep automatic fixes separate from read-only verification.

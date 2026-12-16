@@ -28,7 +28,7 @@ claude plugin marketplace add rbergman/dark-matter-marketplace
 # Install plugins
 claude plugin install dm-work@dark-matter-marketplace
 claude plugin install dm-lang@dark-matter-marketplace
-# ... or any other dm-* plugin
+claude plugin install dm-game@dark-matter-marketplace
 ```
 
 ---
@@ -69,7 +69,15 @@ dark-matter-marketplace/
 
 ### dm-lang (language-pro/)
 
-Use `dm-lang:cpp-pro` for portable C++ lifetimes, strict builds, analysis and sanitizers. Use `dm-lang:typescript-pro` for TypeScript and ESLint. The language skills also cover Go, Python, Rust and just.
+Use `dm-lang:cpp-pro` for portable C++ lifetimes, strict builds, analysis and sanitizers. Use `dm-lang:typescript-pro` for TypeScript and ESLint. Use `dm-lang:go-pro`, `dm-lang:python-pro` and `dm-lang:rust-pro` with the [package recipes](plugins/language-pro/skills/just-pro/references/) from `dm-lang:just-pro`.
+
+Run the starter regressions from the repository root. These create disposable projects and fetch dependencies. Use the matching skill’s prerequisites.
+
+- `bash tests/smoke_typescript.sh` needs Node 26, npm and just.
+- `bash tests/smoke_python.sh` needs mise, uv, just and ripgrep. It installs an isolated Python.
+- `bash tests/smoke_native.sh` runs Go, Rust, C++, router and Bevy probes. Select individual suites with `go rust cpp router bevy`. Provide just, Go with race support, golangci-lint, Cargo with Clippy, rustfmt, llvm-tools and cargo-llvm-cov, clang++ and clang-tidy on PATH for the full run.
+
+A clean run must also reject the injected failures. The Bevy probe exercises message delivery without rendering.
 
 ### dm-work (workflow/)
 

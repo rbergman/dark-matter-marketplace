@@ -26,6 +26,8 @@ Run the project's formatter in check mode and [clang-tidy](https://clang.llvm.or
 
 Build self-contained headers and check owned translation units without unity builds or precompiled headers at the repository's handoff checkpoint. This exposes accidental transitive includes. Include new files and affected dependents when headers, flags or checker policy change. Verify configuration-dependent behavior in the actual release target, including assertions being disabled.
 
+For new portable code, merge the [starter checks](references/clang-tidy.yml) into .clang-tidy. Verify with `clang-tidy --verify-config` and inspect `clang-tidy --list-checks` from the source directory. Run `clang-tidy -p build src/example.cpp` against a real database, adapting paths. Include owned headers through a project-specific header filter. This subset was exercised on clang-tidy 21.1.7 and 23.1.7. Recheck it on upgrades. Use engine-specific settings for engine modules.
+
 ## Prove analyzer coverage
 
 Use a compilation database or equivalent action records from the matching target, configuration and toolchain. Compare the expected owned sources against actual tidy and analyzer actions by resolved path. Resolve duplicate basenames using action records. Fail a full run for missing units, empty expected scope, tool failures or project findings. Accept cached evidence only when source, dependencies, flags, toolchain and checker configuration match.

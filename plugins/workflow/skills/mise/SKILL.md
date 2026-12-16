@@ -16,7 +16,7 @@ description: Dev-tool and runtime version management with mise — the modern re
 | Problem | Old Way | Mise Way |
 |---------|---------|----------|
 | Node versions | nvm, fnm, volta | `mise use node@26` |
-| Python versions | pyenv, conda | `mise use python@3.12` |
+| Python versions | pyenv, conda | `mise use python@3.15.3` |
 | Go versions | goenv, manual | `mise use go@1.27` |
 | CLI tools | Homebrew | `mise use jq ripgrep bat` |
 | Per-project versions | `.nvmrc` + `.python-version` + ... | Single `.mise.toml` |
@@ -68,7 +68,7 @@ direnv hook fish | source
 ### Install Tools
 
 ```bash
-mise use node@26 python@3.12 go@latest  # Current directory
+mise use node@26 python@3.15.3 go@1.27.5  # Current directory
 mise use -g jq ripgrep bat              # Global (all directories)
 ```
 
@@ -98,11 +98,12 @@ mise install    # Install pinned tools
 ```toml
 [tools]
 node = "26"
-go = "1.27"
-python = "3.12"
+go = "1.27.5"
+golangci-lint = "2.16.0"
+python = "3.15.3"
 
 # Project-specific tools
-just = "latest"
+just = "1.59.0"
 sqlc = "latest"
 ```
 
@@ -128,7 +129,7 @@ Your daily-driver tools:
 [tools]
 # Languages
 node = "lts"
-python = "3.12"
+python = "3.15.3"
 go = "latest"
 
 # CLI tools (replaces Homebrew)
@@ -239,22 +240,7 @@ build: (_exec "npm run build")
 
 ### Setup Recipe
 
-```just
-setup:
-    #!/usr/bin/env bash
-    mise trust && mise install
-
-    # Create .envrc from example if missing
-    if [[ ! -f .envrc ]] && [[ -f .envrc.example ]]; then
-        cp .envrc.example .envrc
-        echo "Created .envrc from example - edit with your values"
-        direnv allow
-    fi
-
-    echo "Toolchain ready"
-```
-
----
+Review and trust the repository configuration before running setup. Keep `mise install` failures visible. Review any local environment file before authorizing it. Run `mise exec -- just check` to exercise the selected tools from a non-interactive shell.
 
 ## Mise vs Devcontainer
 

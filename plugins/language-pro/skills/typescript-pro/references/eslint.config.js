@@ -1,26 +1,28 @@
 // TypeScript ESLint Strict Configuration Template
 // Copy to project root as eslint.config.js
-// Requires: npm install -D eslint typescript@~6.0 typescript-eslint @eslint-community/eslint-plugin-eslint-comments eslint-plugin-sonarjs
+// Requires: npm install -D eslint @eslint/js typescript@~6.0 typescript-eslint @eslint-community/eslint-plugin-eslint-comments eslint-plugin-sonarjs
 // (typescript-eslint needs TypeScript <6.1; see SKILL.md "TypeScript 7".)
 //
 // Usage: npx eslint src/
 // Auto-fix: npx eslint src/ --fix
 
 import { defineConfig } from 'eslint/config';
+import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import eslintComments from '@eslint-community/eslint-plugin-eslint-comments';
 import sonarjs from 'eslint-plugin-sonarjs';
 
 export default defineConfig(
-  // --- Base: Strict Type-Checked ---
-  // Includes recommended + recommended-type-checked + strict rules requiring type info
-  ...tseslint.configs.strictTypeChecked,
-  ...tseslint.configs.stylisticTypeChecked,
-  sonarjs.configs.recommended,
-
-  // --- Main Configuration ---
+  // Scope every preset together: typed rules never leak into JS config files.
   {
-    files: ['src/**/*.ts', 'src/**/*.tsx'],
+    files: ['**/*.{ts,tsx,mts,cts}'],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.strictTypeChecked,
+      tseslint.configs.stylisticTypeChecked,
+      sonarjs.configs.recommended,
+    ],
+    linterOptions: { reportUnusedDisableDirectives: 'error' },
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -105,6 +107,14 @@ export default defineConfig(
         '@typescript-eslint/no-unsafe-member-access',
         '@typescript-eslint/no-unsafe-return',
         '@typescript-eslint/no-floating-promises',
+        '@typescript-eslint/no-unsafe-type-assertion',
+        '@typescript-eslint/no-non-null-assertion',
+        '@typescript-eslint/no-misused-promises',
+        '@typescript-eslint/strict-boolean-expressions',
+        '@eslint-community/eslint-comments/no-restricted-disable',
+        '@eslint-community/eslint-comments/require-description',
+        'max-depth',
+        'max-params',
         'complexity',
         'sonarjs/cognitive-complexity',
         'max-lines-per-function',
@@ -266,10 +276,6 @@ export default defineConfig(
       'sonarjs/cognitive-complexity': 'off',
       'max-depth': 'off',
 
-      // Allow disabling rules in tests
-      '@eslint-community/eslint-comments/no-restricted-disable': 'off',
-      '@eslint-community/eslint-comments/require-description': 'off',
-
       // Relax type strictness for test utilities
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/strict-boolean-expressions': 'off',
@@ -283,9 +289,9 @@ export default defineConfig(
       'build/',
       'node_modules/',
       'coverage/',
-      '*.js',           // Ignore JS config files at root
-      '*.cjs',
-      '*.mjs',
+      '**/*.js',           // Ignore JS config files at root
+      '**/*.cjs',
+      '**/*.mjs',
     ],
   },
 );

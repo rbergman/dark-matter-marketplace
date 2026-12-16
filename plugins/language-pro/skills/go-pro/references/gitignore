@@ -1,11 +1,3 @@
-# Go .gitignore
-# Allowlist-style: ignore everything, then explicitly allow Go files
-# Based on: https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
-
-# =============================================================================
-# COMMON PATTERNS (all languages)
-# =============================================================================
-
 # Environment
 .env
 .env.local
@@ -27,32 +19,9 @@ Desktop.ini
 *.sublime-workspace
 
 # =============================================================================
-# GO-SPECIFIC (Allowlist approach)
-# =============================================================================
-
-# Ignore everything
-*
-
-# But not these files...
-!/.gitignore
-
-# Go source and modules
-!*.go
-!go.sum
-!go.mod
-
-# Documentation
-!README.md
-!LICENSE
-!CLAUDE.md
-
-# Build system
-!justfile
-!Makefile
-
-# Config files
-!.golangci.yml
-!.mise.toml
-
-# Allow directories to be traversed
-!*/
+# Build and test outputs. Keep fixtures, embedded assets and project configs visible.
+/bin/
+*.test
+coverage.out
+coverage.html
+*.prof

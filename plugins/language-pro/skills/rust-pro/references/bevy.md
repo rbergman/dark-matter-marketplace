@@ -1,159 +1,43 @@
-# Bevy ECS Patterns
+# Bevy ECS
 
-Game development patterns for the Bevy engine. Apply these when working on Bevy projects.
+Check Cargo.lock and the enabled features. Follow the [migration guides](https://bevy.org/learn/migration-guides/0-19-to-0-20/) in order for each crossed minor. The example targets [bevy_ecs 0.20.1](https://docs.rs/bevy_ecs/0.20.1/bevy_ecs/). Keep existing projects on their selected API until an upgrade is requested.
 
-## Core Concepts
+## Pick the delivery contract
 
-- **Components** are data, **Systems** are behavior
-- Prefer composition over complex component hierarchies
-- Use Bevy's change detection to avoid unnecessary work
+- Use a component for state tied to an entity and a resource for shared state. Use narrow query filters. When two mutable queries overlap, prove disjointness or sequence access through a ParamSet.
+- Use a Message for buffered delivery. In an App, register the type with add_message, write with MessageWriter::write and read with MessageReader::read. Readers have independent cursors. Schedule producers before consumers when same-tick visibility matters. Messages expire during buffer maintenance. Persist durable facts separately.
+- Use an Event with an observer for a triggered reaction. World::trigger runs observers immediately. Commands::trigger waits for commands to apply. Guard against recursive triggers. See [observers](https://docs.rs/bevy_ecs/0.20.1/bevy_ecs/observer/index.html).
+- A Changed filter tracks mutable access, even if the value stayed equal. Compare before writing when downstream work is expensive. Check the point where deferred commands become visible before reading spawned or removed entities.
 
-## Query Patterns
+## Headless regression
 
-```rust
-// Read-only query
-fn display_health(query: Query<&Health, With<Player>>) {
-    for health in &query {
-        info!("Player health: {}", health.current);
-    }
-}
-
-// Mutable query
-fn damage_enemies(mut query: Query<&mut Health, With<Enemy>>) {
-    for mut health in &mut query {
-        health.current -= 10;
-    }
-}
-
-// Multiple components
-fn update_positions(mut query: Query<(&Velocity, &mut Transform)>) {
-    for (velocity, mut transform) in &mut query {
-        transform.translation += velocity.0;
-    }
-}
-```
-
-## Resources
+In a bare World supply message storage explicitly. Run the same schedule twice to catch duplicate delivery. This short probe omits application lifecycle and buffer rotation. In an app also test pause, missed ticks and state re-entry.
 
 ```rust
-// Shared immutable resource
-fn check_game_state(state: Res<GameState>) {
-    if state.is_paused {
-        return;
+use bevy_ecs::prelude::{Message, MessageReader, Messages, ResMut, Resource, Schedule, World};
+
+#[derive(Message)]
+struct Pickup(u32);
+
+#[derive(Default, Resource)]
+struct Score(u32);
+
+fn collect(mut items: MessageReader<Pickup>, mut score: ResMut<Score>) {
+    for item in items.read() {
+        score.0 += item.0;
     }
 }
 
-// Mutable resource
-fn update_score(mut score: ResMut<Score>, events: EventReader<ScoreEvent>) {
-    for event in events.read() {
-        score.value += event.points;
-    }
+#[test]
+fn consume_once() {
+    let mut world = World::new();
+    world.init_resource::<Messages<Pickup>>();
+    world.init_resource::<Score>();
+    assert!(world.write_message(Pickup(3)).is_some());
+    let mut schedule = Schedule::default();
+    schedule.add_systems(collect);
+    schedule.run(&mut world);
+    schedule.run(&mut world);
+    assert_eq!(world.resource::<Score>().0, 3);
 }
-```
-
-## Commands (Entity/Component Changes)
-
-```rust
-fn spawn_enemy(mut commands: Commands, assets: Res<GameAssets>) {
-    commands.spawn((
-        Enemy,
-        Health { current: 100, max: 100 },
-        SpriteBundle {
-            texture: assets.enemy_sprite.clone(),
-            ..default()
-        },
-    ));
-}
-
-fn despawn_dead(mut commands: Commands, query: Query<(Entity, &Health)>) {
-    for (entity, health) in &query {
-        if health.current <= 0 {
-            commands.entity(entity).despawn_recursive();
-        }
-    }
-}
-```
-
-## Events
-
-```rust
-// Define event
-#[derive(Event)]
-struct DamageEvent {
-    target: Entity,
-    amount: u32,
-}
-
-// Send events
-fn attack_system(mut events: EventWriter<DamageEvent>, /* ... */) {
-    events.send(DamageEvent { target, amount: 10 });
-}
-
-// Receive events
-fn damage_system(
-    mut events: EventReader<DamageEvent>,
-    mut query: Query<&mut Health>,
-) {
-    for event in events.read() {
-        if let Ok(mut health) = query.get_mut(event.target) {
-            health.current = health.current.saturating_sub(event.amount);
-        }
-    }
-}
-```
-
-## Change Detection
-
-```rust
-// Only process changed components
-fn on_health_changed(query: Query<&Health, Changed<Health>>) {
-    for health in &query {
-        info!("Health changed to: {}", health.current);
-    }
-}
-
-// Detect newly added components
-fn on_enemy_spawned(query: Query<Entity, Added<Enemy>>) {
-    for entity in &query {
-        info!("New enemy: {:?}", entity);
-    }
-}
-```
-
-## Plugin Organization
-
-```rust
-pub struct CombatPlugin;
-
-impl Plugin for CombatPlugin {
-    fn build(&self, app: &mut App) {
-        app
-            .add_event::<DamageEvent>()
-            .add_systems(Update, (
-                attack_system,
-                damage_system.after(attack_system),
-                death_system.after(damage_system),
-            ));
-    }
-}
-```
-
-## Derive Macros
-
-```rust
-#[derive(Component)]
-struct Health {
-    current: u32,
-    max: u32,
-}
-
-#[derive(Resource, Default)]
-struct GameState {
-    score: u32,
-    is_paused: bool,
-}
-
-#[derive(Component, Default)]
-#[require(Transform, Visibility)]  // Bevy 0.15+ (still current as of 0.17)
-struct Player;
 ```

@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": ["node_modules", "dist", "coverage", "**/*.test.ts", "**/*.spec.ts", "**/*.test.tsx", "**/*.spec.tsx", "**/*.test.mts", "**/*.spec.mts", "**/*.test.cts", "**/*.spec.cts"],
+  "compilerOptions": { "tsBuildInfoFile": "./dist/build.tsbuildinfo" }
+}

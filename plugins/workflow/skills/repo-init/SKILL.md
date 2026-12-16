@@ -12,7 +12,7 @@ Scaffold a new or existing repository with standard project infrastructure.
 - **tauri-dev** - Mixed Rust/frontend iteration and native acceptance for Tauri projects
 - **mise** - Tool version management
 - Timbers (`timbers init`) - Development reasoning ledger
-- **go-pro**, **rust-pro**, **typescript-pro**, **python-pro** - Language-specific setup
+- **cpp-pro**, **go-pro**, **rust-pro**, **typescript-pro**, **python-pro** - Language-specific setup
 
 ## Execution Modes
 
@@ -52,7 +52,7 @@ Use beads molecules for tracked, closeable tasks. Each step becomes an issue you
 **Variables:**
 | Variable | Required | Default | Values |
 |----------|----------|---------|--------|
-| `lang` | Yes | - | go, rust, typescript, python |
+| `lang` | Yes | - | cpp, go, rust, typescript, python |
 | `name` | Yes | - | Project name |
 | `type` | No | cli | cli, lib, web, api |
 
@@ -254,29 +254,9 @@ Skip this for single-language repos — a single CLAUDE.md is simpler.
 
 ---
 
-## Step 4: Justfile Skeleton
+## Step 4: Justfile
 
-```just
-# Project Build System
-# Usage: just --list
-
-default:
-    @just --list
-
-# First-time setup
-setup:
-    mise trust
-    mise install
-    @echo "Ready. Run 'just check' to verify."
-
-# Quality gates - add language-specific checks
-check:
-    @echo "Add fmt, lint, test recipes"
-
-# Remove build artifacts
-clean:
-    @echo "Add clean commands"
-```
+Use the matching **just-pro** package recipe for a standalone project or a monorepo module. For C++, wrap the actual build system and use **cpp-pro** for portable diagnostics. For Unreal, use **dm-game:unreal-engine** when available. Verify a real failure reaches the root gate. Leave missing checks explicit until implemented.
 
 During build setup, evaluate a meaningful `check-fast` recipe for this project.
 When useful, add low-cost typechecks and selected existing model/hook regressions;
@@ -297,9 +277,11 @@ Create `.mise.toml`:
 # Add tools with: mise use <tool>@<version>
 # Examples:
 # node = "26"
-# go = "1.27"
-# rust = "1.99"
-# just = "latest"
+# go = "1.27.5"
+# golangci-lint = "2.16.0"
+# rust = "1.100.1"
+# python = "3.15.3"
+# just = "1.59.0"
 ```
 
 ---
@@ -594,6 +576,7 @@ Point user to language-specific setup:
 
 | Language | Next Step |
 |----------|-----------|
+| C++ | Use **cpp-pro** with the project build system |
 | Go | Invoke **go-pro** skill, run `go mod init` |
 | Rust | Invoke **rust-pro** skill, run `cargo init` |
 | TypeScript | Invoke **typescript-pro** skill, run `npm init` |
@@ -620,7 +603,7 @@ echo -e "issues.jsonl\nsync_base.jsonl" >> .beads/.gitignore
 
 timbers init --yes --git-hooks           # appends into .beads/hooks/ alongside beads
 timbers onboard --target agents >> AGENTS.md
-mise use just@latest
+mise use just@1.59.0
 # Then follow language skill for specifics
 ```
 
