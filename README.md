@@ -74,6 +74,7 @@ Workflow tools for spec refinement, context management, and subagent delegation.
 
 | Component | Type | Purpose |
 |-----------|------|---------|
+| `dm-work:plugin-propagation` | Skill | [Update and verify all four plugins](plugins/workflow/skills/plugin-propagation/SKILL.md) in Codex and Claude on the laptop and Grizz |
 | `dm-work:mise` | Skill | Dev tool version management — replaces nvm/pyenv/goenv, direnv integration |
 | `dm-work:tauri-dev` | Skill | Tauri and mixed Rust/frontend iteration, focused checks, batch integration and native acceptance |
 | `dm-work:repo-init` | Skill | Initialize new repos with standard scaffolding — git, CLAUDE.md, justfile, mise, beads |
