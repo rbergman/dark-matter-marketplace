@@ -40,7 +40,6 @@ All components use the `dm-*` plugin prefix with semantic groupings:
 | Plugin | Prefix | Example |
 |--------|--------|---------|
 | dm-game | Game development | `dm-game:game-design` |
-| dm-pixi | PixiJS browser games | `dm-pixi:pixi-vector-arcade` |
 | dm-lang | Language expertise | `dm-lang:typescript-pro` |
 | dm-work | Workflow tools | `dm-work:browser-qa` |
 
@@ -52,7 +51,6 @@ All components use the `dm-*` plugin prefix with semantic groupings:
 dark-matter-marketplace/
 ├── plugins/           # Installable Claude Code plugins
 │   ├── game-dev/      # dm-game: design methodology, narrative craft, sim-first, perf
-│   ├── pixi-arcade/   # dm-pixi: PixiJS 8 browser-game bootstrapping
 │   ├── language-pro/  # dm-lang: C++, Go, Rust, TypeScript, Python, just
 │   └── workflow/      # dm-work: spec shaping, repo init, browser QA, ELI5 output style
 ├── references/        # Non-installable reference materials
@@ -79,7 +77,7 @@ Workflow tools for spec refinement, context management, and subagent delegation.
 
 | Component | Type | Purpose |
 |-----------|------|---------|
-| `dm-work:plugin-propagation` | Skill | [Update and verify all four plugins](plugins/workflow/skills/plugin-propagation/SKILL.md) in Codex and Claude on the laptop and Grizz |
+| `dm-work:plugin-propagation` | Skill | [Update and verify all catalog plugins](plugins/workflow/skills/plugin-propagation/SKILL.md) in Codex and Claude on the laptop and Grizz |
 | `dm-work:mise` | Skill | Dev tool version management — replaces nvm/pyenv/goenv, direnv integration |
 | `dm-work:tauri-dev` | Skill | Tauri and mixed Rust/frontend iteration, focused checks, batch integration and native acceptance |
 | `dm-work:repo-init` | Skill | Initialize new repos with standard scaffolding — git, CLAUDE.md, justfile, mise, beads |
@@ -166,13 +164,6 @@ Run `python3 -B tests/test_game_skills.py` to check discovery, local links and t
 | `dm-game:progression-legibility` | Skill | Make stacking, upgrades, caps and changing challenge understandable. Use when players cannot predict a pick’s effect; curve design belongs to progression-systems. |
 | `dm-game:game-verification` | Skill | Choose evidence for game changes, from reproducible simulation to production frame timing and browser input walks. Diagnose false greens. |
 | `dm-game:situational-ui` | Skill | Decide when to use radial menus, inventory grids, dialogue, photo mode and other conditional game interfaces. |
-
-### dm-pixi (pixi-arcade/)
-
-| Component | Type | Purpose |
-|-----------|------|---------|
-| `dm-pixi:pixi-vector-arcade` | Skill | PixiJS 8 bootstrapping: scaffolding, ECS-lite, fixed timestep, spatial hashing, vector/neon visual system |
-
 
 ## References
 

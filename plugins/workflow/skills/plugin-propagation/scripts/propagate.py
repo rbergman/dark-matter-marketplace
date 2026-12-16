@@ -1,4 +1,4 @@
-"""Reconcile the four Dark Matter plugins on one Mac. Python 3.9+."""
+"""Reconcile the Dark Matter plugins on one Mac. Python 3.9+."""
 import argparse
 import hashlib
 import json
@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 MARKET = "dark-matter-marketplace"
-NAMES = {"dm-game", "dm-lang", "dm-pixi", "dm-work"}
+NAMES = {"dm-game", "dm-lang", "dm-work"}
 HOME = Path.home()
 CODEX = Path(os.environ.get("CODEX_HOME", HOME / ".codex"))
 CLAUDE = Path(os.environ.get("CLAUDE_CONFIG_DIR", HOME / ".claude"))

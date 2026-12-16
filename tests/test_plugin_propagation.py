@@ -1,3 +1,4 @@
+import json
 import sys
 import tempfile
 import unittest
@@ -10,6 +11,13 @@ import propagate as p
 
 
 class Propagation(unittest.TestCase):
+    def test_catalog_scope(self):
+        root = Path(__file__).resolve().parents[1]
+        catalog = json.loads((root / ".claude-plugin/marketplace.json").read_text())
+        self.assertEqual(sorted(p.NAMES), sorted(item["name"] for item in catalog["plugins"]))
+        for folder, skill in (("game-dev", "pixi-engine"), ("language-pro", "cpp-pro")):
+            self.assertTrue((root / "plugins" / folder / "skills" / skill / "SKILL.md").is_file())
+
     def test_scope(self):
         for client in ("codex", "claude"):
             self.assertIsNone(p.action(client, "id", None, "2", False))

@@ -18,16 +18,6 @@
       "category": "development"
     },
     {
-      "name": "dm-pixi",
-      "description": "PixiJS 8 browser-game bootstrapping: project scaffolding, ECS-lite architecture, fixed-timestep loop, object pooling, spatial hashing, and a modern retro/vector visual system",
-      "author": {
-        "name": "Dark Matter",
-        "email": "dark-matter@example.com"
-      },
-      "source": "./plugins/pixi-arcade",
-      "category": "development"
-    },
-    {
       "name": "dm-game",
       "description": "Game design, art direction, shared shell and HUD template, narrative, accessibility, balance, simulation, NPC strategy search with MAP-Elites, PixiJS, Unreal Engine MCP and multiplayer verification",
       "author": {
