@@ -151,6 +151,7 @@ Run `python3 -B tests/test_game_skills.py` to check discovery, local links and t
 | `dm-game:player-ux` | Skill | Diagnose missed cues, cognitive overload, onboarding and player misunderstanding of game UI or rules. |
 | `dm-game:progression-systems` | Skill | Design growth in power, skill, options and access. Use for XP curves, unlocks, grind and adaptive difficulty; motivation and readable presentation have separate skills. |
 | `dm-game:game-feel` | Skill | Tune immediate control, motion, contact and feedback. Use for sluggish, weak, noisy or misleading responses, shake and hit-stop; camera framing belongs to camera-control. |
+| `dm-game:synthetic-playtest` | Skill | Choose or repair the rules of an unbuilt or early game with simulated players. Search strategies with scripted bots, then seat live language models to test talk, bluffing and trust. Use for card, board, co-op, negotiation or hidden-role rules, or when a paper test is not practical. |
 | `dm-game:playtest-design` | Skill | Plan a human playtest, observe comprehension, compare feel variants or interpret conflicting player reports. Includes solo checks and sampling limits. |
 | `dm-game:moment-capture` | Skill | Record an actual player’s felt reaction verbatim during play in the project moments log. |
 | `dm-game:game-perf` | Skill | Profile JS/TS frame hitches and GC pressure in browser games. Choose allocation, pooling, culling or spatial query changes from measurements. |

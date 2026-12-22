@@ -1,6 +1,6 @@
 {
   "name": "dm-game",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Game design, art direction, shared shell and HUD template, narrative, accessibility, balance, simulation, NPC strategy search with MAP-Elites, PixiJS, Unreal Engine MCP and multiplayer verification",
   "author": {"name": "Dark Matter", "email": "dark-matter@example.com"}
 }
