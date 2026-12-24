@@ -216,7 +216,7 @@ Binding key K to action A, where B already holds K:
 - **Every on-screen hint calls `prompt(action)`.** It returns the label for the
   **last-used device**: the key label, or the pad glyph.
 - **No string in the game contains a literal key name.** `grep` the source for
-  `[F]`, `"Space"` and `Press E` as a check (logarithmic's stale hints).
+  `[F]`, `"Space"` and `Press E` as a check.
 - **Last-used device:** a key press or mouse *click* switches prompts to keyboard
   and mouse. A pad button, or a stick past the deadzone, switches to pad.
   **Mouse movement alone doesn't switch,** or a bumped desk flips every prompt.
@@ -239,32 +239,31 @@ held keys are cleared: on game-shell opening a screen, and on window blur.
 ### 11. Hold-to-complete actions show their progress on the key cap
 
 A verb that completes after a hold (hold G to board, hold T to cut a tow) must say
-how long is left. The operator, ice-pirates playtest 2026-10-12: holding a key "should show
+how long is left. The operator, playtesting an unreleased prototype on 2026-10-12: holding a key "should show
 a progress bar on the key indicator to help inform when it will be done (this is
-a typical game design pattern)". ice-pirates `src/sim/hud-model.ts` and
-`src/ui/hud.ts` (commit `08de850`) do it this way:
+a typical game design pattern)". The prototype's `src/sim/hud-model.ts` and
+`src/ui/hud.ts` do it this way:
 
 - **A prompt is data, not a string:** `{ key, text, hold: 0..1 | null, action }`.
   `hold` is null for a tap and the progress for a held verb. The key comes from
-  `prompt(action)` (rule 8). ice-pirates still hard-codes "G" and "T", its own
-  noted gap.
+  `prompt(action)` (rule 8).
 - **Fill the cap only while the action is running:** its key is down, or it is
   toggled on (rule 10). The HUD asks input through an injected `holding(action)`
-  callback, so the model stays pure. ice-pirates checks the key only; it has no
+  callback, so the model stays pure. The prototype checks the key only; it has no
   toggle yet. Its hold value is derived partly from distance, so drawing it while
   nothing runs would show progress the player isn't making.
-- **A multi-phase hold is one bar.** ice-pirates' boarding runs 0–50% while the
+- **A multi-phase hold is one bar.** The prototype's boarding runs 0–50% while the
   helmsman closes in (from the gap) and 50–100% for the fight on deck, so the bar
   never resets mid-hold.
-- **A simple hold timer maps directly:** `max(0, held) / needed`. In ice-pirates, T
+- **A simple hold timer maps directly:** `max(0, held) / needed`. In the prototype, T
   is both tap-to-lasso and hold-to-release, so the tow timer goes negative after a
   release until key-up and that same hold can't start a lasso. Clamp it at 0 for
   the bar.
-- **Quantise the fill** (ice-pirates rounds to 2% steps), and write the DOM only on
+- **Quantise the fill** (the prototype rounds to 2% steps), and write the DOM only on
   change (hud-readouts rule 3).
 - **Rule 10's Toggle applies here too** (XAG 107): in toggle mode a press starts
   the hold-to-complete and another press cancels it, with the fill running while
-  it's on. ice-pirates doesn't offer it yet.
+  it's on. The prototype doesn't offer it yet.
 - **Say *when*, not just *what*,** for a hold with a range: see **player-ux**,
   Contextual Hints.
 

@@ -145,7 +145,7 @@ during action, which must be read while the game runs, is **in-play-comms**'s.
   (play time +16%, progress +40%). List the rules a player can't discover by
   experimenting; cut hints for genre idioms.
 - **Say when, not just what.** A verb that only works in a place gets a zone in the
-  world, and the prompt follows the zone. ice-pirates (2026-10-12, the operator's playtest:
+  world, and the prompt follows the zone. An unreleased prototype (2026-10-12, the operator's playtest:
   the tip "doesn't say to hold it while inside the cyan ring"):
   - **Outside the zone:** the ring around the target is dimmed, with a prompt
     that has no key cap: "Get inside the ring round the ${name}, then hold G to
@@ -156,10 +156,9 @@ during action, which must be read while the game runs, is **in-play-comms**'s.
     (510 against 170), so the player can aim for it.
   - **Spoken coaching uses the same words.**
   - **Both the prompt text and the coaching name the key from `prompt(action)`**
-    (**input-bindings** rule 8). ice-pirates hard-codes "G" in both, and that
-    breaks after a remap.
+    (**input-bindings** rule 8). A hard-coded "G" breaks after a remap.
   - **The zone and its prompt are a readout, not a lesson:** they show every time
-    and never fade, unlike the learned hints below (ice-pirates).
+    and never fade, unlike the learned hints below.
 
   Felt verdict pending.
 - **Trigger, not timeline.** A hint shows while its trigger condition holds (near a

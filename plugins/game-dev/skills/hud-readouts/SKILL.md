@@ -107,7 +107,7 @@ frame, and never rebuild a list that holds focus (menu-navigation rule 7).
 ### 4. HUD time is seconds on a pausable view clock
 
 - **Every HUD timer advances by `dt` seconds:** flash, pulse, toast hold, arrow
-  fade. Never by "one frame". Hard Deck's `flashT -= 1/60` halves the flash at
+  fade. Never by "one frame". `flashT -= 1/60` per frame halves the flash at
   120 Hz.
 - **The view clock stops when game-shell's stack pauses the sim.** Toasts, pulses
   and fades freeze with it. A toast that expires behind the pause menu was never
@@ -126,8 +126,8 @@ frame, and never rebuild a list that holds focus (menu-navigation rule 7).
   - On screen, draw a marker on the target. Off screen, draw an arrow.
 - **Placement:** cast a ray from the screen centre (or the player) towards the
   target, and put the arrow where it meets the inset rectangle. Point it along the
-  ray. Use one pure function for every arrow kind. Redshifted's compass took about
-  20 fix commits as kinds were added one at a time (survey count).
+  ray. Use one pure function for every arrow kind. Kinds added one at a time,
+  with no shared rule, took about 20 fix commits in one corpus game (survey count).
 - **Motion:**
   - Ease the angle along the *shortest arc*, or arrows spin the long way when a
     target crosses behind (Hard Deck).
@@ -176,8 +176,8 @@ frame, and never rebuild a list that holds focus (menu-navigation rule 7).
   pure, tested module.
 - **Cap the chatter tier and shed the oldest.** Timberwolf caps it at 6 (corpus value, `CHATTER_MAX`).
   `now` and `next` are never dropped.
-- **De-duplicate** an identical line already queued or on screen. Logarithmic's
-  queue doesn't, so repeats stack.
+- **De-duplicate** an identical line already queued or on screen, or repeats
+  stack.
 - **Hold time.** *Starting value:* 2 s plus 60 ms per character (posture B). Test: a
   first-time player reads every lesson toast without pausing. If they miss lines,
   lengthen the hold.

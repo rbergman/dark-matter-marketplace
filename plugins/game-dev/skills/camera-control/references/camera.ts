@@ -1,6 +1,6 @@
 // camera-control reference sketch: a pure target ("where it wants to be") eased by a separate mover
 // ("how it gets there"); zoom as a product of named factors; combat framing; an aim lead on its own
-// clock; shake only at apply; one pair of conversions. From ice-pirates src/view/camera.ts and
+// clock; shake only at apply; one pair of conversions. From an unreleased prototype's src/view/camera.ts and
 // src/app/focus.ts, and redshifted src/rendering/camera-math.ts (2026-10-12). Heading-follow is not in
 // either game: UNSOURCED, marked below. Strict TS, no dependencies. Adapt; don't import.
 
@@ -46,7 +46,7 @@ export interface CameraSettings {
   shake: number;
 }
 
-/** HUD margins, px: a framed point stays clear of them. Corpus values (ice-pirates). */
+/** HUD margins, px: a framed point stays clear of them. Corpus values (the prototype). */
 const MARGIN_X = 120;
 const MARGIN_Y = 150;
 const POINT_PAD = 40;
@@ -60,7 +60,7 @@ export class Camera {
   angle = 0;
   w = 1;
   h = 1;
-  /** Wheel offset on top of the base zoom, multiplicative. ice-pirates clamps 0.45..1.8. */
+  /** Wheel offset on top of the base zoom, multiplicative. The prototype clamps 0.45..1.8. */
   userZoom = 1;
   private vx = 0;
   private vy = 0;
@@ -97,7 +97,7 @@ export class Camera {
     const s = this.settings();
     [this.x, this.vx] = spring(this.x, this.vx, t.x, s.halflife, dt);
     [this.y, this.vy] = spring(this.y, this.vy, t.y, s.halflife, dt);
-    // Same width of world on a phone and an ultrawide (ice-pirates' screen factor).
+    // Same width of world on a phone and an ultrawide (the prototype's screen factor).
     const screen = Math.min(1.4, Math.max(0.6, Math.min(this.w, this.h * 1.6) / 1440));
     let z = t.zoom * s.baseZoom * this.userZoom * screen;
     for (const p of t.frame) z = Math.min(z, this.fit(t, p)); // fit only ever caps the zoom
@@ -186,7 +186,7 @@ export function inView(v: View, p: Pt, grow = 1): boolean {
 }
 
 /**
- * The look-toward-aim offset, on its own slow clock (ice-pirates' AimLead). Frozen while paused, and while
+ * The look-toward-aim offset, on its own slow clock (the prototype's AimLead). Frozen while paused, and while
  * the pointer is outside the window unless the last device is a pad: a pointer that re-enters elsewhere
  * would otherwise yank the view.
  */

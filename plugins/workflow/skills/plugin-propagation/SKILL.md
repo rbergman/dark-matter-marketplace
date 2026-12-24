@@ -5,7 +5,7 @@ description: "Use automatically after landing Dark Matter plugin or marketplace 
 
 # Propagate Dark Matter plugins
 
-Use the approved full commit on private `rbergman/dark-matter-marketplace` main. Check that it is still the remote tip. Read the host’s shared steering and verify the host role. Use one writer per host. Never transfer credentials, plugin caches or client settings between machines.
+Use the approved full commit on `rbergman/dark-matter-marketplace` main. Check that it is still the remote tip. Read the host’s shared steering and verify the host role. Use one writer per host. Never transfer credentials, plugin caches or client settings between machines.
 
 For a standard release, coordinate both Macs and run with `--apply` on each. Repeat without flags and compare every client/plugin row across hosts. Preserve disabled plugins and report missing installs. If main advances during rollout, inspect the intervening changes and verify both hosts against one approved tip before closing. Skip branch pushes and changes confined to non-shipping files.
 

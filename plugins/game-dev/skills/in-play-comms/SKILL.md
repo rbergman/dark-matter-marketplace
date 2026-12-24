@@ -18,16 +18,16 @@ pattern sits between the two neighbours:
 If a line doesn't need all three "yes"es, use the neighbour. It is less machinery.
 
 **Sources:**
-- **Corpus:** ice-pirates (2026-10-12): `src/ui/comms-queue.ts` (pure rules, tested),
+- **Corpus:** an unreleased prototype ("the prototype" below, 2026-10-12): `src/ui/comms-queue.ts` (pure rules, tested),
   `src/app/engagement.ts`, `src/ui/comms.ts`, `src/sim/story/beats.ts`,
   `src/view/teach-view.ts`. Built after the operator's first playtest, hardened through three
   independent reviews; each rule below names the failure it fixed. Numbers marked
-  *corpus value* are posture A for ice-pirates and posture B for your game (Numbers
+  *corpus value* are posture A for the prototype and posture B for your game (Numbers
   Policy).
 - **Speak to the current facts:** Elan Ruskin, "AI-driven Dynamic Dialog through
   Fuzzy Pattern Matching" (Valve, GDC 2012). Lines are chosen by matching rules
   against the facts true now. Withdrawing a line when its facts stop holding is
-  ice-pirates' extension of that idea, not a claim from the talk.
+  the prototype's extension of that idea, not a claim from the talk.
 - **Reading speed:** Netflix's per-language timed-text guides set adult limits from
   12 (Korean) to 22 (Hindi) characters a second, with Slovak at 17. The 15 used here
   is inside that band; the English figure (reported as 20) wasn't confirmed at the
@@ -35,7 +35,7 @@ If a line doesn't need all three "yes"es, use the neighbour. It is less machiner
 - **XAG 116** (read 2026-10-12): a tutorial window or speaker dialogue has a
   duration adjustable "up to at least ten times the length of the default limit",
   or is dismissed or advanced on input. **XAG 104:** subtitle presentation.
-  ice-pirates has no reading-time setting; the sketch adds one, marked ADDED.
+  The prototype has no reading-time setting; the sketch adds one, marked ADDED.
 - **What to teach:** Andersen et al., "The Impact of Tutorials on Games of Varying
   Complexity" (CHI 2012, 45,000+ players; pp. 1, 7–8 read). Tutorials
   raised play time by up to 29% and progress by up to 75% in Foldit, the most
@@ -108,7 +108,7 @@ interface CommsLine { speaker: string; text: string; pri: 0 | 1 | 2; key?: strin
   their trigger holds. To skip a *queued* lesson the player has already shown they
   know, call `drop(text)` (ADDED in the sketch; pending lines only). **Never key a
   lesson to "not learned yet":** a key also withdraws the card on screen, which
-  brings back the unread steering lesson above. ice-pirates shows the steering
+  brings back the unread steering lesson above. The prototype shows the steering
   lesson even to a player who steered early. Whether one early press counts as
   learned is a design call; decide it per lesson and write it down.
 
@@ -116,7 +116,7 @@ interface CommsLine { speaker: string; text: string; pri: 0 | 1 | 2; key?: strin
 
 - **`need = clamp(1 + chars / 15, 3, 9)` s** (corpus value): a second to find the
   card, then about 15 characters a second.
-- **Engagement**, 0..1, from input. ice-pirates' weights (corpus value): firing 1,
+- **Engagement**, 0..1, from input. The prototype's weights (corpus value): firing 1,
   boarding 0.9, under fire 0.8, steering 0.45, lever moved 0.4. It rises fast (rate
   5/s) and settles slowly (0.5/s), so a lull has to be a real lull.
 - **The card's clock runs at `1 − 0.35 × engagement`.** A busy player gets up to
@@ -163,13 +163,13 @@ Corpus values. Then:
   newest is the obvious one.
 - **A new card grows in** (animate `max-height` from 0), so the cards above are
   pushed up instead of jumping. Reduced motion turns the animation off.
-- **One live region** (`aria-live="polite"`, as ice-pirates' `#hud-comms`) holds the
+- **One live region** (`aria-live="polite"`, as the prototype's `#hud-comms`) holds the
   cards. Urgent lines go to an `assertive` region (**hud-readouts** rule 8). The
   stack sits clear of the play-critical centre and of the toast area.
 
 ### 6. Teach on the event, not the clock
 
-- **ice-pirates' telegraph lesson** ("See that glow? Turn across it") fires the first
+- **The prototype's telegraph lesson** ("See that glow? Turn across it") fires the first
   time a hostile gun actually glows near the player, while the glow is on screen.
   As line 2 of a timed beat, players had passed it in 2.8 s.
 - **Prefer one event-triggered line over a scripted sequence** wherever an event
@@ -183,21 +183,21 @@ Corpus values. Then:
   - **coaching priority:** it may arrive after the event has ended, within the
     2.5 s cap. Fine when the sentence still makes sense with the event gone ("a
     glowing gun is about to fire").
-  - **urgent,** as ice-pirates' telegraph lesson is, so it shows during the event.
+  - **urgent,** as the prototype's telegraph lesson is, so it shows during the event.
     This is the corpus choice. `telegraphHint` is pri 2 and carries a key, but
     `live: () => true` keeps that key in `liveKeys()` forever, so it is unkeyed in
     effect: it cuts in while the glow shows and is never withdrawn. The costs:
     urgent skips the engagement gate and the 60% overlap, a fourth card retires the
     oldest unread, and it wears the alarm styling and `assertive` announcement.
-    ice-pirates gets away with it because barks are spaced 6 s apart (`barkIn`).
+    The prototype gets away with it because barks are spaced 6 s apart (`barkIn`).
     Use it for one or two lessons, and space urgent lines.
 - **Never key a lesson to the event or to an enclosing situation.** Either can end
   before the card is read, and the lesson is withdrawn.
 - **Fire it once.** `push()` only dedupes while a line is queued or showing, so a
   trigger that pushes on every gun glow repeats the lesson all run. The caller keeps
-  a per-run fired flag (ice-pirates' `st.flags`). Set it when the card appears in
+  a per-run fired flag (the prototype's `st.flags`). Set it when the card appears in
   `CommsChange.admitted`, so a lesson cleared by a death before it showed fires
-  again; ice-pirates sets it at push (ADDED).
+  again; the prototype sets it at push (ADDED).
 - **Teach only what play won't teach.** In Andersen et al.'s study, tutorials paid
   off only in Foldit, the most complex game, and in-context help beat a manual only
   there. The authors' conclusion is that tutorials may not be justified for games
@@ -241,7 +241,7 @@ Hard Deck's design (the operator's choice, 2026-10-12; posture B until playteste
 
 1. **Dedupe by key eats lines.** Every line of a beat shares the beat's key, so
    deduping by key drops lines 2+. Dedupe by text; keys are for withdrawal only.
-2. **Line budget.** ice-pirates' opening pushed 7–8 lines into ~35 s, more than the
+2. **Line budget.** The prototype's opening pushed 7–8 lines into ~35 s, more than the
    reading floor carries under load. Measure each beat's duration with a scripted
    pilot *before* writing its lines. Then cut lines, move them to events (rule 6), or
    slow the beat.
@@ -270,7 +270,7 @@ Each line names what the check cannot see.
 - [ ] **End to end, the scripted opening:** run the pilot through the opening, feed
       every line event through the real queue with the sim's `liveKeys` at a fixed
       engagement (0.5), and assert every lesson line, and the hook, reaches the
-      screen. This test found pitfalls 2 and 3 in ice-pirates. *Blind to: a human
+      screen. This test found pitfalls 2 and 3 in the prototype. *Blind to: a human
       who plays differently from the pilot, and to reading speed.*
 - [ ] **Withdrawal walk:** start a fight, end it with a warning on screen; the
       warning goes once it has had `MIN_SHOWN` on the reading clock. That's ~1.2 s

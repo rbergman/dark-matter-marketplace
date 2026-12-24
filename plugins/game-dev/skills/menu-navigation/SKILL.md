@@ -149,7 +149,7 @@ A focused control consumes **only the keys it uses**:
 - a text field takes everything printable
 
 Every other key still reaches hotkeys and the shell. Never block all hotkeys
-because a button has focus (volatile-state-redux).
+because a button has focus.
 
 During play, HUD buttons have `tabindex="-1"` and the canvas holds focus, so
 Tab and Space belong to the game. Menus are where Tab navigates.
@@ -157,7 +157,7 @@ Tab and Space belong to the game. Menus are where Tab navigates.
 ### 6. Pad in menus
 
 - **Poll once per rendered frame,** with edges (pressed this frame, not last). Never
-  poll inside the sim tick: Hard Deck's pad couldn't unpause until polling moved.
+  poll inside the sim tick: the sim stops while paused, so the pad can't unpause.
 - **D-pad = arrows** (this skill). **A, B and Start go to game-shell's `pad()`**,
   where the fresh-press guard lives.
   - A clicks the focused control on its press edge. The pointer-cancellation
@@ -183,7 +183,8 @@ Tab and Space belong to the game. Menus are where Tab navigates.
 Re-rendering a menu with `innerHTML` or `replaceChildren` destroys the focused
 element; focus falls to `<body>`. Update text and attributes in place. If a rebuild
 is unavoidable, remember the focused item's `data-id` and refocus it afterwards.
-That costs one line, and logarithmic's shop lost focus every second without it.
+That costs one line. A list that re-renders every second loses focus every second
+without it.
 
 ---
 

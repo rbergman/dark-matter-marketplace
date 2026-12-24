@@ -115,7 +115,7 @@ interface Screen { el: HTMLDialogElement; pausesSim: boolean; dismissable: boole
 - **The shape and the pause must agree.** A centred dialog over a live sim reads as
   a pause, and the player dies in it.
 - **Pausing freezes everything time-based in the view too:** particle emitters, HUD
-  timers, popups. Hard Deck's first review caught FX still emitting under pause.
+  timers, popups.
   Wall-clock idle income is the deliberate exception (logarithmic).
 - **On resume, drop the sim accumulator.** Time spent paused must never be replayed
   as catch-up ticks.
@@ -165,8 +165,8 @@ Each dialog still listens for:
 - no per-screen close handler
 - no `UINavigation` singleton with its own copy
 
-Redshifted had exactly that copy, masked by guards. Hard Deck survived only through
-listener registration order. Input-bindings reserves Esc so it can't be remapped
+Guards or listener registration order can mask a second copy until someone
+changes either. Input-bindings reserves Esc so it can't be remapped
 onto an action.
 
 **Pad parity:** B calls the same `back()`, and Start calls the same toggle as P.
@@ -263,7 +263,6 @@ Then:
 ### 6. Name verbs by what they do
 
 - **Restart** starts a new run. If it reloads a save, call it "Load last save".
-  Redshifted's Restart loads the save.
 - **Quit to title** asks only when something unsaved would be lost. If the run is
   suspended and resumable, it doesn't ask, and the title shows **Continue**. That
   is gravelight's suspend-not-abandon model.
@@ -287,8 +286,7 @@ Then:
   Opening happens during dispatch, so the new screen's handlers can run on the same
   event. Gate on `openedAt`, set to the event's timestamp (rule 4).
 - **Hotkeys versus focused buttons.** Never block all hotkeys whenever a button
-  has focus. volatile-state-redux's `shortcutBlocked` does that, and reading the
-  code says one click kills every hotkey (not reproduced).
+  has focus: one click on a HUD button then kills every hotkey.
   Let a focused control consume only the keys it uses (Enter, Space, arrows on
   sliders). See **menu-navigation**.
 - **Catch-up after a hidden tab.** Clamp the accumulator, as gravelight does with

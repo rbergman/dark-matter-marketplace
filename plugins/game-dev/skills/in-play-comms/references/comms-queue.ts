@@ -1,5 +1,5 @@
 // in-play-comms reference sketch: the rules of a voice that talks during action, with no DOM.
-// Adapted from ice-pirates src/ui/comms-queue.ts and src/app/engagement.ts (2026-10-12). Additions
+// Adapted from an unreleased prototype's src/ui/comms-queue.ts and src/app/engagement.ts (2026-10-12). Additions
 // beyond that corpus code are marked ADDED. Strict TS, no dependencies. Adapt; don't import.
 
 /** 0 story, 1 coaching, 2 urgent. */
@@ -22,7 +22,7 @@ interface Pending extends CommsLine {
   waited: number;
 }
 
-/** Corpus values (ice-pirates); posture B for your game. Tests in SKILL.md. */
+/** Corpus values (the prototype); posture B for your game. Tests in SKILL.md. */
 const MAX_CARDS = 3;
 const MIN_SHOWN = 1.2; // a withdrawn card stays this long, so a line never flickers on and off
 const BUSY_SLOW = 0.35; // a fully engaged player's reading clock runs at 0.65x
@@ -50,7 +50,7 @@ export class CommsQueue {
 
   /**
    * ADDED (XAG 116): the player's reading-time multiplier from settings, 1..10, or Infinity for
-   * "until dismissed". ice-pirates has no such setting.
+   * "until dismissed". The prototype has no such setting.
    */
   constructor(private readonly readScale: () => number = () => 1) {}
 
@@ -133,7 +133,7 @@ export function damp(rate: number, dt: number): number {
 
 /**
  * How busy the player's hands and eyes are, from input, 0..1. Rises fast, settles slowly, so a lull has
- * to be a real lull before story talks. Weights are ice-pirates' (corpus value); map them to your verbs.
+ * to be a real lull before story talks. Weights are the prototype's (corpus value); map them to your verbs.
  */
 export class Engagement {
   value = 0;

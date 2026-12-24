@@ -12,8 +12,9 @@ volatile-state-redux (live volatile-state: Pixi + React DOM; identified from its
 canonical URL, og.png and feedback wiring).
 
 **Instrument blind spot:** the survey was read by agents, not run. Items marked
-*(inf)* are inferences from reading code; none of the bugs below was reproduced in a
-browser. File:line references are as of 2026-10-11 and will drift.
+*(inf)* are inferences from reading code. Per-game bug lists are left out; the general
+lessons are in the pattern skills. File:line references are as of
+2026-10-11 and will drift.
 
 **Corpus-wide absences** (nothing to copy, so skills must lean on specs and say so):
 gamepad remapping (no game), colourblind or text-size options (no game), UI/e2e tests
@@ -58,32 +59,6 @@ Strongest:
   - bay-raid `ui.ts:241-300`: initials entry, local top-10, attract mode behind the
     title.
 
-Bugs and gaps that bit:
-- **Escape handled twice:**
-  - redshifted `UINavigation` plus the global pause dispatch, masked by guards
-    (`game.ts:317-323`).
-  - abduction-run review-mode Briefing *(inf)*.
-  - bay-raid avoids it only through `defaultPrevented` and listener registration
-    order (`app.ts:165`), which is fragile.
-  - gravelight needed explicit topmost-first ordering (`input.ts:189-198`, commit
-    923b13ec).
-- **Held-key leakage across a closing pane:** timberwolf needed three fix commits
-  (541c0af, 8dfd485, 168b524).
-- **Pause without the standard menu:**
-  - timberwolf has no Restart or Quit.
-  - abduction-run has only Options.
-  - volatile-state-redux has a chip toggle with no overlay.
-- **Destructive actions with no confirm:** redshifted R, Q and Restart (and its
-  "Restart" actually loads the save).
-- **No blur auto-pause:** redshifted (pointer-lock loss only), gravelight.
-- **Input polled only inside sim ticks, so the pad couldn't unpause:** bay-raid
-  review #1, fixed in cd2f115 by per-frame edge polling.
-- **A pad-only start can't unlock audio.** This is a platform rule, not a corpus
-  bug: gamepad input is not a user-activation event. The title screen must ask for
-  a key or click.
-- **royal-inbox game-over** is a `div role=dialog` with no inert background and no
-  focus trap. Its how-to dialog reopens on every load.
-
 ## menu-navigation (focus, keyboard, mouse, pad)
 
 Strongest:
@@ -96,18 +71,7 @@ Strongest:
   nudge.
 
 Divergence: canvas-drawn menus (gravelight, redshifted) had to build their own focus
-layer. Redshifted's settings panel never got focusables, and
-`enablePauseNavigation` is dead code.
-
-Bugs:
-- **Hotkeys go dead after any HUD button click:** volatile-state-redux
-  `shortcutBlocked` blocks all hotkeys while a button is focused
-  (`battle-shortcuts.ts:55-57`) *(inf)*.
-- **Shop focus lost every second:** logarithmic re-renders `innerHTML` at 1 Hz
-  (`hud.ts:88-92`) *(inf)*.
-- **Default Tab binding fights focus traversal:** free-horses `inspect` *(inf)*.
-- **Focus goes to the first item of the new top, not back to the opener:** bay-raid
-  `shell.ts:101-108`.
+layer.
 
 ## input-bindings (action map, remap, gamepad, prompts)
 
@@ -117,7 +81,7 @@ Strongest:
   reserved Esc and Backquote.
 - **Robust edges:**
   - logarithmic captures in the capture phase, so the bound key doesn't fire its
-    action. Its duplicate-binding sanitiser resets the keymap (`core/settings.ts:93-105`).
+    action.
   - timberwolf `mergeBindings` (`keys.ts:69`) merges an action added after the save
     and resolves collisions with a spare-key list.
 - **Dynamic key hints that follow remaps:** abduction-run `KeyTag`, `TitleControlTips`;
@@ -131,11 +95,6 @@ Divergence: conflict policy. Everyone swaps (bay-raid `settings.ts:143`, timberw
 redshifted with a dialog, abduction-run with a banner, logarithmic); free-horses
 refuses and names the owner. Timberwolf stores `e.key` (layout-dependent); the others
 store `code`.
-
-Bugs:
-- **Stale key hints after a remap:** logarithmic hard-codes them (`index.html:57`,
-  `hud.ts:127`).
-- **No reset-to-defaults:** timberwolf.
 
 ## settings-and-persistence (options screen, audio buses, a11y toggles, storage)
 
@@ -151,23 +110,6 @@ Strongest:
 - **Strict validator against hand-edited imports:** logarithmic `core/save.ts`
   (`MAX_TIER` cap).
 - **Cleanest small schema:** royal-inbox `engine/profile.ts:47`.
-
-Bugs and gaps:
-- **Reduced motion not reaching canvas effects:**
-  - timberwolf CSS media query; canvas shake is unaffected.
-  - gravelight shake ignores it.
-  - free-horses particles built with the OS value only *(inf)*.
-  - abduction-run has no setting at all.
-- **Version only in the key name, or none:** timberwolf (six keys), abduction-run
-  (four keys), volatile-state-redux.
-- **A version mismatch wipes the save, no migration ladder:** bay-raid, logarithmic,
-  gravelight.
-- **Duplicate sources of truth:** redshifted `sfx-volume` vs
-  `redshifted-audio-settings`.
-- **Writing the OS reduced-motion default into storage freezes it:** free-horses
-  *(inf)*; logarithmic seeds only on the first visit.
-- **A shape-only version gate misses a changed unit or meaning:** gravelight
-  receipts.
 
 ## pointer-lock (lock lifecycle, virtual cursor, reticle)
 
@@ -186,12 +128,6 @@ Strongest:
   - Relock backs off exponentially from 0.35 s to 3 s.
   - If lock is denied, it falls back to cursor-follow look plus edge turning, and
     tells the player.
-
-Gaps:
-- **No timer retry:** abduction-run's comment claims one *(inf)*.
-- **`pointerlockerror` shares the `pointerlockchange` handler:** bay-raid,
-  abduction-run.
-- **No late-grant give-back:** redshifted.
 
 ## hud-readouts (layer choice, compass, radar, readouts, toasts)
 
@@ -215,15 +151,6 @@ Strongest:
 - **Score / combo:** abduction-run `systems/combo.ts` and `ScorePanel.tsx` (pulse
   replays need a key remount, commit c1ef2293).
 
-Bugs:
-- **Frame-rate-dependent HUD timers:**
-  - bay-raid hit flash decrements by `1/60` per frame (`hud.ts:56`).
-  - gravelight health-ease uses a per-frame fraction.
-- **No interpolation at all:** timberwolf, gravelight, free-horses *(inf)*. This
-  causes judder on 120/144 Hz.
-- **No queue:** bay-raid achievement toasts are uncapped `setTimeout`s.
-- **Unbounded queue:** logarithmic ticker has no cap and no dedupe.
-
 ## damage feedback (lands in game-feel)
 
 Strongest:
@@ -236,14 +163,6 @@ Strongest:
   `max(shake, hit|kill)` driven by the tick, so capture frames are byte-stable.
 - **Trauma²:** bay-raid `camera.ts`. `MAX_TRAUMA=1`, a user scale, and a hit-stop
   rate-limited to 0.35 s.
-
-Bugs:
-- **Summed impulses beat the per-hit cap:** abduction-run `hitShake.ts:70-77`
-  *(inf)*.
-- **No central budget across sources:** timberwolf caps at each write site with
-  `Math.min(8, …)`.
-- **Shake jittered with `Math.random` in render:** timberwolf, abduction-run. It
-  can't be reproduced from a seed.
 
 ## progression-legibility (curves, stacking, draft cards)
 
@@ -290,8 +209,7 @@ source (2026-10-12). These fill in what the condensed sections above omit.
   with no hold-off.
 - Hard Deck's 300 ms is the **pointer-lock loss** grace (`pointer-lock.ts`
   `LOCK_GRACE_MS`). There is no Esc grace in `app.ts` (re-read).
-- logarithmic's HUD has a **4 Hz throttle** (`hud.ts`, re-read). The 1 Hz is the
-  shop's `innerHTML` re-render.
+- logarithmic's HUD has a **4 Hz throttle** (`hud.ts`, re-read).
 
 **Values re-read in source 2026-10-12:**
 - Hard Deck: compass `MARGIN = 40` (`compass.ts`), `HIT_STOP_GAP = 0.35` (`app.ts`)
@@ -312,15 +230,11 @@ source (2026-10-12). These fill in what the condensed sections above omit.
     feed 6 and drop 3 (`learned.ts`, seen in source this session)
 - **Storage keys:** timberwolf has six (`tw.keys.v1`, `timberwolf-sound-v1`, tips,
   tasks, learned, `timberwolf-run-v1`); abduction-run has four.
-- **Missing options:**
-  - gravelight has three sliders and no mute
-  - free-horses has no mute toggle
 - **Gravelight:**
   - `MAX_CATCHUP_STEPS` (`fixed-step.ts`)
   - bag-before-menu Esc order (`input.ts:189-198`)
 - **Hard Deck:**
   - P opens pause (`app.ts:164-168`)
-  - first review found FX emitting under pause (`docs/reviews/gpt-review-1.md`)
 - **Logarithmic:** swallows Esc in a text field (`player.ts`)
 - **Pointer lock:**
   - abduction-run's unlock reasons include `characterPreview`
@@ -572,10 +486,10 @@ Valve source on glyph switching; Eiserloh slide content; Hodent on HUD and toast
 
 ## Addendum 2026-10-12: in-play comms and camera control
 
-Added for beads `d0w` and `dyw`, from two messages the ice-pirates session sent at
-The operator's request, checked against source.
+Added for beads `d0w` and `dyw`, from two messages an unreleased prototype's session
+sent at the operator's request, checked against source.
 
-**ice-pirates** (read at `a832c8a`):
+**The prototype:**
 - `src/ui/comms-queue.ts`: `MAX_CARDS` 3, `MIN_SHOWN` 1.2, `BUSY_SLOW` 0.35, `OVERLAP` 0.6, `GATE`
   {0: calm 0.3/cap 9, 1: 0.65/2.5, 2: 1.01/0}, `readTime = clamp(1 + len/15, 3, 9)`, dedupe by
   text. Tests: `comms-queue.test.ts`, including the end-to-end opening test.
@@ -598,10 +512,7 @@ the lead spot-checked the starred items):
   playtest" comment), defaults.
 - ★ `rendering/camera.ts:290-300`: shortest toroidal delta; look-ahead cancels the spring's lag.
 - Subagent only: dynamic-zoom halflife 0.4; trauma decay 1.8/s linear; offset cap 15 px;
-  `screenToWorld` ignores shake; north-up only (`shakeRotation` computed but unused); no
-  reduced-motion handling; no framing; dt clamped 0.1; follow stops at hp ≤ 0; no respawn snap
-  found; objective markers test on-screen without zoom (possible bug); zoom pulses inert with
-  dynamic zoom off (inferred).
+  `screenToWorld` ignores shake; north-up only; no framing; dt clamped 0.1; follow stops at hp ≤ 0.
 
 **External:**
 - Keren, "Scroll Back" (Game Developer, 2015), read in full by a subagent: lerp-smoothing and

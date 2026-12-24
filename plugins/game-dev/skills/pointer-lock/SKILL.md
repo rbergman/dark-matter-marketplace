@@ -143,7 +143,7 @@ doesn't; rule 3).
   Logarithmic backs off from 0.35 s to 3 s. Both work because a click resets them;
   the activation check says *why* they work, and stops the pointless attempts.
 - **Handle `pointerlockerror`** on its own: schedule the next retry or show the
-  prompt. Hard Deck and abduction-run route it into the change handler.
+  prompt.
 
 ### 4. Lost means pause, through the shell's latch
 

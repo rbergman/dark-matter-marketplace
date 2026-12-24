@@ -115,8 +115,7 @@ interface FxGate { reduceMotion: boolean; reduceFlash: boolean; shakeScale: numb
     are removed or replaced with fades
   - particles keep running at lower speed and count, because they are information
 - **Build effects to read the gate live, not to capture it at construction.**
-  Free-horses built its particle system with the OS value once, so the in-game
-  toggle never reached it.
+  A particle system built once with the OS value never hears the in-game toggle.
 - **CSS joins the same gate.** Set `html[data-reduced-motion]` from the gate, and
   let one CSS rule collapse transitions. Don't rely on the `@media` query alone:
   it ignores the in-game setting.
@@ -128,8 +127,7 @@ interface FxGate { reduceMotion: boolean; reduceFlash: boolean; shakeScale: numb
   `matchMedia('(prefers-reduced-motion: reduce)').matches` when set to system.
 - **Listen for `change` on that media query,** so an OS toggle mid-session applies.
 - **Never write the resolved OS value into storage.** Writing it turns "the player
-  never chose" into "the player chose this forever". Free-horses and logarithmic
-  both freeze the first visit's value.
+  never chose" into "the player chose this forever".
 - Flash and shake may default from the same OS signal; volatile-state-redux seeds
   all three from it. Store them as "unset" (`'system'`, or `shake: null`) until the
   player touches them; only then is the value their choice.
@@ -137,13 +135,12 @@ interface FxGate { reduceMotion: boolean; reduceFlash: boolean; shakeScale: numb
 ### 4. One record, versioned in the payload
 
 - **One key per kind of data:** `<game>.settings`, `<game>.scores` and
-  `<game>.save` are separate. A save-format bump must never wipe settings;
-  logarithmic's `SAVE_VERSION` check rejects the whole record.
+  `<game>.save` are separate. A save-format bump must never wipe settings.
 - **Payload:** `{ version: 3, audio: {…}, fx: {…}, input: {…}, display: {…} }`.
   The version lives *in* the payload, so old data can be migrated. A version in
   the key name only orphans it.
 - **One store object owns the record.** Every system reads from it and writes
-  through it. No module writes its own key (redshifted's audio modules did).
+  through it. No module writes its own key.
 
 ### 5. Load = parse → migrate → sanitise
 
@@ -189,7 +186,7 @@ interface FxGate { reduceMotion: boolean; reduceFlash: boolean; shakeScale: numb
   - some private modes
 
   Catch it, keep running on the in-memory store, and tell the player once.
-  Logarithmic and royal-inbox swallow it silently, which is half right.
+  Swallowing it silently is only half right.
 - **Another tab** can change the record. Optionally listen for the `storage`
   event and reload, or at least don't overwrite a newer version (rule 5.4).
 
@@ -198,8 +195,8 @@ interface FxGate { reduceMotion: boolean; reduceFlash: boolean; shakeScale: numb
 ## Edge cases that bite
 
 - **The record and the live systems disagree.** Apply settings by having systems
-  *read* the store, not by pushing copies into them at load. A copy is exactly the
-  free-horses particle bug.
+  *read* the store, not by pushing copies into them at load. A copy goes
+  stale at the first change (rule 2's particle system).
 - **Unit drift in the UI.** The slider shows 0–100 and the record stores 0–1. Pick
   one representation for the record and convert only at the slider. Changing your
   mind later is a migration.

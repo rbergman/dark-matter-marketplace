@@ -74,8 +74,8 @@ Touch needs simultaneous actions and reliable release without fighting browser g
   Deck's `padEndsTouch`: otherwise the idle touch aim overwrites the pad's aim on a
   tablet with a controller). This is **input-bindings**' last-device rule with a
   third device.
-- **Don't sniff.** redshifted enables its adapter on
-  `'ontouchstart' in window || navigator.maxTouchPoints > 0`, so a touch-screen
+- **Don't sniff.** With
+  `'ontouchstart' in window || navigator.maxTouchPoints > 0`, a touch-screen
   laptop gets sticks while it's played with a mouse. `(pointer: coarse)` is fine for
   *layout* (bigger menu targets), not for choosing the input.
 - **A pen is a mouse** for an aiming game (Hard Deck): it points a cursor precisely
@@ -115,10 +115,10 @@ Touch needs simultaneous actions and reliable release without fighting browser g
 | `touch-action: none` | Canvas, play surface, every control | No scroll, pan or double-tap zoom under a thumb (Hard Deck, free-horses, the twin-stick prototype; redshifted instead calls `preventDefault` in non-passive touch listeners) |
 | `user-select: none`, `-webkit-touch-callout: none` | Play surface and controls | No text selection or iOS callout on a long press (Hard Deck) |
 | `overscroll-behavior: none` | `html`, `body` | No pull-to-refresh or rubber-band (the twin-stick prototype) |
-| `viewport-fit=cover` plus `env(safe-area-inset-*)` | Viewport meta; control positions | Use the full screen, keep controls out of the notch and home bar (Hard Deck). Both halves are needed: free-horses uses `env()` without `viewport-fit=cover`, so its insets read zero on iPhone |
+| `viewport-fit=cover` plus `env(safe-area-inset-*)` | Viewport meta; control positions | Use the full screen, keep controls out of the notch and home bar (Hard Deck). Both halves are needed: without `viewport-fit=cover`, the `env()` insets read zero on iPhone |
 | `touch-action: manipulation` | Menu and tap-only UIs | Kills the double-tap-zoom delay but keeps pinch zoom (timberwolf, royal-inbox) |
 
-- **Don't use `user-scalable=no` on the whole page** (redshifted does).
+- **Don't use `user-scalable=no` on the whole page**.
   `touch-action: none` on the play surface already stops zoom there, and menus and
   text stay zoomable for players who need it. UNSOURCED as a corpus finding; it
   follows from the accessibility goal of keeping text resizable.

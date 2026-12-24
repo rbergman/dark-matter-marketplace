@@ -18,9 +18,9 @@ producing one worth checking against.
 
 In four projects, three had a written north star and none of the three had been re-read during the sessions that drifted away from it.
 
-- GRAVELIGHT spent six review cycles optimizing a subagent's 7/10 score. Spec §1 states that any score implying "how close are we to Diablo" measures the wrong thing. The agent did the explicitly prohibited thing while the file sat unopened.
-- TIMBERWOLF made ~15 substantive changes in one session without opening the pillars. Pillar 4 is now inverted in the shipped build.
-- O.M.E.N. ran ten measurement passes optimizing whether a decision exists, while the stated bet was emotional attachment.
+- One project spent six review cycles optimizing a subagent's 7/10 score. Spec §1 states that any score implying "how close are we to Diablo" measures the wrong thing. The agent did the explicitly prohibited thing while the file sat unopened.
+- Another made ~15 substantive changes in one session without opening the pillars. The build ended up inverting one of them.
+- A third ran ten measurement passes optimizing whether a decision exists, while the stated bet was emotional attachment.
 
 **In every case drift was caught by the operator or an external reviewer, never by the agent's own process.** The failure was never disagreement with the document. It was non-reading.
 
@@ -73,7 +73,7 @@ Drift is not the failure. **Unnoticed drift is the failure.** A deliberate pivot
 
 ## Refusal conditions
 
-- **If no written north star exists, do not synthesize one from chat history and proceed.** Say it is missing and stop. O.M.E.N. has no written pillars and drifted through ten measurement passes; a reconstructed brief would have ratified the drift rather than caught it.
+- **If no written north star exists, do not synthesize one from chat history and proceed.** Say it is missing and stop. One project had no written pillars and drifted through ten measurement passes; a reconstructed brief would have ratified the drift rather than caught it.
 - **Do not answer from memory of the document.** Non-reading is the failure this skill exists to prevent, and recalling the gist is a form of non-reading.
 
 ---
