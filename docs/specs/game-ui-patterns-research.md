@@ -486,7 +486,7 @@ Valve source on glyph switching; Eiserloh slide content; Hodent on HUD and toast
 
 ## Addendum 2026-10-12: in-play comms and camera control
 
-Added for beads `d0w` and `dyw`, from two messages an unreleased prototype's session
+Added from two messages an unreleased prototype's session
 sent at the operator's request, checked against source.
 
 **The prototype:**

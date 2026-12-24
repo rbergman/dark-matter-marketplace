@@ -3,20 +3,9 @@
 .env
 .envrc
 .cursor/
-.beads/*
-!.beads/issues.jsonl
-!.beads/hooks/
-!.beads/config.yaml
-!.beads/metadata.json
+.beads/
 history/
 __pycache__/
 
-# Dolt database files (added by bd init)
-.dolt/
-*.db
-
 # Personal Claude Code permissions (local paths)
 .claude/settings.local.json
-
-# Beads / Dolt files (added by bd init)
-.beads-credential-key

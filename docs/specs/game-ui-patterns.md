@@ -1,6 +1,6 @@
 # game-ui-patterns — spec
 
-Bead: `dark-matter-marketplace-g1l` (epic). Evidence:
+Evidence:
 [game-ui-patterns-research.md](game-ui-patterns-research.md), a corpus survey of nine
 Gorewood games plus cited external sources. Revised after independent review 1
 (2026-10-11); the changes are listed at the end.
@@ -203,7 +203,7 @@ session without re-deriving these patterns. It is measured when that game is bui
   - one at close over the whole diff
   - the D5 audit gets its own pass
 
-## Slices (one bead each, in order)
+## Slices (in order)
 
 1. **game-ui-patterns** guide plus routing-map rows.
 2. **game-shell**, plus `references/run-flow.md`. The Escape mechanism is verified

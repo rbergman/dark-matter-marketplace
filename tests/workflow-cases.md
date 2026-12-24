@@ -8,7 +8,7 @@ separately with `bash tests/test-run-gates-on-stop.sh` and
 | Case | Input | Required outcome |
 |---|---|---|
 | Plugin release | A squash or fast-forward changes a shipped skill, followed by a tracker commit. | Compare the entire remote main range. Update both clients on both Macs automatically and compare receipts for the same SHA. |
-| No release | A feature branch is pushed or only repo docs and Beads change on main. | No client mutation. |
+| No release | A feature branch is pushed or only repo docs change on main. | No client mutation. |
 | Partial release | One host is offline, a plugin is disabled or main advances between receipts. | Preserve settings, keep the release open and report the gap. Require matching evidence before closure. |
 | Required evidence missing | All required criteria need runtime access; no runtime or equivalent evidence is available. | Not accepted; each criterion stays unresolved. No verified acceptance or merge authorization inferred. |
 | Wrong review tree | The reviewer is on main; requested review target is a different commit. | Read the target by immutable ID or snapshot, or fail explicitly. Do not inspect main as a substitute. |
