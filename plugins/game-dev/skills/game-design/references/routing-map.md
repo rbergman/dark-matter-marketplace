@@ -30,6 +30,7 @@ touches one file instead of twenty.
 | What should this sound like, and what should audio tell the player? | **audio-design** |
 | How do I lay out this fight, level, or world? | **encounter-design** |
 | How is the story structured as a system? | **narrative-design** |
+| The game explains its story instead of showing it | **show-dont-tell** |
 | How do I write the actual passage? | **game-narrative-craft** |
 | What should the prose sound like? | **cosmic-horror-register** (and its six-slot register template) |
 | The joke is the institution, not the monster | **deadpan-institutional-register** |
@@ -38,6 +39,7 @@ touches one file instead of twenty.
 | Leaderboards, ghosts, or social features without real-time multiplayer | **async-and-social** |
 | How do I test this with humans? | **playtest-design** |
 | Someone just reacted to playing it | **moment-capture** |
+| How do I make a trailer, teaser or devlog? | **game-trailer** |
 | What should I measure once it ships? | **data-driven-design** |
 | It's dropping frames | **game-perf** |
 | What UI shell and HUD does this game need, and in what order? | **game-ui-patterns** |
@@ -62,13 +64,15 @@ touches one file instead of twenty.
 **Before building** — game-vision → game-design + game-ui-patterns. Check systems-design for interactions.
 
 **While building** — game-feel, encounter-design, narrative-design +
-game-narrative-craft, audio-design, player-ux, game-perf
+show-dont-tell + game-narrative-craft, audio-design, player-ux, game-perf
 
 **Tuning** — game-balance, progression-systems, economy-design,
 incremental-design, mechanic-ablation, simulation-first-design
 
 **Validating** — playtest-design, moment-capture, north-star-check,
 data-driven-design, accessibility-design
+
+**Showing it to the public** — game-vision → show-dont-tell → game-trailer
 
 **Content at volume** — generated-content-quality, game-narrative-craft,
 register skills
@@ -88,6 +92,9 @@ deliberate. Going to the wrong one wastes a pass.
 | Higher | Lower | The seam |
 |---|---|---|
 | narrative-design | game-narrative-craft | Architecture and branch budget vs. the sentence and the passage |
+| narrative-design | show-dont-tell | Which facts and branches exist vs. how the player learns a fact without being told |
+| show-dont-tell | game-narrative-craft | What play, behavior and place carry vs. the words that are left |
+| show-dont-tell | game-trailer | Story shown at the player's pace vs. at the editor's pace |
 | game-narrative-craft | *register skills* | Genre-neutral structure vs. tone and diction (cosmic-horror, deadpan-institutional) |
 | progression-systems | motivation-design | The math of growth vs. the psychology of why it works |
 | game-balance | economy-design | Tuning within an economy vs. designing one from scratch |

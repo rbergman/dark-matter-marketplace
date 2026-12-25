@@ -298,6 +298,8 @@ Run against any drafted passage.
 
 - **narrative-design** — quest architecture, branch budget, agency spectrum,
   pacing. The layer above this one.
+- **show-dont-tell** — decides which facts need words at all. Run it before
+  drafting.
 - **cosmic-horror-register** — tone, diction, and sensory palette for cosmic
   horror. Instance one of the register template; the same six slots build
   folk-horror, noir, or comic registers.

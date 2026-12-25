@@ -27,7 +27,7 @@ Track only state that supports a consequence, eligibility rule, or useful acknow
 
 ## Deliver through the game
 
-Let space, objects, behavior and dialogue carry different parts of the story. An environmental clue must be encounterable and interpretable; existence in a level does not establish that it was communicated. Put essential reorientation in logs or reminders rather than repeatedly recapping inside prose.
+Let space, objects, behavior and dialogue carry different parts of the story. **show-dont-tell** chooses which. An environmental clue must be encounterable and interpretable; existence in a level does not establish that it was communicated. Put essential reorientation in logs or reminders rather than repeatedly recapping inside prose.
 
 Write failure as a possible continuation where the game supports it. Reconnection, abandoned quests, skipped scenes and out-of-order discovery need explicit behavior.
 

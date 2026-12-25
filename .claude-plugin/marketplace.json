@@ -19,7 +19,7 @@
     },
     {
       "name": "dm-game",
-      "description": "Game design, art direction, shared shell and HUD template, narrative, accessibility, balance, simulation, NPC strategy search with MAP-Elites, PixiJS, Unreal Engine MCP and multiplayer verification",
+      "description": "Game design, art direction, shared shell and HUD template, narrative, trailers, accessibility, balance, simulation, NPC strategy search with MAP-Elites, PixiJS, Unreal Engine MCP and multiplayer verification",
       "author": {
         "name": "Dark Matter",
         "email": "dark-matter@example.com"
