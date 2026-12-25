@@ -37,6 +37,7 @@ touches one file instead of twenty.
 | The generated content all feels the same | **generated-content-quality** |
 | The game plays itself / I'm balancing with a bot | **simulation-first-design** |
 | Leaderboards, ghosts, or social features without real-time multiplayer | **async-and-social** |
+| Which rules should this unbuilt game have, and do they survive bots and talking players? | **synthetic-playtest** |
 | How do I test this with humans? | **playtest-design** |
 | Someone just reacted to playing it | **moment-capture** |
 | How do I make a trailer, teaser or devlog? | **game-trailer** |
@@ -61,13 +62,13 @@ touches one file instead of twenty.
 
 ## By stage
 
-**Before building** — game-vision → game-design + game-ui-patterns. Check systems-design for interactions.
+**Before building** — game-vision → game-design + game-ui-patterns. Check systems-design for interactions. Use synthetic-playtest when the rules are the open question.
 
 **While building** — game-feel, encounter-design, narrative-design +
 show-dont-tell + game-narrative-craft, audio-design, player-ux, game-perf
 
 **Tuning** — game-balance, progression-systems, economy-design,
-incremental-design, mechanic-ablation, simulation-first-design
+incremental-design, mechanic-ablation, simulation-first-design, synthetic-playtest
 
 **Validating** — playtest-design, moment-capture, north-star-check,
 data-driven-design, accessibility-design
@@ -101,6 +102,8 @@ deliberate. Going to the wrong one wastes a pass.
 | economy-design | incremental-design | General resource flow vs. the case where the flow is the game |
 | player-ux | accessibility-design | Cognitive load for everyone vs. access for players who need it |
 | playtest-design | moment-capture | Structured observation vs. capturing a felt reaction verbatim |
+| synthetic-playtest | game-ai | Choosing the rules with simulated players vs. finding strategies inside fixed rules |
+| synthetic-playtest | playtest-design | What simulated players can break vs. what only people can feel |
 | simulation-first-design | mechanic-ablation | Building the instrument vs. the procedure you run on it |
 | player-ux | hud-readouts | What the player can perceive vs. how a readout is built and fed |
 | accessibility-design | settings-and-persistence | Which access options must exist vs. wiring them to every effect and saving them |
