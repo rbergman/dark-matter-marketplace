@@ -31,6 +31,7 @@ goal and the resources available, not by the size of the first slice.
 - A failing required gate means the work is not done. Fix failures the change
   introduced. Track pre-existing failures separately instead of fixing them
   unasked. An approved exception is recorded as an exception, never as a pass.
+- Do not bypass hooks or gates (`--no-verify`) without the operator's approval.
 - When a size or complexity limit triggers, split the code into well-named
   files. Do not compress code to fit a metric.
 
@@ -50,15 +51,16 @@ This repo tracks work with **beads** (`bd`) and commit reasoning with
 for the tool. Repo rules that conflict with them go outside the generated
 blocks, where a regeneration cannot erase them, and take precedence over them.
 
-- Work traces to a bead. For M+ or fuzzy work, the bead links a spec with
-  acceptance criteria and a verification plan (see `dm-work:spec-shaping`).
+- Work traces to a bead. Size each one xs/s/m/l/xl. For M+ or fuzzy work, the
+  bead links a spec with acceptance criteria and a verification plan (see
+  `dm-work:spec-shaping`).
   XS/S work needs only a bead description that a cold session can start from.
 - A fresh clone runs `bd bootstrap`, not `bd init`.
 - If `git ls-files .beads/issues.jsonl` lists the file, the repo syncs beads
   through git (legacy mode). Never run `bd dolt push` there: a later
   `bd bootstrap` would overwrite the tracked JSONL with the pushed state.
-- Otherwise (canonical mode) `bd dolt push` is the sync, not a no-op: run it
-  after bead work, and `bd dolt pull` after `git pull`.
+- Otherwise, if `sync.remote` is set in `.beads/config.yaml` (canonical mode),
+  `bd dolt push` is the sync, not a no-op: run it after bead work, and `bd dolt pull` after `git pull`.
 - `bd remember` memories stay in the local clone, except that `bd dolt push`
   sends them with the rest of the database. On a public remote they are public.
 
@@ -72,7 +74,8 @@ it once its work has landed.
 ## Guardrail tiers
 
 - **Ask first, unless already authorized:** merges, pushes to shared branches,
-  destructive or irreversible operations, schema or contract choices.
+  destructive or irreversible operations, schema or contract choices. An
+  authorization covers only the action and target it named.
 - **Never-do:** enforced by a hook, not by prose. A never-do without an
   enforcing hook is an ask-first. Wire the hook (see `dm-work:repo-init`) or
   list the item above.

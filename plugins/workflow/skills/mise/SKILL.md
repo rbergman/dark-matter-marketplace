@@ -103,9 +103,11 @@ mise merges config from every directory up the tree, so a `mise.toml` in a **par
 "github:gastownhall/beads" = "1.0.4"
 ```
 
-Run `mise trust` in that folder once. A repo's own pin for the same tool still wins, so the parent pin only fills gaps.
+Run `mise trust` and `mise install` in that folder once. A repo's own pin for the same tool still wins, so the parent pin only fills gaps.
 
-**GUI apps and hooks don't run `mise activate`.** A desktop app's hooks see a bare PATH, so a tool resolved only through activation is missing there, or an older standalone copy earlier on PATH wins. Shims resolve the per-folder pin from the working directory with or without activation, so the fix is to route that PATH entry through the shim — but **only after every folder resolves a version** (a global `mise use -g <tool>@<ver>`, plus parent pins where needed). A shim with no version set fails with `No version is set for shim`, which breaks every hook that calls the tool. A shim also refuses to run in a folder whose config has an untrusted `[env]` section — a fresh clone or new worktree of such a repo — so cover your project root with `trusted_config_paths` in the global config (or run `mise trust` on every new clone and worktree). Then move the old copy aside rather than overwriting it. Example for beads (tool id `github:gastownhall/beads`, executable `bd`):
+**GUI apps and hooks don't run `mise activate`.** A desktop app's hooks see a bare PATH, so a tool resolved only through activation is missing there, or an older standalone copy earlier on PATH wins. Shims resolve the per-folder pin from the working directory with or without activation, so the fix is to route that PATH entry through the shim — but **only after every folder resolves a version** (a global `mise use -g <tool>@<ver>`, plus parent pins where needed). A shim with no version set fails with `No version is set for shim`, which breaks every hook that calls the tool. A shim also refuses to run in a folder whose config has an untrusted `[env]` section or template — a fresh clone or new worktree of such a repo — so cover your project root with `trusted_config_paths` in the global config (or run `mise trust` on every new clone and worktree). Then move the old copy aside rather than overwriting it. This helps only if the app's PATH includes that folder, so print PATH from a hook first.
+
+**Install every pinned version before you add the symlink.** If a shim has to auto-install while `mise` itself isn't on PATH, it can rewrite itself into a symlink loop, and the tool then fails in every folder (seen on mise 2026.7.7). To repair it, delete the shim and run `mise reshim`. Example for beads (tool id `github:gastownhall/beads`, executable `bd`):
 
 ```bash
 mise use -g github:gastownhall/beads@1.3.4   # first: a version everywhere
@@ -290,7 +292,7 @@ Ensure mise activates **after** other PATH modifications in shell rc.
 
 ### Shims vs Activate
 
-- **Shims** (`~/.local/share/mise/shims`): Wrapper scripts, always work
+- **Shims** (`~/.local/share/mise/shims`): Wrapper scripts, work without shell activation
 - **Activate**: Dynamic PATH modification, faster for frequent version switching
 
 Use both for reliability:

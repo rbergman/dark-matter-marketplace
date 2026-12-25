@@ -45,8 +45,8 @@
     },
     {
       "id": "claude-md",
-      "title": "Create CLAUDE.md",
-      "description": "Create project conventions file with: Overview, Development commands (just setup, just check), Conventions section, Architecture section. Keep minimal initially.",
+      "title": "Create AGENTS.md and the CLAUDE.md symlink",
+      "description": "Follow Step 3 of the repo-init skill: copy its AGENTS.md template, symlink CLAUDE.md to it, then fill in the project facts and delete empty sections.",
       "depends_on": ["git-init"]
     },
     {

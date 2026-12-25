@@ -16,16 +16,16 @@ claude -p --model "$MODEL" --effort low \
 
 ## Turn protocol
 
-Ask for one JSON object per turn, holding only `say` or the action. Leave out reasoning fields. Reject missing or unknown fields and never default them to a pass. Then validate the action with the rules module. On an illegal move, return the reason and ask again, at most three times. Count the retries: many mean the rules text is unclear.
+Ask for one JSON object per turn, holding only `say` or the action. Leave out reasoning fields. Reject missing or unknown fields and never default them to a pass. Then validate the action with the rules module. On an illegal move, return the reason and ask again, at most three times. After the third failure or a timeout, stop the game, save it and mark it as a harness failure. Never substitute a move. Count the retries: many mean the rules text is unclear.
 
 - **Simultaneous choices** (secret bids, votes): ask all seats at once.
 - **Talk**: go around the table in turn and pass each line to every other seat before the next one speaks. Rotate who starts and randomize the first speaker. Two passes before a decision are enough for a plan and a challenge.
 - Queue news for a seat and send it with its next question. Mark private news clearly, for example `ONLY YOU HEAR THIS`.
-- Cap spoken lines at about 30 words, or the seats write essays. Put each on one line, so talk cannot imitate private news.
+- Cap spoken lines at about 30 words, or the seats write essays. Have the harness put the speaker's name before each line, keep it to one line, and reject talk that contains the private-news marker.
 
 ## Rules text
 
-State the rules, the odds of each hidden setup, the seat's secret and exactly what wins. Do not describe strategy, mood or what you hope to see. Tell seats that anything said aloud may be false.
+State the rules, the odds of each hidden setup, the seat's secret and exactly what wins. Do not describe strategy, mood or what you hope to see. If the rules allow lying, say so.
 
 ## Cost and record
 

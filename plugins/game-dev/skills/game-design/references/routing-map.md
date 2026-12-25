@@ -103,6 +103,7 @@ deliberate. Going to the wrong one wastes a pass.
 | player-ux | accessibility-design | Cognitive load for everyone vs. access for players who need it |
 | playtest-design | moment-capture | Structured observation vs. capturing a felt reaction verbatim |
 | synthetic-playtest | game-ai | Choosing the rules with simulated players vs. finding strategies inside fixed rules |
+| synthetic-playtest | game-balance | Choosing the rules vs. tuning numbers in settled rules |
 | synthetic-playtest | playtest-design | What simulated players can break vs. what only people can feel |
 | simulation-first-design | mechanic-ablation | Building the instrument vs. the procedure you run on it |
 | player-ux | hud-readouts | What the player can perceive vs. how a readout is built and fed |
