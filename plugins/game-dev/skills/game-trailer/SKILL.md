@@ -99,6 +99,15 @@ Record the whole script in one read so the voice stays the same, then cut it at 
 
 These numbers come from one narrated trailer that its director accepted. Start there and adjust by ear.
 
+## Music under the cut
+
+Run music through the whole cut, not only under the title. Action with only game sound can feel flat.
+
+- Find where the track builds and drops, and start it so the drop lands on the biggest hit.
+- Let the level follow the scene: high in action, low in talk, and one low level under every spoken line. Lower the game sound under speech too.
+- Measure each line against the music and game sound together. The line right after a big hit is the one that gets lost.
+- Check the ending again after you move the track, because the title now meets a different bar.
+
 ## Steam page
 
 From Valve's documentation. Read it again before export, because it changes.
