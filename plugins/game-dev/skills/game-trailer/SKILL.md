@@ -70,7 +70,9 @@ Outline first, then capture each shot on purpose over several takes.
 
 ## Camera moves
 
-A camera locked to its subject at a fixed distance looks static, even in a chase. Give some shots one move each, and only for a reason:
+For story, cinematic and chase shots. In a gameplay trailer, keep the player's own camera for most shots.
+
+A camera locked to its subject at a fixed distance can look static, even in a chase. Give some shots one move each, and only for a reason:
 
 | Move | Use it to |
 |---|---|
@@ -87,21 +89,21 @@ A camera locked to its subject at a fixed distance looks static, even in a chase
 - **Show the cause of every loss.** A part that falls off needs the hit that removed it, in the same shot or the one before.
 - **When a character shoots, the target is in the sights.** Long fire at nothing reads as failure.
 
-Sources: David Bordwell, [Calm that camera](https://www.davidbordwell.net/blog/2023/04/30/calm-that-camera/), on moves that show nothing new. Linus Sandgren and Cary Fukunaga on [connected chase shots](https://www.thedrive.com/news/42604/no-time-to-die-cinematographer-tells-us-how-to-shoot-badass-car-chases). Epic's [camera movement guide](https://dev.epicgames.com/documentation/en-us/uefn/making-cinematics-3-camera-movement-and-framing-in-unreal-editor-for-fortnite). The last two rules, the pan lag and the crane down come from one trailer's review rounds, not from these sources.
+Sources: David Bordwell, [Calm that camera](https://www.davidbordwell.net/blog/2023/04/30/calm-that-camera/), on moves that show nothing new. Linus Sandgren and Cary Fukunaga on [connected chase shots](https://www.thedrive.com/news/42604/no-time-to-die-cinematographer-tells-us-how-to-shoot-badass-car-chases). Epic's [camera movement guide](https://dev.epicgames.com/documentation/en-us/uefn/making-cinematics-3-camera-movement-and-framing-in-unreal-editor-for-fortnite). Bordwell supports only the warning about moves that show nothing new, Sandgren and Fukunaga the connected shot, and Epic the slow move for anticipation. Epic also recommends added shake for urgency and battles. The rest is a starting point from one trailer's review rounds.
 
 ## Narration pacing
 
-Record the whole script in one read so the voice stays the same, then cut it at every sentence and place each one against the picture.
+If the cut uses a narrator, record the whole script in one read so the voice stays the same, then cut it at every sentence and place each one against the picture.
 
 - Leave about 0.5 to 1.7 seconds between sentences of one thought, and the longer end before a punch line.
 - Leave 2 seconds or more of action with no voice between scenes and before a line that answers a hit.
 - To change a line later, read it again inside its neighboring lines and replace the whole scene. A line read alone may not match.
 
-These numbers come from one narrated trailer that its director accepted. Start there and adjust by ear.
+These numbers come from one narrated trailer that its director accepted. Start there and have a person adjust by ear.
 
 ## Music under the cut
 
-Run music through the whole cut, not only under the title. Action with only game sound can feel flat.
+Default to music under the whole cut, not only under the title. Action with only game sound can feel flat. Leave a stretch silent only on purpose. This method comes from one trailer that its director accepted.
 
 - Find where the track builds and drops, and start it so the drop lands on the biggest hit.
 - Let the level follow the scene: high in action, low in talk, and one low level under every spoken line. Lower the game sound under speech too.
