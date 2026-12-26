@@ -1,6 +1,6 @@
 ---
 name: unreal-engine
-description: "Plan and verify Unreal Engine game development, including C++ compile and lint gates, crash and leak checks, editor MCP, engine features, AI, replication and packaged multiplayer tests."
+description: "Plan and verify Unreal Engine game development, including C++ compile and lint gates, crash and leak checks, frame time and hitch diagnosis, editor MCP, engine features, AI, replication and packaged multiplayer tests."
 ---
 
 # Unreal Engine
@@ -8,6 +8,8 @@ description: "Plan and verify Unreal Engine game development, including C++ comp
 Read the project descriptor, engine association, enabled plugins, target rules and local build recipes. Check installed headers and matching version docs before generating code. Prove the smallest vertical slice in the intended target. An editor module dependency leaking into runtime can pass PIE and break cooking.
 
 For native code, use the [Unreal C++ quality gates](references/cpp.md) for UObject ownership, UBT, analyzer coverage and teardown. With dm-lang installed, **cpp-pro** covers portable ownership, strict builds, lint and sanitizer practice. This skill remains usable on its own; reuse existing project checks and the engine guidance below.
+
+For low frame rate, hitches or lag that builds up during play, read [frame time and hitches](references/performance.md) before profiling or changing code.
 
 ## Editor access
 
@@ -20,7 +22,7 @@ For builds with Epic’s experimental [Unreal MCP](https://dev.epicgames.com/doc
 
 ## Buy back the engine’s work
 
-Trace one interaction through existing project systems before adding a framework. Compare the stock path with the specific missing behavior, platform cost or testability constraint. Extend at that seam.
+Trace one interaction through existing project systems before adding a framework. Compare the stock path with the specific missing behavior, platform cost or testability constraint. Extend at that seam. For loading, effects, scatter, distance scaling and other performance work, see [engine systems to try first](references/performance.md#engine-systems-to-try-before-writing-your-own).
 
 | Need | First spike | Probe |
 |---|---|---|
