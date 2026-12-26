@@ -8,6 +8,16 @@ Start with [Epic’s C++ standard](https://dev.epicgames.com/documentation/unrea
 - Give timers, delegates, async loads and tasks a teardown owner. Unbind or cancel on the matching lifecycle boundary. Assume a completion can race cancellation. Pass value snapshots to workers, return to the game thread, then recheck the weak owner and request generation before applying results. Lifetime protection alone does not make an API thread-safe.
 - Handle missing assets, bad saves and disconnects at runtime. Keep required side effects outside checks that can compile out in Shipping. Reproduce a callback arriving after travel, object destruction or a second request.
 
+## Keep headers granular
+
+A header edit recompiles, and re-lints, every file that sees it. One widely included header can make most of a module rebuild for a one-line change.
+
+- Give each header one concern: types and functions that change for the same reason. If its name needs "and", split it. Length alone is no reason to split.
+- Put a new type in the header of its concern or in a new one, not in a big header because everything already includes it.
+- Forward-declare types used by pointer, reference or TObjectPtr, and include their headers in the .cpp. Keep small value types in small headers, so holding one by value does not pull in a system. Follow [Epic's IWYU guidance](https://dev.epicgames.com/documentation/unreal-engine/include-what-you-use-iwyu-for-unreal-engine-programming); add no collecting headers.
+- Keep dialogue, field lists and tuning tables out of headers that reflected classes include. Keep helper structs without reflection, and engine-independent logic, out of the UCLASS header.
+- Before splitting existing headers, rank them by commits that changed them times .cpp files that see them. Cut barely used header-to-header includes first. Split in one coordinated, move-only change when few branches touch those files, then keep the rule as work touches the rest.
+
 ## Converge on one project gate
 
 Map these tiers to existing recipes. Use the project’s own queue, editor and release rules. Keep the checks executable and store exceptions beside the code.
