@@ -68,6 +68,37 @@ Outline first, then capture each shot on purpose over several takes.
 - Use a replay or a fixed seed where the game has one. See **game-verification**.
 - Choose music with a beginning and an end, because a loop does not build. Confirm the rights to all music, voices and fonts before the edit depends on them.
 
+## Camera moves
+
+A camera locked to its subject at a fixed distance looks static, even in a chase. Give some shots one move each, and only for a reason:
+
+| Move | Use it to |
+|---|---|
+| Slide from cause to effect | Show who acts, then what it does, in one connected shot |
+| Slow push in | Build anticipation before a line or a reveal |
+| Drift along the subject | Show speed: the camera falls behind, or catches up |
+| Crane down | Start on the place and end under the threat |
+| Pull back | Reveal the result, or keep the whole result in frame |
+| Pan with a small lag | Let the subject lead, as if a person held the camera |
+
+- **Stop before the impact.** Hold still for the hit and its result.
+- **Ease in and out.** If the viewer notices the move, make it smaller or cut it.
+- **Do not add shake** to a view the game already moves, such as a driver's seat.
+- **Show the cause of every loss.** A part that falls off needs the hit that removed it, in the same shot or the one before.
+- **When a character shoots, the target is in the sights.** Long fire at nothing reads as failure.
+
+Sources: David Bordwell, [Calm that camera](https://www.davidbordwell.net/blog/2023/04/30/calm-that-camera/), on moves that show nothing new. Linus Sandgren and Cary Fukunaga on [connected chase shots](https://www.thedrive.com/news/42604/no-time-to-die-cinematographer-tells-us-how-to-shoot-badass-car-chases). Epic's [camera movement guide](https://dev.epicgames.com/documentation/en-us/uefn/making-cinematics-3-camera-movement-and-framing-in-unreal-editor-for-fortnite). The last two rules, the pan lag and the crane down come from one trailer's review rounds, not from these sources.
+
+## Narration pacing
+
+Record the whole script in one read so the voice stays the same, then cut it at every sentence and place each one against the picture.
+
+- Leave about 0.5 to 1.7 seconds between sentences of one thought, and the longer end before a punch line.
+- Leave 2 seconds or more of action with no voice between scenes and before a line that answers a hit.
+- To change a line later, read it again inside its neighboring lines and replace the whole scene. A line read alone may not match.
+
+These numbers come from one narrated trailer that its director accepted. Start there and adjust by ear.
+
 ## Steam page
 
 From Valve's documentation. Read it again before export, because it changes.
