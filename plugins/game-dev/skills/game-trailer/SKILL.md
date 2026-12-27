@@ -7,16 +7,17 @@ description: "Plan, script, capture and review game trailers, teasers, devlogs a
 
 Owns what a game video shows, in what order, and whether a stranger understands it. **show-dont-tell** owns the story method this builds on. **game-vision** owns the promise the video has to keep.
 
-**Sources:** Derek Lieu's trailer essays on [what to show](https://www.derek-lieu.com/blog/2023/7/16/how-to-decide-what-to-show-in-a-game-trailer-and-in-what-order-to-put-it), [outlines](https://www.derek-lieu.com/blog/2021/2/28/game-trailer-outline-based-on-genre), [story and gameplay balance](https://www.derek-lieu.com/blog/2023/10/23/how-to-balance-gameplay-and-story-in-a-trailer), [dialogue](https://www.derek-lieu.com/blog/2021/9/6/why-start-story-trailers-with-dialogue), [repetition and pacing](https://www.derek-lieu.com/blog/2023/12/3/what-picture-books-can-teach-you-about-trailer-editing), [title cards](https://www.derek-lieu.com/blog/2020/4/19/how-to-write-trailer-title-cards-with-strong-messaging), [capture](https://www.derek-lieu.com/blog/2019/11/25/capture-for-the-backseats), [selecting shots](https://www.derek-lieu.com/blog/2020/4/13/how-to-select-good-game-capture) and [common mistakes](https://www.derek-lieu.com/blog/2020/9/14/10-common-indie-game-trailer-mistakes-and-how-to-fix-them). Valve's [Steam trailer documentation](https://partner.steamgames.com/doc/store/trailer), read 2026-12-24. Story beats adapt Joanna Wiebe, [The Psychology of Storytelling](https://youtu.be/oCnxnaVg0bY) (2026). This is one editor's practice and one store's advice, not measured effects.
+**Sources:** Derek Lieu's trailer essays on [what to show](https://www.derek-lieu.com/blog/2023/7/16/how-to-decide-what-to-show-in-a-game-trailer-and-in-what-order-to-put-it), [outlines](https://www.derek-lieu.com/blog/2021/2/28/game-trailer-outline-based-on-genre), [story and gameplay balance](https://www.derek-lieu.com/blog/2023/10/23/how-to-balance-gameplay-and-story-in-a-trailer), [dialogue](https://www.derek-lieu.com/blog/2021/9/6/why-start-story-trailers-with-dialogue), [repetition and pacing](https://www.derek-lieu.com/blog/2023/12/3/what-picture-books-can-teach-you-about-trailer-editing), [title cards](https://www.derek-lieu.com/blog/2020/4/19/how-to-write-trailer-title-cards-with-strong-messaging), [capture](https://www.derek-lieu.com/blog/2019/11/25/capture-for-the-backseats), [selecting shots](https://www.derek-lieu.com/blog/2020/4/13/how-to-select-good-game-capture) and [common mistakes](https://www.derek-lieu.com/blog/2020/9/14/10-common-indie-game-trailer-mistakes-and-how-to-fix-them). Valve's [Steam trailer documentation](https://partner.steamgames.com/doc/store/trailer), read 2026-12-24. Story beats adapt Joanna Wiebe, [The Psychology of Storytelling](https://youtu.be/oCnxnaVg0bY) (2026). The last-line-first, angle and script-writing advice adapts Kallaway, [How To Become A Master Storyteller](https://youtu.be/t5Z-Q1bg1tU) (2024), a talk about short social videos. This is working practice and one store's advice, not measured effects.
 
 ## Decide first
 
-Write four lines before any shot:
+Write five lines before any shot:
 
 1. **Viewer and place.** Who sees it, where, and is the sound on?
 2. **One sentence** that fits this game and no other. If another game could use it, it is a genre label.
 3. **The next action** the viewer should take.
 4. **Story or gameplay as the base.** The video type below decides. If it leaves the choice open, lead with the part that is new. Gameplay that is new or hard to read needs more explaining time. Familiar gameplay leaves room for story and mood.
+5. **The last image or line,** the one thing a viewer would repeat to a friend. Write it before the middle, then build toward it.
 
 | Video | Main job |
 |---|---|
@@ -25,6 +26,8 @@ Write four lines before any shot:
 | Teaser | Plant one image worth remembering |
 | Update or launch | Show what is new to people who know the game, and still orient those who do not |
 | Devlog | Follow one problem from failure to answer |
+
+For a devlog or update, also choose the angle. List the obvious ways to tell this news, then look for one only your team could tell, such as the failed version or the odd cause of a bug.
 
 ## Outline
 
@@ -92,6 +95,10 @@ A camera locked to its subject at a fixed distance can look static, even in a ch
 Sources: David Bordwell, [Calm that camera](https://www.davidbordwell.net/blog/2023/04/30/calm-that-camera/), on moves that show nothing new. Linus Sandgren and Cary Fukunaga on [connected chase shots](https://www.thedrive.com/news/42604/no-time-to-die-cinematographer-tells-us-how-to-shoot-badass-car-chases). Epic's [camera movement guide](https://dev.epicgames.com/documentation/en-us/uefn/making-cinematics-3-camera-movement-and-framing-in-unreal-editor-for-fortnite). Bordwell supports only the warning about moves that show nothing new, Sandgren and Fukunaga the connected shot, and Epic the slow move for anticipation. Epic also recommends added shake for urgency and battles. The rest is a starting point from one trailer's review rounds.
 
 ## Narration pacing
+
+- Write to one person you know, as if you were telling them what happened. A game character talks to someone in the story instead.
+- Put each sentence on its own line. If the lines all end near the same place, vary the lengths.
+- Make the first line name the subject while the picture shows it. "Wait till you see this" names nothing.
 
 If the cut uses a narrator, record the whole script in one read so the voice stays the same, then cut it at every sentence and place each one against the picture.
 
