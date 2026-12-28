@@ -1,11 +1,11 @@
 ---
 name: story-beats
-description: "Map a mission, level, chapter or act as one table: what the player does, the question in their head, what answers it and the new question that pulls them on. Use when planning or reviewing mission sequences, when the middle sags, when players have no reason to want the next stage, when story lines play at random, or when casting radio and other voices."
+description: "Map a mission, level, chapter or act as one table: what the player does, the question in their head, what answers it and the new question that pulls them on. Use when planning or reviewing mission sequences, when the middle sags, when players have no reason to want the next stage, when story lines play at random, or when deciding which voice knows and says what."
 ---
 
 # Story Beats
 
-Owns the order of a story stretch and the reason to want its next stage. **show-dont-tell** chooses how each fact reaches the player. **narrative-design** owns branches and state. **game-narrative-craft** writes the lines.
+Owns the order of a story stretch and the reason to want its next stage. **show-dont-tell** chooses how each fact reaches the player. **narrative-design** owns branches and state. **game-narrative-craft** writes the lines. **in-play-comms** owns when a radio line plays, what it may interrupt and when it is withdrawn.
 
 **Sources:** The "therefore or but" test is Trey Parker and Matt Stone's, cited in **show-dont-tell**. The table, the voice columns and the pool rules are this skill's own construction from one mission's planning. No playtest has shown that they raise engagement.
 
@@ -19,7 +19,7 @@ One row per stage the player would name. Read the built game first, then the pla
 | Join | "therefore", "but" or an honest "and then", from the row above |
 | The player does | Verbs, not themes |
 | What answers the last question | A true answer, a false one or a refusal. Say which. |
-| New question | One sentence the player could say aloud |
+| New question | One sentence the player could say aloud, and the line, object or event that raises it |
 | Who speaks | Names, or silence |
 | State | Built, approved or planned |
 
@@ -27,14 +27,14 @@ Example, a lighthouse game:
 
 | Stage | Join | The player does | Answer | New question | Speaks | State |
 |---|---|---|---|---|---|---|
-| Night one | | Keeps the lamp lit in a storm | | Who is signaling back? | Nobody | Built |
-| The rowboat | therefore | Rows to the signal | Nobody. A mirror, set by hand. | Who wants the lamp turned that way? | The harbor radio | Built |
-| Night two | but | Finds the lamp already turned | Somebody with a key | Who else has one? | The harbor radio | Planned |
+| Night one | | Keeps the lamp lit in a storm | | Who is signaling back? (A light blinks out on the water.) | Nobody | Built |
+| The rowboat | therefore | Rows to the signal | True: nobody. It is a mirror, set by hand. | Who set it? (The mirror is new and freshly cleaned.) | The harbor radio | Built |
+| Night two | but | Climbs up to light the lamp and has to turn it back | True, in part: somebody with a key to the tower | Who else has a key? (The door was locked again behind them.) | The harbor radio | Planned |
 
 ## Find the weak rows
 
 1. **"And then".** The stage has no cause. Make the last stage's win or loss cause it. The best cause is often the reward itself: the thing that saved the player has a cost.
-2. **No new question.** The stage ends flat, and the player may stop there.
+2. **No new question.** The stage ends flat, and the player may stop there. The ending is exempt.
 3. **A question nobody asks.** It is in the plan, but no line, object or event raises it. Point to the thing that does.
 4. **An answer the player may never get.** Check the triggers in the code. A line drawn at random from thirteen is not delivered.
 
@@ -46,8 +46,10 @@ Write the player's question, not the character's. When the hero knows something 
 
 ## Give each voice one piece
 
-| Voice | Knows | Does not know | Wants here | Habit | Never says |
-|---|---|---|---|---|---|
+| Voice | Knows | Does not know |
+|---|---|---|
+
+Each voice's want, habit and avoided subject belong in the voice sheet in **game-narrative-craft**.
 
 - If two voices know the same things, cut one.
 - Track what is still secret at each stage in a "must not say" note.
@@ -59,9 +61,9 @@ Write the player's question, not the character's. When the hero knows something 
 For anything the player replays:
 
 - **One stage, one fact, a pool of lines.** Every line in the pool carries the fact.
-- **The best line goes first,** then the others in order. Repeat only when all are heard.
+- **The best line goes first,** then the others in order. Repeat only when all are heard. Remember which lines were heard across restarts, or every restart opens with the same line.
 - **Size pools by how often the stage is heard.** With a restart from the beginning, early stages need the most.
-- **Fix the lines that later scenes depend on.**
+- **If a later scene depends on a line, always play that line.** Do not draw it from a pool.
 - **Give a must-know fact a second route** that is not a line.
 - Color that carries no fact goes to quiet stretches.
 
