@@ -49,6 +49,8 @@ The threat beat also teaches. A failed barricade shows what the enemy ignores, s
 
 Read the story events in order and join them with "therefore" or "but". Where only "and then" fits, the story has a list, not a cause.
 
+Each stage answers one question and opens the next. A stage that opens none is a place to stop playing, unless it is the ending. Use **story-beats** to check a whole mission or act stage by stage.
+
 ## The ledger
 
 Keep one row per story fact beside the design:
