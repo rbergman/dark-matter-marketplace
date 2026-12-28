@@ -37,6 +37,7 @@ Example, a lighthouse game:
 2. **No new question.** The stage ends flat, and the player may stop there. The ending is exempt.
 3. **A question nobody asks.** It is in the plan, but no line, object or event raises it. Point to the thing that does.
 4. **An answer the player may never get.** Check the triggers in the code. A line drawn at random from thirteen is not delivered.
+5. **An answer that breaks the story's own rules.** Check each answer against the canon and the ending. A loss that is undone here will not hurt later.
 
 Fix two or three rows at a time. Name what each fix costs.
 
@@ -53,7 +54,7 @@ Each voice's want, habit and avoided subject belong in the voice sheet in **game
 
 - If two voices know the same things, cut one.
 - Track what is still secret at each stage in a "must not say" note.
-- Bring a new voice in at a quiet moment, as the answer to something. Name them before they speak.
+- Bring a new voice in at a quiet moment, as the answer to something. Name them before they speak, unless "who is that?" is the new question.
 - A new friend followed at once by an ambush looks guilty. Show another cause.
 
 ## Variety without a lottery
@@ -63,7 +64,7 @@ For anything the player replays:
 - **One stage, one fact, a pool of lines.** Every line in the pool carries the fact.
 - **The best line goes first,** then the others in order. Repeat only when all are heard. Remember which lines were heard across restarts, or every restart opens with the same line.
 - **Size pools by how often the stage is heard.** With a restart from the beginning, early stages need the most.
-- **If a later scene depends on a line, always play that line.** Do not draw it from a pool.
+- **If a later scene needs the exact words, always play that line.** If it needs only the fact, a pool is safe when every line carries the fact and one of them always plays.
 - **Give a must-know fact a second route** that is not a line.
 - Color that carries no fact goes to quiet stretches.
 
