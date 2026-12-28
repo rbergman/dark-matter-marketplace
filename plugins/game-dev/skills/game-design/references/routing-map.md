@@ -31,6 +31,7 @@ touches one file instead of twenty.
 | How do I lay out this fight, level, or world? | **encounter-design** |
 | How is the story structured as a system? | **narrative-design** |
 | The game explains its story instead of showing it | **show-dont-tell** |
+| A mission or act has no pull from one stage to the next | **story-beats** |
 | How do I write the actual passage? | **game-narrative-craft** |
 | What should the prose sound like? | **cosmic-horror-register** (and its six-slot register template) |
 | The joke is the institution, not the monster | **deadpan-institutional-register** |
@@ -93,6 +94,7 @@ deliberate. Going to the wrong one wastes a pass.
 | Higher | Lower | The seam |
 |---|---|---|
 | narrative-design | game-narrative-craft | Architecture and branch budget vs. the sentence and the passage |
+| story-beats | show-dont-tell | Why the player wants the next stage vs. how one fact reaches them |
 | narrative-design | show-dont-tell | Which facts and branches exist vs. how the player learns a fact without being told |
 | show-dont-tell | game-narrative-craft | What play, behavior and place carry vs. the words that are left |
 | show-dont-tell | game-trailer | Story shown at the player's pace vs. at the editor's pace |
